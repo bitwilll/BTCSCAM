@@ -2441,7 +2441,7 @@
       "batch": "2026-12",
       "featured": true,
       "date": "2026-12-16",
-      "author": "mokafor",
+      "author": "jthakor",
       "cover": "/covers/keystone-sms-scam.svg",
       "coverLabel": "Illustration: BTCSCAM graphics desk",
       "title": "A text says your Keystone was 'accessed remotely'. It is a scam built on October's breach",
@@ -2479,6 +2479,7 @@
         "## The real site and the fake one",
         "![Side-by-side comparison of keyst.one and keystone-wallet.com](/explainers/keystone-real-vs-fake.svg)\nDomain registration data is public. The lookalike was registered in May, months before the breach was disclosed.",
         "Keystone's official domain is keyst.one, with its store at shop.keyst.one, guides at guide.keyst.one and support by email at support@keyst.one. The domain keystone-wallet.com is not among them. Public registration records show it was created on 28 May 2026 and sits behind a proxy service that hides where it is hosted. We were unable to load the page ourselves, so the description of what it asks for comes from our reader. If you have seen it, [send us what you saw](/report).",
+        "The same trick is used against every wallet brand, not only Keystone. We keep a [chart of the official address for every major wallet](/official-wallet-sites), each one checked against the maker's own records, with a box where you can paste a link and see whether it is the real thing.",
         "**Three claims in the script that cannot be true**\n- **Your device was accessed remotely.** A Keystone has no Wi-Fi, Bluetooth or mobile radio. It communicates through QR codes and a microSD card. There is nothing to dial into.\n- **We need your phrase to check the device.** No integrity check, firmware check or refund needs a recovery phrase. Keystone's notice says it will never ask for your recovery phrase or private keys.\n- **Your funds can be insured if you enrol now.** No hardware-wallet maker insures self-custodied coins, and no real insurer needs your seed to write a policy.",
         "## Never type your recovery phrase anywhere",
         "The rule that defeats this scam, and nearly every scam aimed at hardware-wallet owners, has no exceptions. Your recovery phrase goes into exactly one place: the screen of your own hardware wallet, when you yourself decide to restore it. It never goes into a website, an app on your computer, a form, a chat, an email or a phone call. Not the whole phrase, not part of it, not the first four letters.",
@@ -2491,6 +2492,9 @@
         "Our advice is to update a hardware wallet without connecting it to a computer or the internet at all. Devices such as the Keystone support this: you download the firmware file on a computer, copy it to a microSD card, and run the update from the wallet's own screen. Get the file only from keyst.one, which you have typed in yourself, and check its SHA-256 fingerprint against the one Keystone publishes before you copy it across. And never install firmware because a caller, a text or an email told you to.",
         "Keystone's breach exposed addresses, not keys. The only way this scam reaches your coins is if you hand them over, and the people behind it are counting on a frightening text and a patient voice to make that feel like the safe thing to do.",
         "— Sources: [Keystone incident notice](https://keyst.one/order-impact-check) · [crypto.news](https://crypto.news/keystone-wallet-hack-customer-addresses-exposed/) · [ForkLog](https://forklog.com/en/keystone-confirms-data-breach-of-hardware-wallet-customers/) · reader report and screenshot supplied to BTCSCAM · public domain registration records"
+      ],
+      "revisions": [
+        "b81be3967176fcc7c019d2d8a6f3cf1c"
       ]
     },
     {
@@ -2530,6 +2534,9 @@
         "## What this means if you hold crypto",
         "**Read the numbers this way**\n- Most stolen value came from exchanges and bridges holding large pooled balances, not from individual self-custody wallets.\n- Coins left on an exchange are a claim on that exchange. Whether you are made whole after a hack depends on its reserves and its goodwill.\n- Every major hack is followed by impersonation scams offering refunds or compensation. Treat any message about a breach as hostile until you have checked it yourself.\n- Totals differ between trackers because they count different incidents and price them differently. Treat every figure as an estimate.",
         "— Sources: [TRM Labs](https://www.trmlabs.com/resources/blog/a-record-year-for-crypto-hacks-with-nearly-usd-9-billion-stolen) · [crypto.news](https://crypto.news/crypto-hacks-2026-record-losses-north-korea)"
+      ],
+      "revisions": [
+        "20b916e971a2966947417cf18733049c"
       ]
     },
     {
@@ -2568,6 +2575,9 @@
         "**Before you travel or sign**\n- Verify the firm through third parties, not through its own letterhead, website or email domain.\n- Run financial background checks on the investor, as they would on you.\n- Treat any demand for a lump-sum payment to open escrow or prepay interest as abnormal. The FBI says it is not standard practice.\n- Be wary of an investor who will deal only in cryptocurrency and avoids ordinary banking.\n- Never share private keys or a recovery phrase, and never connect a company wallet to a site an investor sends you.\n- Report approaches at ic3.gov, with names, contact details, wallet addresses and screenshots.",
         "The structure is an old one. It is advance-fee fraud dressed for a pitch meeting: the victim pays a small sum to unlock a large one that never arrives. What is new is the target, founders who hold company funds in crypto and want very much to believe the deal is real.",
         "— Sources: [FBI IC3, alert I-120126-PSA](https://www.ic3.gov/PSA/2026/PSA261201) · [Bitcoin Magazine](https://bitcoinmagazine.com/news/fbi-fake-european-investors-startups)"
+      ],
+      "revisions": [
+        "ca7f8eb66f9b8c2f752be6e7f12f0f91"
       ]
     },
     {
@@ -2606,6 +2616,9 @@
         "The scale of the response reflects the scale of the problem. Scam compounds have proved able to relocate and rebuild after raids, as [our reporting on Myanmar's KK Park](/article/myanmar-bulldozed-kk-park-but-myawaddys-scam-machine-barely-paused) found, and the laundering networks that serve them move faster than courts do.",
         "**If you have lost money to a scam**\n- Report it at ic3.gov as soon as you can. Early reports are what make freezes possible.\n- Keep everything: wallet addresses, transaction IDs, chat logs, screenshots.\n- Refunds from government seizures come through official claims processes and are free. Anyone who contacts you offering to recover your money for a fee is running a second scam.",
         "— Sources: [U.S. Department of Justice, press release 26-1404](https://www.justice.gov/opa/pr/justice-department-announces-largest-ever-crackdown-scammers-targeting-over-800-defendants) · [Scam Center Strike Force](https://www.justice.gov/usao-dc/scam-center-strike-force) · [Bitcoin Magazine](https://bitcoinmagazine.com/news/doj-largest-ever-scam-crackdown-crypto)"
+      ],
+      "revisions": [
+        "60bcd7b82bb17775be220e5448c9b714"
       ]
     },
     {
@@ -2650,6 +2663,9 @@
         "A breach this public becomes a script. After every major exchange hack, customers receive messages offering compensation, refunds, account verification or help moving funds to a 'safe wallet'. Expect them by email, text, phone and social media, and expect them to look right.",
         "**If you have a Binance account**\n- Binance has said it is covering losses itself. You do not need to claim, register or verify anything to be included.\n- Open the app or type the address yourself. Do not follow links in messages about the hack, however official they look.\n- Nobody from an exchange will ask for your password, your two-factor code or a recovery phrase, or ask you to move funds to another wallet for safety.\n- Turn on app- or hardware-based two-factor authentication and an anti-phishing code if you have not.\n- Decide how much you are willing to leave on any exchange. Coins held there are a claim on the company, not coins in your possession.",
         "— Sources: [TRM Labs](https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history) · [BeInCrypto, via Yahoo Finance](https://finance.yahoo.com/markets/crypto/articles/did-binance-hack-happen-detailed-120000357.html) · [Wikipedia, 2026 Binance hack](https://en.wikipedia.org/wiki/2026_Binance_hack)"
+      ],
+      "revisions": [
+        "f4824d0039cd9300efd23072e6bcaf15"
       ]
     },
     {
@@ -2686,6 +2702,9 @@
         "A protection fund is a promise by the company, backed by assets the company controls. It worked here because the loss was smaller than the fund. It is not deposit insurance.",
         "**After any exchange breach**\n- Wait for the exchange's own announcements, read in its app or on an address you typed yourself.\n- Ignore messages offering compensation, a refund form or help recovering your balance. Scammers start sending them within hours.\n- Nobody legitimate will ask you to move funds to a 'safe wallet' or to share a code or recovery phrase.\n- Once withdrawals reopen, decide how much you are comfortable leaving on any exchange.",
         "— Sources: [Hypernative](https://www.hypernative.io/insights/blog/how-spoofed-requests-got-bitgets-own-wallets-to-sign-away-387m) · [Wikipedia, Bitget](https://en.wikipedia.org/wiki/Bitget)"
+      ],
+      "revisions": [
+        "1427cb8f2614011317a9b806931340b0"
       ]
     },
     {
@@ -2713,7 +2732,7 @@
         "bug bounty"
       ],
       "paras": [
-        "On Sunday 6 September, someone withdrew 4,000 bitcoin, worth about $320 million, from the wallet that backs the Liquid Network, the Bitcoin sidechain built by Blockstream. A day later, 3,400 of those coins came back. The remaining 598 or so, worth roughly $47 million, did not.",
+        "On Sunday 6 September, someone withdrew just under 4,000 bitcoin, worth about $320 million, from the wallet that backs the Liquid Network, the Bitcoin sidechain built by Blockstream. A day later, 3,400 of those coins came back. The remaining 598 or so, worth roughly $47 million, did not.",
         "The people who took the coins describe themselves as white hats, the term for hackers who exploit a flaw in order to expose it. Whether that description holds depends on what happens to the rest.",
         "## What broke",
         "Liquid lets users hold a token called L-BTC that is meant to be backed one-for-one by bitcoin held in a wallet controlled by a federation of companies. The withdrawal emptied most of that wallet, which had held about 4,200 bitcoin.",
@@ -2727,6 +2746,155 @@
         "At the time of writing, the network remained paused while a fix and a coordinated restart were prepared, and L-BTC was not yet fully backed.",
         "**If you use Liquid**\n- Do not send bitcoin to Liquid peg-in addresses until the federation confirms the network has restarted.\n- No user action is needed to protect existing L-BTC. Anyone telling you to migrate, claim or re-verify your coins is running a scam.\n- Take status updates only from Liquid's and Blockstream's own channels, reached by typing the address yourself.",
         "— Sources: [CoinDesk](https://www.coindesk.com/markets/2026/09/08/white-hat-hackers-return-most-of-usd320m-bitcoin-taken-from-liquid-network) · [Bitcoin Magazine](https://bitcoinmagazine.com/news/liquid-gets-3400-btc-back-after-on-chain-talks-white-hats-keep-598-5-btc) · [Cointelegraph](https://cointelegraph.com/news/liquid-white-hats-return-270m-bitcoin-network-restart)"
+      ],
+      "revisions": [
+        "a2915f7f7ec85c789f784900872050c0"
+      ]
+    },
+    {
+      "slug": "seed-phrases-post-quantum",
+      "batch": "2026-12b",
+      "date": "2026-12-16",
+      "author": "lena",
+      "cover": "/covers/seed-phrase-post-quantum.svg",
+      "coverLabel": "Illustration: BTCSCAM graphics desk",
+      "title": "Your seed phrase will survive quantum computers. Your addresses may not",
+      "dek": "A quantum computer threatens the signatures that guard your coins, not the words that generate them. The same phrase can grow new, quantum-safe keys. Here is what changes, what does not, and the scam to expect.",
+      "kicker": "Explainer · Post-quantum",
+      "category": "field-guide",
+      "severity": "none",
+      "readMinutes": 7,
+      "sourceName": "NIST Post-Quantum Cryptography project",
+      "sourceUrl": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+      "tags": [
+        "quantum computing",
+        "seed phrase",
+        "BIP-39",
+        "post-quantum",
+        "self-custody",
+        "migration",
+        "Bitcoin"
+      ],
+      "paras": [
+        "Every few months a headline announces that quantum computers are coming for Bitcoin. The worry is reasonable. The conclusion many people draw from it, that their recovery phrase will one day stop working, is wrong, and scammers are already using that mistake.",
+        "The short version: a large enough quantum computer would break the signature scheme that proves you own your coins. It would not break the recovery phrase those keys come from. The words stay valid. What has to change is what gets built from them.",
+        "## Where the quantum threat actually lands",
+        "![The path from seed words to an address, showing that hashing steps resist quantum attack and the elliptic-curve step does not](/explainers/quantum-seed-pipeline.svg)\nA wallet is a chain of one-way steps. Only one link in it is known to fail against a quantum computer.",
+        "A recovery phrase is a human-readable encoding of a large random number: 128 bits for 12 words, 256 bits for 24. Your wallet runs that number through hash functions to produce a master secret, then through more hashing to produce each private key. Up to this point everything is hashing.",
+        "The next step is different. A private key is turned into a public key with elliptic-curve mathematics, and your coins are locked to that public key. Bitcoin does not use RSA, though the two are often mentioned together, because both fall to the same quantum method, Shor's algorithm. Given a public key, a sufficiently powerful quantum computer could work out the private key behind it.",
+        "Hash functions do not share that weakness. The best known quantum attack on them, Grover's algorithm, only speeds up guessing, roughly halving the effective strength in bits. That is why the standards bodies planning for quantum computers are replacing signature and key-exchange schemes, and keeping hash functions.",
+        "## Why the words stay good",
+        "Two things follow. First, a thief who used a quantum computer to recover one of your private keys could not work backwards from it to your recovery phrase. The steps between them are one-way hashes.",
+        "Second, guessing the phrase itself stays out of reach. Against a 24-word phrase, even Grover's algorithm would need around 2 to the power of 128 operations, far beyond any machine anyone knows how to build. A 12-word phrase drops to around 2 to the power of 64 on paper. That overstates the danger, because each guess requires thousands of rounds of slow hashing and Grover's method does not split neatly across many machines, but it is the reason 24 words is the better choice for anything you mean to keep for decades.",
+        "## Same seed, new keys",
+        "![One seed phrase feeding two branches: today's elliptic-curve addresses and future quantum-safe addresses](/explainers/quantum-same-seed-new-branch.svg)\nWallets already derive many kinds of address from one phrase by using different derivation paths. A quantum-safe signature scheme would be one more branch.",
+        "A recovery phrase is not tied to any one kind of key. It is a source of randomness, and wallets already use it to generate several different address types along different derivation paths. Quantum-safe signature schemes also start from a random secret. A wallet can generate those new keys from the same phrase, along a new path, with a new address format.",
+        "The building blocks exist. In August 2024 the US standards agency NIST finalised its first post-quantum standards, including two signature schemes, one of them built purely from hash functions. Bitcoin developers have published proposals for new quantum-resistant address types, among them BIP-360. None has been adopted, and there is no agreed timetable.",
+        "So the likely experience for someone holding a recovery phrase is undramatic. Your wallet software updates. It shows you a new kind of address, derived from the phrase you already have. You send your coins from the old address to the new one, signing with your device as you do today.",
+        "## Migrating, claiming and forks",
+        "What nobody can tell you yet is how a network would handle coins that are not moved in time. The options under discussion range from leaving migration entirely voluntary to restricting old-style spending after a deadline.",
+        "One idea in that debate matters for anyone who keeps a recovery phrase. Because a quantum attacker could obtain a private key but not the phrase behind it, researchers have proposed letting owners reclaim coins by proving, with a zero-knowledge proof, that they know the seed an address was derived from. Vitalik Buterin outlined a rescue of this kind for Ethereum in 2024: a fork that would switch off ordinary spending from existing accounts and let owners move their funds by proving they hold the seed. If a rule like that were adopted, or if a chain were to split and one side adopted it, the old phrase would be what establishes ownership under the new rules, whether you are claiming coins on the forked chain or moving them to it.",
+        "These are proposals, not plans. Any of them would need broad agreement, and whether the change arrives as a soft fork, a hard fork or a contested split is unknown. What can be said is that every serious design keeps the existing recovery phrase useful, because discarding it would strand everyone.",
+        "## Who is exposed first",
+        "Risk is not spread evenly. A public key is only visible on the blockchain in some cases, and those are the coins a quantum attacker could target without waiting.",
+        "**Exposure, from most to least**\n- **Very old coins paid directly to a public key**, including many mined in Bitcoin's first years.\n- **Reused addresses.** Spending from an address publishes its public key. Anything left there, or sent there again, is then exposed.\n- **Taproot addresses**, which contain a public key by design.\n- **Addresses that have only ever received.** These show only a hash of the public key until you spend from them.",
+        "Not reusing addresses has always been good practice for privacy. It is also the cheapest quantum precaution available today.",
+        "## The scam this will produce",
+        "The migration, whenever it comes, will be announced by wallet makers and argued over in public for years first. Scammers will not wait. Expect messages and websites offering a 'quantum-safe upgrade', a 'migration portal' or a 'claim tool' for a new chain, each asking you to enter your recovery phrase.",
+        "**What a real migration will and will not involve**\n- It will arrive as an update to wallet software you already use, obtained from the maker's own site.\n- It will move coins with a transaction you sign on your own device.\n- It will never require typing your recovery phrase into a website, a form, a chat or an email.\n- It will not have a deadline announced to you personally by text message or phone call.\n- Anyone offering to 'upgrade', 'convert' or 'register' your seed for you is stealing it.",
+        "**What to do now**\n- Nothing urgent. No quantum computer capable of this exists today.\n- Use a 24-word phrase for long-term holdings, and consider an added passphrase.\n- Stop reusing addresses.\n- Keep your wallet's firmware and software current, installed only from the maker's own site.\n- Keep your recovery phrase offline and private. That advice does not change in any future.",
+        "The recovery phrase was designed as the one thing you keep while everything built on top of it changes. That design holds through a change of signature scheme. The risk in the quantum transition is less the mathematics than the number of people who will be told, convincingly, that their words have expired and must be typed in somewhere to be renewed.",
+        "— Sources: [NIST Post-Quantum Cryptography project](https://csrc.nist.gov/projects/post-quantum-cryptography) · [BIP-39, mnemonic code for generating deterministic keys](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki) · [BIP-32, hierarchical deterministic wallets](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki) · [Vitalik Buterin, quantum emergency hard fork](https://ethresear.ch/t/how-to-hard-fork-to-save-most-users-funds-in-a-quantum-emergency/18901)"
+      ]
+    },
+    {
+      "slug": "bitwill-inheritance-product-watch",
+      "batch": "2026-12b",
+      "date": "2026-12-16",
+      "author": "mokafor",
+      "cover": "/covers/bitwill-inheritance.svg",
+      "coverLabel": "Illustration: BTCSCAM graphics desk, with the Bitwill wordmark",
+      "title": "Bitwill wants your bitcoin to reach your heirs without ever holding your keys",
+      "dek": "The inheritance service builds a plan from transactions you sign in advance. We read what it publishes, what it leaves out, and why any plan meant to last decades has to answer the quantum question.",
+      "kicker": "Product watch · Inheritance",
+      "category": "news",
+      "severity": "none",
+      "readMinutes": 6,
+      "sourceName": "Bitwill",
+      "sourceUrl": "https://bitwill.com/inheritance/",
+      "tags": [
+        "Bitwill",
+        "inheritance",
+        "self-custody",
+        "pre-signed transactions",
+        "post-quantum",
+        "estate planning",
+        "product watch"
+      ],
+      "paras": [
+        "Self-custody has a problem that no hardware wallet solves. If you are the only person who can move your bitcoin, then when you die, nobody can. Hand your family the recovery phrase in advance and you have given up the security you were protecting. Tell nobody and the coins are gone.",
+        "Bitwill, which describes itself as a non-custodial Bitcoin inheritance service operating since 2018, is one of several companies trying to close that gap. We read its published material to see how the design works and what a careful buyer should still ask.",
+        "## How the plan is built",
+        "According to Bitwill, a plan begins with a guided session to decide who inherits, under what conditions and when. The owner's own hardware wallet then signs a set of Bitcoin transactions in advance, each paying a chosen beneficiary. The company says those signed transactions are encrypted, split and distributed across independent infrastructure.",
+        "The trigger is dormancy. The owner sets a check-in schedule, from weekly to annual by the company's description, along with inactivity windows and any requirement for more than one party to confirm. If the owner stops checking in, the transactions are released and the bitcoin moves to the beneficiaries' wallets.",
+        "The central claim is that Bitwill holds instructions, not keys. Its site says keys never leave the owner's hardware wallet, that the company has no signing authority and cannot see balances, and that the signed transactions and fallback documentation would still work if the company shut down. Heirs, it says, are walked through the process and never have to handle a recovery phrase.",
+        "Two companion products extend the idea. Key Assure splits recovery information into shares using Shamir's Secret Sharing, an established technique in which no single share reveals anything. Panic Mode is described as an emergency protocol for coercion, seizure or border crossings, with a decoy wallet and time-locked responses.",
+        "## The quantum question",
+        "An inheritance plan is an unusual piece of cryptography because it is built to sit untouched for decades. That makes it the first place the move to post-quantum cryptography will be felt, in two ways.",
+        "The first is the stored plan. Anything encrypted and kept for a long time is exposed to what cryptographers call harvest now, decrypt later: an attacker copies the encrypted data today and waits for a machine that can open it. A plan made of signed transactions that sits in storage for twenty years needs encryption chosen with that in mind.",
+        "The second is the transactions themselves. If Bitcoin adopts quantum-resistant addresses and owners move their coins to them, transactions signed years earlier against the old addresses will no longer be spendable. Every plan built this way would need re-signing. Bitwill does describe a guided re-signing session for changing beneficiaries, with the existing plan staying in force until the new one is verified, which is the mechanism such a migration would require.",
+        "Bitwill's public pages do not name the encryption algorithms that protect stored plans, and we found no mention of post-quantum cryptography on the pages we read. That is not evidence of a weakness. It is a question the company's material leaves open, and one worth putting to any inheritance provider. For background, see our explainer on [why your recovery phrase survives quantum computers](/article/your-seed-phrase-will-survive-quantum-computers-your-addresses-may-not).",
+        "## What we could not verify",
+        "**Claims on Bitwill's site that come without supporting detail**\n- That $4 billion in bitcoin is protected and that it serves more than 100 high-net-worth clients. No method or source is given.\n- That the protocol is open source. We found no link to a code repository.\n- How dormancy is detected and how the fallback works if the company is gone. The principle is stated; the procedure is not.\n- Who runs it. No founders, team or company location are named on the pages we read.\n- What it costs. Pricing is discussed in a consultation, with a setup fee and an annual fee.",
+        "The service is also deliberately small. Bitwill says it takes on twelve families a quarter, with no self-service option, and it supports Bitcoin only.",
+        "## Questions to ask any inheritance service",
+        "**Before you trust a plan with your estate**\n- Does the provider ever see a recovery phrase or a private key? If yes, it is custody, whatever it is called.\n- If the company disappears, can my heirs complete the plan from what I hold myself? Ask to see how.\n- What exactly triggers a release, and what stops a false trigger while I am alive but unreachable?\n- Which algorithms protect the stored plan, and what is the path to post-quantum ones?\n- What happens to my plan when I move coins to a new address or a new address type?\n- Has the design been independently audited, and can I read the code?",
+        "None of this is a verdict on Bitwill. Pre-signed transactions held by a party with no keys are a sound basis for inheritance, and the company's stated limits on what it can see and do are the right ones. The details that would let an outsider confirm them are not yet public. This article is not financial or legal advice, and BTCSCAM has not tested the service.",
+        "— Sources: [Bitwill](https://bitwill.com/) · [Bitwill Inheritance Protocol](https://bitwill.com/inheritance/) · [Key Assure](https://bitwill.com/key-assure/) · [Panic Mode](https://bitwill.com/panic-mode/)"
+      ]
+    },
+    {
+      "slug": "keepcrypt-covert-seed-storage-product-watch",
+      "batch": "2026-12b",
+      "date": "2026-12-16",
+      "author": "dev",
+      "cover": "/covers/keepcrypt-hidden-in-plain-sight.svg",
+      "coverLabel": "Illustration: BTCSCAM graphics desk, with the Keepcrypt logo",
+      "title": "Keepcrypt hides your seed phrase in a door hinge, a bolt and a fake AAA battery",
+      "dek": "Metal seed backups survive a house fire. They do not survive being found. Keepcrypt's answer is to make the backup look like hardware nobody would steal.",
+      "kicker": "Product watch · Seed storage",
+      "category": "news",
+      "severity": "none",
+      "readMinutes": 5,
+      "sourceName": "Keepcrypt",
+      "sourceUrl": "https://keepcrypt.com/",
+      "tags": [
+        "Keepcrypt",
+        "seed phrase",
+        "cold storage",
+        "metal backup",
+        "physical security",
+        "self-custody",
+        "product watch"
+      ],
+      "paras": [
+        "A steel plate stamped with twenty-four words is an excellent defence against fire and flood. It is a poor defence against a burglar, a nosy guest or a border search, because it looks exactly like what it is. Anyone who has seen one knows what the words are worth.",
+        "Keepcrypt starts from that weakness. Its argument is that fire and water were solved years ago, and that the unsolved problem is the person who finds the backup. Its products store a recovery phrase offline inside objects that look like ordinary hardware.",
+        "## Three objects, one idea",
+        "The company's catalogue lists three. In each, the words are engraved by hand on a titanium insert sealed inside a stainless-steel body, using a carbide-tipped pen supplied in the box.",
+        "**The Keepcrypt range**\n- **Hinge.** A working four-inch door hinge whose titanium pin is engraved in twelve segments, one word each. One hinge holds 12 words; two hold 24. Listed at $99 and $179.\n- **Screw.** An M10 stainless fastener with a sealed cavity holding a titanium insert engraved with two words. Six screws hold 12 words; twelve hold 24. Listed at $100 and $159.\n- **Cell.** A shell the size and shape of an AAA battery, with a cap that unscrews to release an insert carrying six words, and printed wraps that make it look like a branded battery. Two cells hold 12 words; four hold 24. Listed at $100 and $159.",
+        "Only the first four letters of each word are engraved. That is enough, because the standard recovery-phrase word list was built so that [four letters identify every word](/article/a-text-says-your-keystone-was-accessed-remotely-it-is-a-scam-built-on-octobers-b). It also means the engraving is short, and that anyone who does find and open the object can read the phrase as easily as you can.",
+        "The design spreads a phrase across several objects, and across a room or a building. A single screw gives a finder two words out of twenty-four. Nothing in the range is electronic or connects to anything, and the company says it never sees, stores or recovers a customer's seed.",
+        "The principle is not limited to these three. Any object with a cavity and a reason to be ignored would serve, from a door latch to a capacitor on a circuit board. The catalogue we could see lists only the hinge, the screw and the cell.",
+        "## What the company claims, and what it shows",
+        "Keepcrypt cites the melting points of its materials, about 1,668°C for Grade 2 titanium and 1,400°C for 304 stainless steel, against typical house-fire temperatures. Those are properties of the metals and are not in dispute.",
+        "Other claims come without evidence on the pages we read. A comparison page describes the products as sealed to the IP67 standard, but links to no test report or certificate. We found no third-party testing of any kind, no named founders or team, and no company location. Product pages showed both 'Buy now' and 'Coming soon' labels, so check availability before relying on a listed price.",
+        "## The risks hiding creates",
+        "Concealment trades one risk for another. A backup nobody can find includes, eventually, you and your heirs.",
+        "**Before you hide a seed phrase in the fabric of your home**\n- **Write down where it is, separately.** A record of the hiding places, kept apart from the objects, is part of the backup. Without it the scheme fails the first time you forget.\n- **Plan for your heirs.** If nobody else knows a door hinge matters, the coins die with you. This is what inheritance planning is for.\n- **Hardware gets replaced.** Doors are rehung, fittings are changed by tradespeople and landlords, and dead batteries are thrown away by helpful relatives.\n- **You may move.** Anything fixed to a building has to be recovered before you hand back the keys.\n- **Check your engraving.** Restore the wallet from the engraved letters, on a wiped device, before you send funds to it.\n- **Obscurity is not encryption.** Anyone who reads this article knows what to look for. Consider a passphrase, so that the engraved words alone are not enough.",
+        "The idea is a sound one, and an old one: valuables are safest where nobody thinks to look. Splitting a phrase across unremarkable objects raises the cost of finding it far more than a thicker safe would. Whether these particular products deliver what their maker describes is something we cannot confirm without testing them, and we have not.",
+        "Disclosure: the BTCSCAM store sells a book safe carrying the Keepcrypt name. This article was not paid for, and it is not a recommendation to buy.",
+        "— Sources: [Keepcrypt](https://keepcrypt.com/) · [Hinge](https://keepcrypt.com/hinge) · [Screw](https://keepcrypt.com/screw) · [Cell](https://keepcrypt.com/cell) · [About](https://keepcrypt.com/about)"
       ]
     }
   ],
@@ -2838,5 +3006,13 @@
       "https://www.chainalysis.com/blog/crypto-sanctions-2026/",
       "https://www.trmlabs.com/resources/blog/a-record-breaking-year-for-cybercrime-key-findings-from-the-fbis-2024-ic3-report"
     ]
-  }
+  },
+  "contributors": [
+    {
+      "username": "jthakor",
+      "displayName": "Jay Thakor",
+      "role": "contributor",
+      "title": "Contributing Writer"
+    }
+  ]
 }

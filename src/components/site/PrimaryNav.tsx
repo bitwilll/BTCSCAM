@@ -30,6 +30,7 @@ const NAV: { label: string; href?: string; items?: [string, string][] }[] = [
     label: "SERVICES",
     items: [
       ["Wallet Test", "/wallet-test"],
+      ["Official Wallet Sites", "/official-wallet-sites"],
       ["Consultation", "/consultation"],
       ["Donate", "/donate"],
       ["For Satoshi", "/for-satoshi"],
@@ -52,7 +53,7 @@ export function PrimaryNav({ user, cartCount = 0 }: { user: NavUser; cartCount?:
 
   return (
     <nav className="sticky top-0 z-40 bg-masthead border-t border-ink rule-double">
-      <div className="mx-auto max-w-[1280px] px-6 flex items-center justify-between gap-3 flex-wrap">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 flex items-center justify-between gap-2 sm:gap-3">
         {/* desktop nav */}
         <div className="hidden lg:flex flex-wrap items-baseline">
           {NAV.map((g) => {
@@ -68,7 +69,7 @@ export function PrimaryNav({ user, cartCount = 0 }: { user: NavUser; cartCount?:
                 {g.href ? (
                   <Link
                     href={g.href}
-                    className={`inline-block px-4 py-[13px] font-sans text-[16px] hover:text-accent hover:no-underline ${
+                    className={`inline-block px-3 xl:px-4 py-[13px] font-sans text-[16px] hover:text-accent hover:no-underline ${
                       act ? "font-bold text-ink" : "font-normal text-body-2"
                     }`}
                   >
@@ -78,7 +79,7 @@ export function PrimaryNav({ user, cartCount = 0 }: { user: NavUser; cartCount?:
                   <button
                     onClick={() => setOpen(isOpen ? "" : g.label)}
                     aria-expanded={isOpen}
-                    className={`px-4 py-[13px] font-sans text-[16px] bg-transparent border-0 cursor-pointer hover:text-accent ${
+                    className={`px-3 xl:px-4 py-[13px] font-sans text-[16px] bg-transparent border-0 cursor-pointer hover:text-accent ${
                       act ? "font-bold text-ink" : "font-normal text-body-2"
                     }`}
                   >
@@ -108,7 +109,7 @@ export function PrimaryNav({ user, cartCount = 0 }: { user: NavUser; cartCount?:
 
         {/* mobile toggle */}
         <button
-          className="lg:hidden font-sans font-bold text-[16px] py-3 bg-transparent border-0 cursor-pointer"
+          className="lg:hidden font-sans font-bold text-[16px] py-3 pr-2 min-h-[44px] bg-transparent border-0 cursor-pointer whitespace-nowrap"
           onClick={() => setMobileOpen((v) => !v)}
           aria-expanded={mobileOpen}
           aria-label="Toggle menu"
@@ -117,10 +118,10 @@ export function PrimaryNav({ user, cartCount = 0 }: { user: NavUser; cartCount?:
         </button>
 
         {/* right actions */}
-        <div className="flex gap-[22px] py-[9px] font-sans text-[16px] items-center">
+        <div className="flex gap-4 xl:gap-[22px] py-[9px] font-sans text-[16px] items-center">
           <Link
             href="/cart"
-            className="text-body-2 inline-flex items-center gap-[7px] hover:underline underline-offset-4"
+            className="text-body-2 inline-flex items-center gap-[7px] min-h-[44px] hover:underline underline-offset-4"
           >
             CART
             {cartCount > 0 && (
@@ -145,7 +146,7 @@ export function PrimaryNav({ user, cartCount = 0 }: { user: NavUser; cartCount?:
           )}
           <Link
             href="/report"
-            className="px-4 py-[9px] font-sans text-[14px] tracking-[.05em] bg-ink text-paper border border-ink hover:bg-action-hover hover:no-underline"
+            className="px-3.5 sm:px-4 py-[9px] font-sans text-[14px] tracking-[.05em] whitespace-nowrap bg-ink text-paper border border-ink hover:bg-action-hover hover:no-underline"
           >
             REPORT A SCAM
           </Link>
@@ -172,7 +173,7 @@ export function PrimaryNav({ user, cartCount = 0 }: { user: NavUser; cartCount?:
                     <Link
                       key={href}
                       href={href}
-                      className="block px-8 py-2.5 font-sans text-[16px] text-body-2"
+                      className="block px-8 py-3 font-sans text-[16px] text-body-2"
                       onClick={() => setMobileOpen(false)}
                     >
                       {label}
@@ -182,18 +183,25 @@ export function PrimaryNav({ user, cartCount = 0 }: { user: NavUser; cartCount?:
               )}
             </div>
           ))}
-          <div className="px-6 py-3.5 flex gap-5">
+          <div className="px-6 py-2 flex flex-wrap gap-x-6">
             <Link
               href={user ? "/desk" : "/login"}
-              className="font-sans font-bold text-[16px]"
+              className="py-3 font-sans font-bold text-[16px]"
               onClick={() => setMobileOpen(false)}
             >
               {user ? "MY DESK" : "LOG IN"}
             </Link>
+            <Link
+              href="/subscribe"
+              className="py-3 font-sans font-bold text-[16px]"
+              onClick={() => setMobileOpen(false)}
+            >
+              SUBSCRIBE
+            </Link>
             {user?.isStaff && (
               <Link
                 href="/staff"
-                className="font-sans font-bold text-[16px]"
+                className="py-3 font-sans font-bold text-[16px]"
                 onClick={() => setMobileOpen(false)}
               >
                 STAFF

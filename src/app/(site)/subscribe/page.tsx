@@ -51,7 +51,7 @@ export default async function SubscribePage() {
         lede="Two free lists, one mission: help you spot the next rug before you're in it. No advertisers, no data selling — just what we've verified. Unsubscribe anytime."
       />
 
-      <div className="grid gap-6 lg:grid-cols-2 items-start">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 items-start [&>*]:min-w-0">
         {/* The Rug Report — shadow card */}
         <section className="bg-white shadow-card p-7 flex flex-col">
           <div className="flex items-center gap-2.5">

@@ -353,3 +353,47 @@ button:active {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* ── homepage hero (NewsCarousel) ───────────────────────────────────────
+   Desktop: cover art fills the slide behind the copy, under a bottom-up scrim.
+   Phone: the copy would land on top of the artwork, so the art becomes a full
+   16:9 strip across the top and the copy sits on solid ink beneath it. */
+.hero {
+  min-height: calc(100vh - 220px);
+}
+.hero-art,
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+}
+.hero-art {
+  background-size: cover;
+  background-position: center;
+}
+.hero-scrim {
+  background: linear-gradient(to top, rgba(10, 10, 8, 0.88) 0%, rgba(10, 10, 8, 0.45) 44%, rgba(10, 10, 8, 0.06) 100%);
+}
+.hero-arrow {
+  top: 50%;
+}
+@media (max-width: 639px) {
+  .hero {
+    min-height: calc(56.25vw + 440px);
+  }
+  .hero-art {
+    bottom: auto;
+    height: 56.25vw;
+  }
+  .hero-scrim {
+    background: linear-gradient(
+      to bottom,
+      rgba(10, 10, 8, 0) 0,
+      rgba(10, 10, 8, 0) calc(56.25vw - 96px),
+      #0b0b09 56.25vw,
+      #0b0b09 100%
+    );
+  }
+  .hero-arrow {
+    top: 28.125vw;
+  }
+}

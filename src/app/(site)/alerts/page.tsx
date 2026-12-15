@@ -44,21 +44,22 @@ function AlertItem({ alert }: { alert: AlertRow }) {
   return (
     <Link
       href="/database"
-      className="flex gap-3.5 px-2 py-3.5 border-b border-rule items-start flex-wrap bg-white transition-colors hover:bg-surface-dim hover:no-underline"
+      className="grid grid-cols-[auto_1fr] gap-x-3.5 gap-y-2.5 sm:flex sm:gap-3.5 sm:items-start px-3 sm:px-2 py-3.5 border-b border-rule bg-white transition-colors hover:bg-surface-dim hover:no-underline"
     >
-      <span className="flex-none min-w-[84px] text-center">
+      {/* Phone: severity and the dossier link share the top line, the text runs full width below. */}
+      <span className="flex-none sm:min-w-[84px] sm:text-center">
         <SeverityTag severity={alert.severity} />
       </span>
-      <div className="min-w-0 flex-1">
-        <div className="font-display text-[18px] leading-[1.4] text-ink">{alert.title}</div>
+      <div className="min-w-0 sm:flex-1 max-sm:order-3 max-sm:col-span-2">
+        <div className="font-display text-[18px] leading-[1.4] text-ink [overflow-wrap:anywhere]">{alert.title}</div>
         <div className="mt-1 text-[14px] text-meta">
           {(alert.chain ?? "Global").toUpperCase()} · {timeAgo(alert.createdAt)}
         </div>
         {alert.body && (
-          <p className="mt-1.5 text-[14px] leading-[1.5] text-body-2 max-w-[64ch]">{alert.body}</p>
+          <p className="mt-1.5 text-[15px] sm:text-[14px] leading-[1.5] text-body-2 max-w-[64ch] [overflow-wrap:anywhere]">{alert.body}</p>
         )}
       </div>
-      <span className="flex-none kicker text-accent">Dossier →</span>
+      <span className="flex-none kicker text-accent max-sm:order-2 max-sm:justify-self-end max-sm:self-center">Dossier →</span>
     </Link>
   );
 }

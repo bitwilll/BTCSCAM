@@ -138,13 +138,16 @@ export default async function AboutPage() {
             sortedTeam.map((m) => (
               <div
                 key={m.id}
-                className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-rule px-1 py-[13px] hover:bg-surface-dim"
+                className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-0.5 sm:flex sm:gap-x-6 border-b border-rule px-1 py-[13px] hover:bg-surface-dim"
               >
-                <Avatar name={m.displayName} size={36} />
-                <span className="min-w-0 flex-1 font-display text-[18px] text-ink">
+                {/* Phone: avatar beside a two-line name / role block; from sm up, one row. */}
+                <span className="max-sm:row-span-2">
+                  <Avatar name={m.displayName} size={36} />
+                </span>
+                <span className="min-w-0 sm:flex-1 font-display text-[18px] text-ink">
                   {m.displayName}
                 </span>
-                <span className="text-[16px] text-meta">
+                <span className="text-[15px] sm:text-[16px] text-meta">
                   {[m.title, ROLE_LABELS[m.role as Role] ?? m.role].filter(Boolean).join(" · ")}
                 </span>
               </div>

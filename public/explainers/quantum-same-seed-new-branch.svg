@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520"><rect width="1200" height="520" fill="#FCFBF9"/><rect width="1200" height="8" fill="#E8552D"/>
+<text x="48" y="56" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#B8431F" text-anchor="start" letter-spacing="2">SAME SEED, NEW BRANCH</text>
+<text x="48" y="98" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#101010" text-anchor="start">The phrase stays. The keys grown from it change.</text>
+<rect x="48" y="216" width="280" height="150" fill="#101010"/>
+<text x="72" y="252" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#FF8A63" text-anchor="start" letter-spacing="2">YOUR RECOVERY PHRASE</text>
+<text x="72" y="292" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#FCFBF9" text-anchor="start">The same 12 or 24</text><text x="72" y="322" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#FCFBF9" text-anchor="start">words you hold today</text>
+<text x="72" y="350" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#CFCAC2" text-anchor="start">Unchanged</text>
+<path d="M328 290C400 290 400 190 470 190" fill="none" stroke="#6B665E" stroke-width="4"/><path d="M328 290C400 290 400 400 470 400" fill="none" stroke="#E8552D" stroke-width="5"/>
+<rect x="470" y="140" width="682" height="104" fill="#F6EFE3" stroke="#101010" stroke-width="2"/><rect x="470" y="140" width="8" height="104" fill="#6B665E"/>
+<text x="498" y="172" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#6B665E" text-anchor="start" letter-spacing="2">TODAY</text>
+<text x="498" y="202" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#101010" text-anchor="start">Elliptic-curve keys and the addresses you use now</text>
+<text x="498" y="228" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#6B665E" text-anchor="start">Existing derivation paths. Vulnerable once a large quantum computer exists.</text>
+<rect x="470" y="350" width="682" height="104" fill="#F6EFE3" stroke="#E8552D" stroke-width="3"/><rect x="470" y="350" width="8" height="104" fill="#E8552D"/>
+<text x="498" y="382" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#B8431F" text-anchor="start" letter-spacing="2">AFTER AN UPGRADE</text>
+<text x="498" y="412" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#101010" text-anchor="start">Quantum-safe keys and a new address format</text>
+<text x="498" y="438" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#6B665E" text-anchor="start">A new derivation path from the same phrase. No such upgrade has been adopted yet.</text>
+<path d="M811 250V344" stroke="#101010" stroke-width="3.5" stroke-dasharray="8 7"/><path d="M800 332l11 12l11 -12" fill="none" stroke="#101010" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="832" y="278" width="320" height="40" fill="#FCFBF9"/><text x="836" y="292" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#101010" text-anchor="start">You move coins across with a transaction</text><text x="836" y="312" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#101010" text-anchor="start">signed on your own device.</text>
+<text x="48" y="494" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#D2322E" text-anchor="start">At no point does anyone need you to type your recovery phrase into a website.</text>
+</svg>

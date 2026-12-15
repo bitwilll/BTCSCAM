@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { WalletTestForm } from "./_components/WalletTestForm";
 
 export const dynamic = "force-dynamic";
@@ -34,6 +35,14 @@ export default async function WalletTestPage({
       </p>
 
       <WalletTestForm initialQuery={sp.q ?? ""} />
+
+      <p className="mt-5 text-[16px] leading-[1.6] text-body-2">
+        Checking a website instead of a wallet address?{" "}
+        <Link href="/official-wallet-sites" className="font-bold text-accent underline underline-offset-4">
+          See the official address for every major wallet
+        </Link>
+        .
+      </p>
 
       <div
         className="mt-7 border-t border-ink pt-4 grid gap-3.5"

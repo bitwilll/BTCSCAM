@@ -4,6 +4,8 @@ import { Avatar, ButtonLink, SectionHeader, StatBlock, Tag } from "@/components/
 import { CryptoPay } from "@/components/crypto/CryptoPay";
 import { CopyButton } from "@/components/crypto/CopyButton";
 import { usd, compactUsd, num, timeAgo } from "@/lib/format";
+import { isPlaceholderAddress } from "@/lib/constants";
+import { addressQr, payableMethods } from "@/lib/wallets";
 import { DonationPledgeForm } from "./_components/DonationPledgeForm";
 
 export const dynamic = "force-dynamic";
@@ -21,13 +23,17 @@ const IMPACT_LINES: [string, string][] = [
 ];
 
 export default async function DonatePage() {
-  const [recent, confirmedAgg, supporterCount, confirmedCount, btcWallet] = await Promise.all([
+  const [recent, confirmedAgg, supporterCount, confirmedCount, btcRow, methods] = await Promise.all([
     prisma.donation.findMany({ orderBy: { createdAt: "desc" }, take: 12 }),
     prisma.donation.aggregate({ _sum: { amountUsd: true }, where: { status: "confirmed" } }),
     prisma.donation.count(),
     prisma.donation.count({ where: { status: "confirmed" } }),
     prisma.cryptoWallet.findFirst({ where: { method: "BTC", isActive: true } }),
+    payableMethods(),
   ]);
+  // Only ever show a real, published address here.
+  const btcWallet = btcRow && !isPlaceholderAddress(btcRow.address) ? btcRow : null;
+  const btcQr = btcWallet ? await addressQr(btcWallet.address) : null;
 
   const confirmedCents = confirmedAgg._sum.amountUsd ?? 0;
 
@@ -103,13 +109,29 @@ export default async function DonatePage() {
             On-chain, transparent, auditable — the donation wallet is public and every outflow is
             published.
           </p>
-          {btcWallet ? (
+          {btcWallet && btcQr ? (
             <>
-              <code className="mono block border border-dark-line bg-[#12120D] px-3 py-2.5 font-semibold text-[16px] text-brand [overflow-wrap:anywhere]">
-                {btcWallet.address}
-              </code>
-              <div className="self-start bg-paper text-ink">
-                <CopyButton value={btcWallet.address} label="Copy address" />
+              <div className="flex flex-wrap items-start gap-4">
+                <div
+                  role="img"
+                  aria-label="QR code for the BTCSCAM Bitcoin donation address"
+                  className="h-[132px] w-[132px] flex-none bg-white p-1 [&_svg]:h-full [&_svg]:w-full"
+                  dangerouslySetInnerHTML={{ __html: btcQr }}
+                />
+                <div className="min-w-0 flex-1 basis-[160px]">
+                  <div className="kicker text-ticker">Bitcoin · {btcWallet.network}</div>
+                  <code className="mono mt-2 block border border-dark-line bg-[#12120D] px-3 py-2.5 font-semibold text-[15px] leading-[1.5] text-brand [overflow-wrap:anywhere]">
+                    {btcWallet.address}
+                  </code>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="bg-paper text-ink">
+                  <CopyButton value={btcWallet.address} label="Copy address" />
+                </div>
+                <a href="#send-crypto" className="text-[14px] text-ticker underline underline-offset-4 hover:text-paper">
+                  Other assets ↓
+                </a>
               </div>
             </>
           ) : (
@@ -147,7 +169,7 @@ export default async function DonatePage() {
               name on the supporters wall. All fields are optional — give anonymously if you like.
             </p>
             <div className="border border-ink bg-white p-6 sm:p-8">
-              <DonationPledgeForm />
+              <DonationPledgeForm methods={methods.length ? methods : undefined} />
             </div>
           </div>
         </div>

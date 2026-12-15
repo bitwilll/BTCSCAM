@@ -5,6 +5,7 @@ import { requireUser } from "@/lib/guards";
 import { PageHeader, SectionHeader } from "@/components/ui";
 import { CryptoPay } from "@/components/crypto/CryptoPay";
 import { usd, toStrArray } from "@/lib/format";
+import { payableMethods } from "@/lib/wallets";
 import { CheckoutForm } from "./_components/CheckoutForm";
 
 export const dynamic = "force-dynamic";
@@ -26,6 +27,7 @@ export default async function CheckoutPage() {
   if (items.length === 0) redirect("/cart");
 
   const subtotal = items.reduce((sum, i) => sum + i.product.priceUsd * i.quantity, 0);
+  const methods = await payableMethods();
 
   return (
     <div className="mx-auto max-w-[1140px] px-6 py-10 fade-up">
@@ -38,7 +40,7 @@ export default async function CheckoutPage() {
       <div className="grid gap-10 lg:grid-cols-[1fr_400px]">
         {/* ── Form + payment ── */}
         <div className="space-y-10">
-          <CheckoutForm defaultEmail={user.email} />
+          <CheckoutForm defaultEmail={user.email} methods={methods.length ? methods : undefined} />
 
           <section>
             <SectionHeader title="Accepted coins" />

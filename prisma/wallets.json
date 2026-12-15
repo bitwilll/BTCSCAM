@@ -1,0 +1,9 @@
+{
+  "wallets": [
+    { "method": "BTC", "network": "Bitcoin mainnet", "address": "bc1qtr4wefdmf7t6rqhmj5jvh758m740dh6pgk7yt0" },
+    { "method": "ETH", "network": "Ethereum mainnet", "address": "0xdb811ea11127953f522c319899bbacff642ef0a5" },
+    { "method": "USDT", "network": "TRON (TRC-20)", "address": "THcyr4Y6aDLYzx82yn14qmddhpJUEHxmMm" },
+    { "method": "TRX", "network": "TRON mainnet", "address": "THcyr4Y6aDLYzx82yn14qmddhpJUEHxmMm" }
+  ],
+  "retired": ["XMR", "XRP"]
+}

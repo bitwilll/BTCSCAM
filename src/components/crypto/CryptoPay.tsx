@@ -1,5 +1,6 @@
-import QRCode from "qrcode";
 import { prisma } from "@/lib/db";
+import { isPlaceholderAddress } from "@/lib/constants";
+import { addressQr } from "@/lib/wallets";
 import { CryptoPaymentPanel, type WalletView } from "./CryptoPaymentPanel";
 
 /**
@@ -16,18 +17,20 @@ export async function CryptoPay({ methods }: { methods?: string[] }) {
     .catch(() => []);
 
   const views: WalletView[] = await Promise.all(
-    wallets.map(async (w) => ({
-      method: w.method,
-      label: w.label,
-      network: w.network,
-      address: w.address,
-      memo: w.memo,
-      qrSvg: await QRCode.toString(w.address, {
-        type: "svg",
-        margin: 0,
-        color: { dark: "#101010", light: "#ffffff" },
-      }),
-    })),
+    wallets.map(async (w) => {
+      // No address published yet: keep the method listed, but never render a
+      // placeholder as something to pay to.
+      const pending = isPlaceholderAddress(w.address);
+      return {
+        method: w.method,
+        label: w.label,
+        network: w.network,
+        address: pending ? "" : w.address,
+        memo: pending ? null : w.memo,
+        qrSvg: pending ? "" : await addressQr(w.address),
+        pending,
+      };
+    }),
   );
 
   if (!views.length)
@@ -37,5 +40,7 @@ export async function CryptoPay({ methods }: { methods?: string[] }) {
       </div>
     );
 
+  // Methods that can actually be paid to come first.
+  views.sort((a, b) => Number(a.pending) - Number(b.pending));
   return <CryptoPaymentPanel wallets={views} />;
 }

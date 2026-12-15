@@ -50,12 +50,8 @@ export function NewsCarousel({ slides }: { slides: HeroSlide[] }) {
     <section
       aria-roledescription="carousel"
       aria-label="Latest headlines"
-      className="relative block w-screen overflow-hidden"
-      style={{
-        marginLeft: "calc(50% - 50vw)",
-        minHeight: "calc(100vh - 220px)",
-        backgroundColor: "#101010",
-      }}
+      className="hero relative block w-screen overflow-hidden"
+      style={{ marginLeft: "calc(50% - 50vw)", backgroundColor: "#101010" }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -72,16 +68,17 @@ export function NewsCarousel({ slides }: { slides: HeroSlide[] }) {
             opacity: idx === active ? 1 : 0,
             pointerEvents: idx === active ? "auto" : "none",
             backgroundColor: "#101010",
-            backgroundImage: `linear-gradient(to top, rgba(10,10,8,.86) 0%, rgba(10,10,8,.4) 44%, rgba(10,10,8,.06) 100%)${
-              s.image ? `, url(${s.image})` : ""
-            }`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
           }}
         >
-          <div className="w-full max-w-[1140px] px-6">
-            <div className="py-10" style={{ paddingInline: "clamp(24px,4vw,48px)" }}>
-              <div className="flex items-center gap-3">
+          {/* Artwork and scrim are separate layers so a phone can stack them (globals.css,
+              .hero-*): full 16:9 art on top, copy on solid ink below. */}
+          {s.image && (
+            <span aria-hidden="true" className="hero-art" style={{ backgroundImage: `url(${s.image})` }} />
+          )}
+          <span aria-hidden="true" className="hero-scrim" />
+          <div className="relative w-full max-w-[1140px] sm:px-6">
+            <div className="pt-6 pb-14 sm:py-10" style={{ paddingInline: "clamp(24px,4vw,48px)" }}>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                 <span className="kicker text-brand">{s.kicker}</span>
                 {s.severity && s.severity !== "none" && (
                   <span
@@ -95,8 +92,8 @@ export function NewsCarousel({ slides }: { slides: HeroSlide[] }) {
               <span
                 className="block mt-3.5 font-display text-paper max-w-[22ch]"
                 style={{
-                  fontSize: "clamp(32px,4.5vw,54px)",
-                  lineHeight: 1.1,
+                  fontSize: "clamp(27px,4.5vw,54px)",
+                  lineHeight: 1.12,
                   textWrap: "balance",
                   textShadow: "0 2px 20px rgba(0,0,0,.6)",
                 }}
@@ -105,7 +102,7 @@ export function NewsCarousel({ slides }: { slides: HeroSlide[] }) {
               </span>
               {s.dek && (
                 <p
-                  className="mt-4 text-[18px] leading-[1.6] max-w-[52ch]"
+                  className="mt-3 sm:mt-4 text-[16px] sm:text-[18px] leading-[1.55] sm:leading-[1.6] max-w-[52ch] max-sm:line-clamp-3"
                   style={{
                     color: "rgba(252,251,249,.9)",
                     textWrap: "pretty",
@@ -132,7 +129,7 @@ export function NewsCarousel({ slides }: { slides: HeroSlide[] }) {
           {/* progress dots */}
           <div
             className="absolute z-10 flex gap-2"
-            style={{ left: "clamp(24px,4vw,48px)", bottom: 22 }}
+            style={{ left: "clamp(24px,4vw,48px)", bottom: 9 }}
           >
             {slides.map((s, idx) => (
               <button
@@ -141,12 +138,16 @@ export function NewsCarousel({ slides }: { slides: HeroSlide[] }) {
                 aria-label={`Show headline ${idx + 1} of ${n}`}
                 aria-current={idx === active}
                 onClick={() => go(idx)}
-                className="h-[6px] rounded-full transition-all duration-300 cursor-pointer"
-                style={{
-                  width: idx === active ? 30 : 10,
-                  background: idx === active ? "#E8552D" : "rgba(252,251,249,.5)",
-                }}
-              />
+                className="group/dot grid h-8 place-items-center cursor-pointer"
+              >
+                <span
+                  className="block h-[6px] rounded-full transition-all duration-300"
+                  style={{
+                    width: idx === active ? 30 : 12,
+                    background: idx === active ? "#E8552D" : "rgba(252,251,249,.6)",
+                  }}
+                />
+              </button>
             ))}
           </div>
           {/* prev / next */}
@@ -154,7 +155,7 @@ export function NewsCarousel({ slides }: { slides: HeroSlide[] }) {
             type="button"
             aria-label="Previous headline"
             onClick={() => go(active - 1)}
-            className="absolute z-10 top-1/2 -translate-y-1/2 left-2 sm:left-4 w-11 h-11 grid place-items-center text-[30px] leading-none text-paper/70 hover:text-paper cursor-pointer"
+            className="hero-arrow absolute z-10 -translate-y-1/2 left-1 sm:left-4 w-11 h-11 grid place-items-center text-[30px] leading-none text-paper/80 hover:text-paper cursor-pointer"
           >
             ‹
           </button>
@@ -162,7 +163,7 @@ export function NewsCarousel({ slides }: { slides: HeroSlide[] }) {
             type="button"
             aria-label="Next headline"
             onClick={() => go(active + 1)}
-            className="absolute z-10 top-1/2 -translate-y-1/2 right-2 sm:right-4 w-11 h-11 grid place-items-center text-[30px] leading-none text-paper/70 hover:text-paper cursor-pointer"
+            className="hero-arrow absolute z-10 -translate-y-1/2 right-1 sm:right-4 w-11 h-11 grid place-items-center text-[30px] leading-none text-paper/80 hover:text-paper cursor-pointer"
           >
             ›
           </button>

@@ -49,7 +49,7 @@ export function ArticleRow({
   return (
     <Link
       href={`/article/${article.slug}`}
-      className="flex gap-[22px] items-start py-[22px] border-b border-rule group hover:no-underline"
+      className="flex flex-col-reverse gap-3.5 sm:flex-row sm:gap-[22px] sm:items-start py-[22px] border-b border-rule group hover:no-underline"
     >
       <div className="min-w-0 flex-1">
         <div className="flex gap-3 items-baseline flex-wrap">
@@ -60,7 +60,7 @@ export function ArticleRow({
           )}
         </div>
         <span
-          className="block mt-2 font-display text-[24px] leading-[1.25] text-ink group-hover:underline underline-offset-4 decoration-1"
+          className="block mt-2 font-display text-[22px] sm:text-[24px] leading-[1.25] text-ink group-hover:underline underline-offset-4 decoration-1"
         >
           {article.title}
         </span>
@@ -75,7 +75,7 @@ export function ArticleRow({
         </div>
       </div>
       <div
-        className="flex-none w-[150px] h-[100px] bg-surface-alt bg-cover bg-center max-sm:w-[104px] max-sm:h-[70px]"
+        className="flex-none w-full aspect-[16/9] sm:w-[150px] sm:h-[100px] sm:aspect-auto bg-surface-alt bg-cover bg-center"
         style={article.coverImageUrl ? { backgroundImage: `url(${article.coverImageUrl})` } : undefined}
         aria-hidden="true"
       />

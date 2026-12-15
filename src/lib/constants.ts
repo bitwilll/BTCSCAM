@@ -219,18 +219,23 @@ export const CONSULT_TOPICS = [
 
 export const CONSULT_STATUSES = ["new", "scheduled", "in_progress", "closed"] as const;
 
-// Crypto payment methods (donations + store). Addresses are placeholders in seed.
+// Crypto payment methods (donations + store). The receiving addresses live in the
+// CryptoWallet table; prisma/wallets.json holds the published ones and
+// scripts/sync-wallets.ts fills them in. A method with no address yet keeps a
+// PLACEHOLDER value and is shown as "address pending", never as something to pay to.
 export const CRYPTO_METHODS = [
   { method: "BTC", label: "Bitcoin", network: "Bitcoin mainnet" },
-  { method: "ETH", label: "Ethereum", network: "ERC-20" },
-  { method: "USDT", label: "Tether", network: "ERC-20 / TRC-20" },
-  { method: "USDC", label: "USD Coin", network: "ERC-20" },
-  { method: "XMR", label: "Monero", network: "Monero" },
-  { method: "XRP", label: "XRP", network: "XRP Ledger" },
-  { method: "TRX", label: "TRON", network: "TRC-20" },
+  { method: "ETH", label: "Ethereum", network: "Ethereum mainnet" },
+  { method: "USDT", label: "Tether", network: "TRON (TRC-20)" },
+  { method: "USDC", label: "USD Coin", network: "Ethereum (ERC-20)" },
+  { method: "TRX", label: "TRON", network: "TRON mainnet" },
   { method: "CRYPT", label: "CryptoCoin", network: "Native" },
   { method: "OSM", label: "Osmosis", network: "Cosmos / IBC" },
 ] as const;
+
+/** True while a wallet row still carries its seed placeholder instead of a real address. */
+export const isPlaceholderAddress = (address: string | null | undefined) =>
+  !address || address.startsWith("PLACEHOLDER");
 
 export const SITE = {
   name: "BTCSCAM.COM",

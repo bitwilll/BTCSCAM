@@ -140,13 +140,19 @@ function renderBlocks(blocks: Block[]) {
       case "figure":
         return (
           <figure key={i} style={{ marginTop: 36 }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={b.src}
-              alt={b.alt}
-              loading="lazy"
-              className="block w-full h-auto border border-ink"
-            />
+            {/* Explainer diagrams ship a portrait twin (name-m.svg) whose text stays
+                readable on a phone; every file under /explainers has one. */}
+            <picture>
+              {b.src.startsWith("/explainers/") && b.src.endsWith(".svg") && (
+                <source media="(max-width: 640px)" srcSet={b.src.replace(/\.svg$/, "-m.svg")} />
+              )}
+              <img
+                src={b.src}
+                alt={b.alt}
+                loading="lazy"
+                className="block w-full h-auto border border-ink bg-paper"
+              />
+            </picture>
             {b.caption && (
               <figcaption className="mt-2 text-[14px] leading-[1.5] text-meta">
                 {inline(b.caption)}

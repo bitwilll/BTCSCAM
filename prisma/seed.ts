@@ -36,7 +36,11 @@ type AuthFigures = {
   figures: { label: string; value: string; source: string }[];
   todaysNumber: string; todaysNumberBasis: string; sources: string[];
 } | null;
-type AuthenticData = { scams: AuthScam[]; articles: AuthArticle[]; alerts: AuthAlert[]; figures: AuthFigures };
+type Contributor = { username: string; displayName: string; role?: string; title?: string };
+type AuthenticData = {
+  scams: AuthScam[]; articles: AuthArticle[]; alerts: AuthAlert[]; figures: AuthFigures;
+  contributors?: Contributor[];
+};
 
 const authentic = JSON.parse(
   readFileSync(join(__dirname, "authentic-data.json"), "utf8"),
@@ -209,7 +213,11 @@ async function main() {
   // Author lookup by key, for articles that carry their own author assignment.
   const userByKey: Record<string, { id: string }> = {
     dev, lena, mara, manager, contributor, hexdiver: contributor, jmanager: manager, mokafor: mara,
+    dpatel: dev, lvogt: lena,
   };
+  // Outside bylines listed in the data file.
+  for (const c of authentic.contributors ?? [])
+    userByKey[c.username] = await u(c.username, c.displayName, c.role ?? "contributor", c.title);
 
   for (const a of authentic.articles) {
     const meta = ART[a.slug];
@@ -358,11 +366,24 @@ async function main() {
     await prisma.product.create({ data: { slug: slug(p.name), name: p.name, description: p.description, priceUsd: p.priceUsd, category: p.category, badge: "badge" in p ? (p as { badge?: string }).badge : undefined, imageUrl, imageLabels: [p.label] } });
   }
 
-  // Crypto wallets (PLACEHOLDER addresses — replace before going live)
+  // Crypto wallets: published addresses from prisma/wallets.json; any method without
+  // one keeps a PLACEHOLDER and is shown on the site as "address pending".
+  const published = (
+    JSON.parse(readFileSync(join(__dirname, "wallets.json"), "utf8")) as {
+      wallets: { method: string; network: string; address: string }[];
+    }
+  ).wallets;
   let order = 0;
   for (const m of CRYPTO_METHODS) {
+    const w = published.find((x) => x.method === m.method);
     await prisma.cryptoWallet.create({
-      data: { method: m.method, label: m.label, network: m.network, address: `PLACEHOLDER-${m.method}-ADDRESS-REPLACE-ME`, order: order++ },
+      data: {
+        method: m.method,
+        label: m.label,
+        network: w?.network ?? m.network,
+        address: w?.address ?? `PLACEHOLDER-${m.method}-ADDRESS-REPLACE-ME`,
+        order: order++,
+      },
     });
   }
 

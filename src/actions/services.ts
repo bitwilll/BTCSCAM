@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
-import { CRYPTO_METHODS, CONSULT_TOPICS } from "@/lib/constants";
+import { CRYPTO_METHODS, CONSULT_TOPICS, isPlaceholderAddress } from "@/lib/constants";
 
 // Shared result shape for client-invoked actions (useActionState).
 export type ServiceState = { ok: boolean; error?: string; message?: string } | null;
@@ -64,7 +64,7 @@ export async function recordDonation(
   const d = parsed.data;
 
   const wallet = await prisma.cryptoWallet.findUnique({ where: { method: d.cryptoMethod } });
-  if (!wallet || !wallet.isActive)
+  if (!wallet || !wallet.isActive || isPlaceholderAddress(wallet.address))
     return { ok: false, error: "That payment method is unavailable right now." };
 
   await prisma.donation.create({

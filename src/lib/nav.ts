@@ -44,6 +44,7 @@ export const FOOTER_NAV: { heading: string; links: NavLink[] }[] = [
       { label: "Front Page", href: "/" },
       { label: "Crypto Scam Alerts", href: "/alerts" },
       { label: "Scam Database", href: "/database" },
+      { label: "Official Wallet Sites", href: "/official-wallet-sites" },
       { label: "ScamCast", href: "/scamcast" },
       { label: "Magazine", href: "/magazine" },
       { label: "The Rug Report", href: "/rug-report" },

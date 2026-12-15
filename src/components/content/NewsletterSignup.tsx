@@ -29,21 +29,21 @@ export function NewsletterSignup({
       }}
       className="w-full"
     >
-      <div className="flex gap-2">
+      <div className="flex flex-col gap-2 sm:flex-row">
         <input
           type="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@email.com"
-          className={`flex-1 px-3 py-3 text-sm border focus:outline-none ${
+          className={`min-w-0 flex-1 px-3 py-3 text-[16px] border focus:outline-none ${
             dark ? "bg-white/10 border-white/25 text-paper placeholder:text-paper/40" : "bg-paper border-line text-ink"
           }`}
         />
         <button
           type="submit"
           disabled={pending}
-          className="kicker bg-btc text-black px-5 hover:bg-btc-dark hover:text-white disabled:opacity-50"
+          className="kicker flex-none bg-btc text-black px-5 py-3 sm:py-0 hover:bg-btc-dark hover:text-white disabled:opacity-50"
         >
           {pending ? "…" : cta}
         </button>

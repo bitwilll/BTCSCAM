@@ -5,7 +5,15 @@ import { placeOrder, type CheckoutState } from "@/actions/store";
 import { CRYPTO_METHODS } from "@/lib/constants";
 import { Button } from "@/components/ui";
 
-export function CheckoutForm({ defaultEmail }: { defaultEmail: string }) {
+type Method = { method: string; label: string; network: string };
+
+export function CheckoutForm({
+  defaultEmail,
+  methods = CRYPTO_METHODS,
+}: {
+  defaultEmail: string;
+  methods?: readonly Method[];
+}) {
   const [state, action, pending] = useActionState<CheckoutState, FormData>(placeOrder, null);
 
   return (
@@ -39,11 +47,11 @@ export function CheckoutForm({ defaultEmail }: { defaultEmail: string }) {
           <span className="kicker mb-1.5 block text-ink">Pay with</span>
           <select
             name="cryptoMethod"
-            defaultValue="BTC"
+            defaultValue={methods[0]?.method}
             required
             className="w-full border border-ink bg-paper px-3.5 py-2.5 text-[16px] text-ink focus:outline-none"
           >
-            {CRYPTO_METHODS.map((m) => (
+            {methods.map((m) => (
               <option key={m.method} value={m.method}>
                 {m.label} ({m.method}) — {m.network}
               </option>

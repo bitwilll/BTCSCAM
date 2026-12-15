@@ -5,7 +5,9 @@ import { recordDonation, type ServiceState } from "@/actions/services";
 import { Button } from "@/components/ui";
 import { CRYPTO_METHODS } from "@/lib/constants";
 
-export function DonationPledgeForm() {
+type Method = { method: string; label: string };
+
+export function DonationPledgeForm({ methods = CRYPTO_METHODS }: { methods?: readonly Method[] }) {
   const [state, action, pending] = useActionState<ServiceState, FormData>(recordDonation, null);
 
   return (
@@ -33,10 +35,10 @@ export function DonationPledgeForm() {
           <span className="kicker text-meta">Asset</span>
           <select
             name="cryptoMethod"
-            defaultValue="BTC"
+            defaultValue={methods[0]?.method}
             className="mt-2 w-full border border-ink bg-white px-4 py-[13px] font-sans text-[16px] outline-ink"
           >
-            {CRYPTO_METHODS.map((m) => (
+            {methods.map((m) => (
               <option key={m.method} value={m.method}>
                 {m.label} · {m.method}
               </option>

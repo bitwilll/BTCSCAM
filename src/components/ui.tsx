@@ -158,8 +158,8 @@ export function SectionHeader({
 }) {
   return (
     <div className={`flex items-center gap-[18px] mb-5 ${className}`}>
-      <h2 className="kicker text-ink shrink-0">{title}</h2>
-      <div className="flex-1 border-t border-ink" />
+      <h2 className="kicker text-ink min-w-0 sm:shrink-0">{title}</h2>
+      <div className="flex-1 min-w-[12px] border-t border-ink" />
       {action && (
         <Link href={action.href} className="kicker text-meta hover:text-ink shrink-0">
           {action.label} →

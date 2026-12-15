@@ -6,7 +6,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/guards";
 import { orderNumber } from "@/lib/format";
-import { CRYPTO_METHODS } from "@/lib/constants";
+import { CRYPTO_METHODS, isPlaceholderAddress } from "@/lib/constants";
 
 export type ActionResult = { ok: boolean; error?: string; message?: string };
 export type CheckoutState = { error?: string } | null;
@@ -110,6 +110,9 @@ export async function placeOrder(_prev: CheckoutState, formData: FormData): Prom
 
   const { name, email, address, city, country, zip, cryptoMethod } = parsed.data;
   const wallet = await prisma.cryptoWallet.findUnique({ where: { method: cryptoMethod } });
+  // Never open an order that tells the buyer to pay a placeholder.
+  if (!wallet || !wallet.isActive || isPlaceholderAddress(wallet.address))
+    return { error: "That payment method is unavailable right now. Please pick another." };
 
   const oNum = orderNumber();
   const timeline: TimelineEntry[] = [

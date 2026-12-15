@@ -10,6 +10,8 @@ export type WalletView = {
   address: string;
   memo?: string | null;
   qrSvg: string;
+  /** No receiving address has been published for this method yet. */
+  pending?: boolean;
 };
 
 export function CryptoPaymentPanel({ wallets }: { wallets: WalletView[] }) {
@@ -20,23 +22,41 @@ export function CryptoPaymentPanel({ wallets }: { wallets: WalletView[] }) {
   return (
     <div className="border-2 border-ink bg-paper">
       {/* method tabs */}
-      <div className="flex flex-wrap border-b border-line">
+      <div className="flex flex-wrap border-b border-line" role="tablist" aria-label="Asset">
         {wallets.map((x) => (
           <button
             key={x.method}
+            type="button"
+            role="tab"
+            aria-selected={x.method === active}
             onClick={() => setActive(x.method)}
-            className={`kicker px-3 py-2.5 border-r border-line ${
+            className={`kicker min-h-[44px] px-4 py-2.5 border-r border-line ${
               x.method === active ? "bg-ink text-paper" : "bg-paper-2 text-ink-600 hover:bg-panel"
-            }`}
+            } ${x.pending && x.method !== active ? "text-ink-400" : ""}`}
           >
             {x.method}
           </button>
         ))}
       </div>
 
-      <div className="p-5 grid sm:grid-cols-[160px_1fr] gap-5 items-start">
+      {w.pending ? (
+        <div className="p-5">
+          <div className="flex items-center gap-2 mb-1">
+            <span className="font-display text-2xl text-ink">{w.label}</span>
+            <span className="kicker text-ink-400">{w.method}</span>
+          </div>
+          <p className="mt-2 max-w-[56ch] text-[16px] leading-[1.6] text-body-2">
+            No {w.label} address has been published yet. Please do not send {w.method} to any
+            address that claims to be ours. Choose another asset above for now.
+          </p>
+        </div>
+      ) : (
+
+      <div className="p-5 grid sm:grid-cols-[176px_1fr] gap-5 items-start">
         <div
-          className="w-[160px] h-[160px] bg-white border border-line p-2 mx-auto sm:mx-0 [&_svg]:w-full [&_svg]:h-full"
+          role="img"
+          aria-label={`QR code for the ${w.label} address`}
+          className="w-[176px] h-[176px] bg-white border border-line p-1 mx-auto sm:mx-0 [&_svg]:w-full [&_svg]:h-full"
           dangerouslySetInnerHTML={{ __html: w.qrSvg }}
         />
         <div className="min-w-0">
@@ -65,6 +85,7 @@ export function CryptoPaymentPanel({ wallets }: { wallets: WalletView[] }) {
           </p>
         </div>
       </div>
+      )}
     </div>
   );
 }

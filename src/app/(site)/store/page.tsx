@@ -2,7 +2,14 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
 import { EmptyState, ButtonLink } from "@/components/ui";
-import { ProductCard } from "./_components/ProductCard";
+import { ProductCard, type TileVariant } from "./_components/ProductCard";
+
+// Mosaic rhythm, repeating every ten products: one 2×2 feature, one wide tile and two
+// tall tiles among standard ones. That is 16 cells, so on the four-column grid every
+// run of ten packs into four full rows with no holes.
+const MOSAIC: Partial<Record<number, TileVariant>> = { 0: "feature", 3: "wide", 4: "tall", 6: "tall" };
+// A short list (a narrow category filter) stays a plain grid: too few tiles to pack.
+const MOSAIC_MIN = 6;
 
 export const dynamic = "force-dynamic";
 
@@ -92,11 +99,15 @@ export default async function StorePage({
           </div>
         ) : (
           <div
-            className="mt-7 grid gap-[18px]"
-            style={{ gridTemplateColumns: "repeat(auto-fill,minmax(280px,1fr))" }}
+            className="mt-7 grid grid-cols-1 gap-[18px] sm:grid-cols-2 lg:grid-cols-4"
+            style={{ gridAutoFlow: "dense" }}
           >
-            {products.map((p) => (
-              <ProductCard key={p.id} product={p} />
+            {products.map((p, i) => (
+              <ProductCard
+                key={p.id}
+                product={p}
+                variant={products.length >= MOSAIC_MIN ? (MOSAIC[i % 10] ?? "standard") : "standard"}
+              />
             ))}
           </div>
         )}

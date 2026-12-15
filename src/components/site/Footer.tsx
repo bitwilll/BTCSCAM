@@ -17,14 +17,14 @@ export async function Footer() {
           </div>
         </div>
         {FOOTER_NAV.map((col) => (
-          <div key={col.heading} className="min-w-0" style={{ flex: "1 1 170px" }}>
+          <div key={col.heading} className="min-w-0" style={{ flex: "1 1 130px" }}>
             <div className="kicker text-meta">{col.heading}</div>
-            <div className="flex flex-col gap-[11px] mt-3.5">
+            <div className="flex flex-col gap-0 sm:gap-[11px] mt-2 sm:mt-3.5">
               {col.links.map((l) => (
                 <Link
                   key={l.href + l.label}
                   href={l.href}
-                  className="text-[14px] text-ink-700 hover:underline underline-offset-4"
+                  className="py-2 sm:py-0 text-[15px] sm:text-[14px] text-ink-700 hover:underline underline-offset-4"
                 >
                   {l.label}
                 </Link>
