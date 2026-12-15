@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
@@ -29,9 +30,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 // ── v4 body parser ────────────────────────────────────────────────────────
-// "## "  → Fraunces h2 · "### " (+ following "- " lines) → orange-top
-// checklist card · "> " → blockquote · bare "- " lines → prose-bs ul · else p.
+// "## "  → Fraunces h2 · "### " or a lone "**Title**" line (+ following "- " lines)
+// → orange-top checklist card · "> " → blockquote · bare "- " lines → prose-bs ul ·
+// "![alt](/path)" (+ optional caption line) → figure · else p.
+// Inline: **bold** and [label](url) links.
 type Block =
+  | { kind: "figure"; src: string; alt: string; caption: string }
   | { kind: "p"; text: string }
   | { kind: "h2"; text: string }
   | { kind: "quote"; text: string }
@@ -52,6 +56,20 @@ function parseBody(body: string): Block[] {
       .map((l) => l.trim())
       .filter(Boolean);
 
+    const img = lines[0]?.match(/^!\[([^\]]*)\]\(((?:\/|https:\/\/)[^)\s]+)\)$/);
+    if (img) {
+      blocks.push({ kind: "figure", alt: img[1], src: img[2], caption: lines.slice(1).join(" ") });
+      continue;
+    }
+    const boldTitle = lines[0]?.match(/^\*\*([^*]+)\*\*:?$/);
+    if (boldTitle && lines.length > 1 && lines.slice(1).every((l) => l.startsWith("- "))) {
+      blocks.push({
+        kind: "checklist",
+        title: boldTitle[1].trim(),
+        items: lines.slice(1).map((l) => l.slice(2).trim()),
+      });
+      continue;
+    }
     if (block.startsWith("### ")) {
       const title = lines[0].slice(4).trim();
       let items = lines
@@ -88,18 +106,61 @@ function parseBody(body: string): Block[] {
   return blocks;
 }
 
+/** Inline **bold** and [label](url) links inside a run of body text. */
+function inline(text: string): ReactNode[] {
+  return text
+    .split(/(\*\*[^*]+\*\*|\[[^\]]+\]\((?:https?:\/\/|\/)[^)\s]+\))/g)
+    .filter(Boolean)
+    .map((part, i) => {
+      if (/^\*\*[^*]+\*\*$/.test(part)) return <strong key={i}>{part.slice(2, -2)}</strong>;
+      const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+      if (link) {
+        const external = link[2].startsWith("http");
+        return (
+          <a
+            key={i}
+            href={link[2]}
+            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          >
+            {link[1]}
+          </a>
+        );
+      }
+      return part;
+    });
+}
+
 function renderBlocks(blocks: Block[]) {
   return blocks.map((b, i) => {
     switch (b.kind) {
       case "h2":
-        return <h2 key={i}>{b.text}</h2>;
+        return <h2 key={i}>{inline(b.text)}</h2>;
       case "quote":
         return <blockquote key={i}>“{b.text}”</blockquote>;
+      case "figure":
+        return (
+          <figure key={i} style={{ marginTop: 36 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={b.src}
+              alt={b.alt}
+              loading="lazy"
+              className="block w-full h-auto border border-ink"
+            />
+            {b.caption && (
+              <figcaption className="mt-2 text-[14px] leading-[1.5] text-meta">
+                {inline(b.caption)}
+              </figcaption>
+            )}
+          </figure>
+        );
       case "list":
         return (
           <ul key={i}>
             {b.items.map((it, j) => (
-              <li key={j}>{it}</li>
+              <li key={j}>
+                <span>{inline(it)}</span>
+              </li>
             ))}
           </ul>
         );
@@ -115,14 +176,14 @@ function renderBlocks(blocks: Block[]) {
               {b.items.map((it, j) => (
                 <div key={j} className="flex gap-3 text-[16px] leading-[1.5]">
                   <span className="flex-none w-1.5 h-1.5 bg-brand mt-2" aria-hidden="true" />
-                  <span>{it}</span>
+                  <span>{inline(it)}</span>
                 </div>
               ))}
             </div>
           </div>
         );
       default:
-        return <p key={i}>{b.text}</p>;
+        return <p key={i}>{inline(b.text)}</p>;
     }
   });
 }

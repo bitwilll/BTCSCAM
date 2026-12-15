@@ -27,6 +27,9 @@ type AuthArticle = {
   // Optional per-article art direction (used by the bulk archive set; the curated
   // articles instead resolve these from the ART map below).
   date?: string; author?: string; cover?: string; coverLabel?: string;
+  // Newsroom batches added after launch carry a `batch` tag; scripts/sync-articles.ts
+  // inserts those into an existing database without touching anything else.
+  batch?: string; featured?: boolean;
 };
 type AuthAlert = { severity: string; title: string; chain: string; body?: string; sourceUrl?: string };
 type AuthFigures = {
@@ -229,12 +232,12 @@ async function main() {
         sourceName: a.sourceName || null,
         sourceUrl: a.sourceUrl || null,
         readMinutes: a.readMinutes,
-        isFeatured: meta?.featured ?? false,
+        isFeatured: a.featured ?? meta?.featured ?? false,
         isDeveloping: meta?.developing ?? false,
         status: "published",
         authorId: author.id,
         viewCount: 0, // earned, not seeded
-        publishedAt: at(date),
+        publishedAt: new Date(Math.min(at(date).getTime(), Date.now())),
         body: body(a.paras),
         tags: a.tags,
       },
