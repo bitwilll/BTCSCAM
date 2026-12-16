@@ -1,5 +1,8 @@
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { PrismaClient } from "@prisma/client";
+import bcrypt from "bcryptjs";
 
 // One-time grant of the Super Admin role.
 //
@@ -22,6 +25,11 @@ import { PrismaClient } from "@prisma/client";
 // To run it again (for example after a missing account has been created), change the
 // list, or keep the list and give SUPER_ADMIN_RUN a new value. Either counts as new.
 //
+// An account that still has the development password from prisma/seed.ts is never
+// promoted: that file is public, so such an account is open to anyone who reads it.
+// While it is at it, the run also reports any other staff account still on that
+// password. It only reports them; it does not change them.
+//
 // Results go to the build log with the addresses masked, and each promotion is
 // written to the audit log. A failure is logged and never fails the build.
 //
@@ -29,6 +37,16 @@ import { PrismaClient } from "@prisma/client";
 
 const ROLE = "superadmin";
 const MARKER = "superadmin.grant";
+
+/** The shared password prisma/seed.ts gives the accounts it creates, read from that file. */
+function seedPassword(): string | null {
+  try {
+    const seed = readFileSync(join(process.cwd(), "prisma", "seed.ts"), "utf8");
+    return seed.match(/const DEV_PASSWORD = "([^"]+)"/)?.[1] ?? null;
+  } catch {
+    return null;
+  }
+}
 
 const mask = (email: string) => {
   const [name, domain = ""] = email.split("@");
@@ -70,11 +88,14 @@ async function main() {
       return;
     }
 
+    const known = seedPassword();
+    if (!known) console.log("sync-roles: could not read the seed password, so that check is skipped.");
+
     let promoted = 0;
     for (const email of list) {
       const user = await prisma.user.findUnique({
         where: { email },
-        select: { id: true, role: true, createdAt: true, displayName: true },
+        select: { id: true, role: true, createdAt: true, displayName: true, passwordHash: true },
       });
       if (!user) {
         console.log(`sync-roles: ${mask(email)}: no account with this address, skipped.`);
@@ -83,6 +104,12 @@ async function main() {
       const since = user.createdAt.toISOString().slice(0, 10);
       if (user.role === ROLE) {
         console.log(`sync-roles: ${mask(email)}: already a super admin (account from ${since}).`);
+        continue;
+      }
+      if (known && (await bcrypt.compare(known, user.passwordHash))) {
+        console.log(
+          `sync-roles: ${mask(email)}: NOT promoted. This account still has the development password from prisma/seed.ts, which is public. Give it a new password first.`,
+        );
         continue;
       }
       await prisma.user.update({ where: { id: user.id }, data: { role: ROLE } });
@@ -96,6 +123,21 @@ async function main() {
       });
       promoted++;
       console.log(`sync-roles: ${mask(email)}: ${user.role} → super admin (account from ${since}).`);
+    }
+
+    if (known) {
+      const staff = await prisma.user.findMany({
+        where: { role: { not: "member" } },
+        select: { username: true, role: true, passwordHash: true },
+      });
+      const open: string[] = [];
+      for (const s of staff)
+        if (await bcrypt.compare(known, s.passwordHash)) open.push(`${s.username} (${s.role})`);
+      console.log(
+        open.length
+          ? `sync-roles: WARNING: ${open.length} of ${staff.length} staff accounts still have the public development password: ${open.join(", ")}.`
+          : `sync-roles: none of the ${staff.length} staff accounts has the public development password.`,
+      );
     }
 
     const value = `${fingerprint}:${new Date().toISOString()}`;
