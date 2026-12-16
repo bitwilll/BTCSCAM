@@ -6,6 +6,8 @@ import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/guards";
 import { canAny } from "@/lib/rbac";
 import { PRIVILEGES } from "@/lib/constants";
+import { closeEarlierSessions, createSession, hashPassword, verifyPassword } from "@/lib/auth";
+import { passwordProblem } from "@/lib/passwords";
 
 export type ProfileState = { ok?: boolean; message?: string; error?: string } | null;
 
@@ -67,4 +69,42 @@ export async function removePasskey(id: string): Promise<{ ok: boolean; error?: 
   });
   revalidatePath("/desk/profile");
   return { ok: true };
+}
+
+// ─── Password ───────────────────────────────────────────────────────────────
+
+export type PasswordState = { ok?: boolean; message?: string; error?: string } | null;
+
+/** Change your own password. Needs the current one; logs out every other device. */
+export async function changePassword(
+  _prev: PasswordState,
+  formData: FormData,
+): Promise<PasswordState> {
+  const user = await requireUser("/desk/profile");
+  const current = String(formData.get("current") ?? "");
+  const next = String(formData.get("next") ?? "");
+  const confirm = String(formData.get("confirm") ?? "");
+
+  const record = await prisma.user.findUnique({
+    where: { id: user.id },
+    select: { passwordHash: true },
+  });
+  if (!record || !(await verifyPassword(current, record.passwordHash)))
+    return { error: "Your current password is not right." };
+
+  const problem = passwordProblem(next);
+  if (problem) return { error: problem };
+  if (next !== confirm) return { error: "The two new passwords do not match." };
+  if (next === current) return { error: "Choose a password that differs from your current one." };
+
+  await prisma.user.update({
+    where: { id: user.id },
+    data: { passwordHash: await hashPassword(next), sessionsValidAfter: closeEarlierSessions() },
+  });
+  // Every earlier session is now closed, this one included, so open a fresh one here.
+  await createSession(user.id);
+  await prisma.auditLog.create({
+    data: { actorId: user.id, action: "user.password_change", targetType: "user", targetId: user.id, meta: {} },
+  });
+  return { ok: true, message: "Password changed. Any other device that was logged in has been logged out." };
 }

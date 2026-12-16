@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { createHmac } from "node:crypto";
 import { cache } from "react";
 import { SignJWT, jwtVerify } from "jose";
 import bcrypt from "bcryptjs";
@@ -67,6 +68,20 @@ export async function readScoped(
   } catch {
     return null;
   }
+}
+
+/** A keyed fingerprint of a value: stable, and meaningless without the server's secret. */
+export function fingerprint(value: string): string {
+  return createHmac("sha256", secret).update(value).digest("hex").slice(0, 32);
+}
+
+/**
+ * The moment to store in User.sessionsValidAfter to close every session opened before
+ * now while keeping one opened straight afterwards (session tokens are stamped to the
+ * second, so the cut-off sits just before the current second).
+ */
+export function closeEarlierSessions(): Date {
+  return new Date(Math.floor(Date.now() / 1000) * 1000 - 1);
 }
 
 /** Where to send someone after signing in: a path on this site, or their desk. */

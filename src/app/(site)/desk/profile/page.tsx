@@ -7,6 +7,8 @@ import { PRIVILEGES, ROLE_LABELS } from "@/lib/constants";
 import { Container, PageHeader, Avatar } from "@/components/ui";
 import { ProfileForm } from "./_components/ProfileForm";
 import { PasskeyManager } from "./_components/PasskeyManager";
+import { PasswordForm } from "./_components/PasswordForm";
+import { PASSWORD_MIN } from "@/lib/passwords";
 import { MAX_PASSKEYS } from "@/lib/passkeys";
 import { num } from "@/lib/format";
 
@@ -22,7 +24,7 @@ const shortDate = new Intl.DateTimeFormat("en-US", {
 
 export const metadata: Metadata = {
   title: "Edit Profile — My Desk",
-  description: "Update your display name, byline title, bio and passkeys on BTCSCAM.COM.",
+  description: "Update your display name, byline title, bio, password and passkeys on BTCSCAM.COM.",
 };
 
 export default async function ProfilePage() {
@@ -60,6 +62,7 @@ export default async function ProfilePage() {
             title={user.title ?? ""}
             isStaff={isStaff}
           />
+          <PasswordForm minLength={PASSWORD_MIN} />
           <PasskeyManager
             limit={MAX_PASSKEYS}
             passkeys={passkeys.map((k) => ({

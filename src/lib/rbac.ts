@@ -67,6 +67,17 @@ export function canManageRole(actorRole: string, targetRole: string): boolean {
 }
 
 /**
+ * May someone holding `actorRole` create a password-reset link for an account holding
+ * `targetRole`? A reset link lets its holder log in as that account, so it is stricter
+ * than the rule above: only roles strictly below your own, and only a super admin for
+ * administrators and other super admins.
+ */
+export function canResetPassword(actorRole: string, targetRole: string): boolean {
+  if (actorRole === "superadmin") return true;
+  return roleRank(targetRole) < roleRank(actorRole);
+}
+
+/**
  * May someone holding `actorRole` hand out `newRole`? Nobody can assign a role above
  * their own, so only a super admin can create another super admin.
  */

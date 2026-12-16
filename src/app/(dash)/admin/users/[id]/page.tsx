@@ -3,13 +3,21 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
 import { requirePrivilege } from "@/lib/guards";
-import { can, canAssignRole as mayAssign, canManageRole, effectivePrivileges } from "@/lib/rbac";
+import {
+  can,
+  canAssignRole as mayAssign,
+  canManageRole,
+  canResetPassword,
+  effectivePrivileges,
+} from "@/lib/rbac";
+import { RESET_HOURS } from "@/lib/passwords";
 import { ROLES, ROLE_LABELS, PRIVILEGES as PV, ALL_PRIVILEGES, type Role } from "@/lib/constants";
 import { Avatar, Kicker, SectionHeader, Tag } from "@/components/ui";
 import { byline, num, toStrArray } from "@/lib/format";
 import { RoleForm } from "./_components/RoleForm";
 import { PrivilegeGrid } from "./_components/PrivilegeGrid";
 import { UserModActions } from "./_components/UserModActions";
+import { ResetLink } from "./_components/ResetLink";
 
 export const dynamic = "force-dynamic";
 
@@ -143,6 +151,19 @@ export default async function ManageUserPage({ params }: { params: Promise<{ id:
               canManage={canActive}
             />
           )}
+          <div className="mt-4">
+            <ResetLink
+              targetId={target.id}
+              hours={RESET_HOURS}
+              disabledReason={
+                isSelf
+                  ? "Change your own password under Edit profile."
+                  : !canResetPassword(actor.role, target.role)
+                    ? "Only a super admin can reset the password of an account at or above your own rank."
+                    : undefined
+              }
+            />
+          </div>
         </div>
       </div>
     </div>

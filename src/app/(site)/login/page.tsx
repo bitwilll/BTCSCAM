@@ -8,7 +8,9 @@ import { PasskeyLogin } from "@/components/auth/PasskeyLogin";
 
 function LoginForm() {
   const [state, action, pending] = useActionState<AuthState, FormData>(loginAction, null);
-  const next = useSearchParams().get("next") ?? "";
+  const params = useSearchParams();
+  const next = params.get("next") ?? "";
+  const justReset = params.get("reset") === "1";
 
   return (
     <Container className="py-16 max-w-md fade-up">
@@ -18,6 +20,11 @@ function LoginForm() {
         <p className="mt-2 text-[14px] text-meta uppercase tracking-[.05em]">
           Community-verified scam intelligence
         </p>
+        {justReset && (
+          <p role="status" className="mt-5 border-l-2 border-safe pl-3 text-[16px] font-bold text-safe">
+            Password changed. Log in with your new password.
+          </p>
+        )}
         <form action={action} className="mt-6 space-y-4">
           <input type="hidden" name="next" value={next} />
           <Field label="Email or username" name="identifier" type="text" autoComplete="username" />

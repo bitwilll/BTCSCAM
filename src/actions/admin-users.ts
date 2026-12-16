@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { requirePrivilege } from "@/lib/guards";
-import { canAssignRole, canManageRole, isRole, type SessionUser } from "@/lib/rbac";
+import { canAssignRole, canManageRole, canResetPassword, isRole, type SessionUser } from "@/lib/rbac";
+import { RESET_HOURS, signResetToken } from "@/lib/passwords";
 import { ALL_PRIVILEGES, CRYPTO_METHODS, PRIVILEGES } from "@/lib/constants";
 import { shortAddr, toStrArray } from "@/lib/format";
 
@@ -89,6 +90,38 @@ export async function setUserRole(targetId: string, newRole: string): Promise<Ac
   revalidatePath(`/admin/users/${targetId}`);
   revalidatePath("/admin/users");
   return { ok: true, message: `Role set to ${newRole}.` };
+}
+
+// ─── Password reset link ─────────────────────────────────────────────────────
+
+/**
+ * Create a one-time link with which the account's owner can choose a new password.
+ * The staff member passes it on privately; nothing is emailed. It is good for one use
+ * within RESET_HOURS, and the link itself is never stored, only the fact that it was made.
+ */
+export async function createPasswordResetLink(
+  targetId: string,
+): Promise<ActionResult & { path?: string }> {
+  const actor = await requirePrivilege(PRIVILEGES.USER_MANAGE);
+  if (typeof targetId !== "string" || !targetId) return { ok: false, error: "Missing user." };
+
+  const target = await prisma.user.findUnique({ where: { id: targetId } });
+  if (!target) return { ok: false, error: "User not found." };
+  if (target.id === actor.id)
+    return { ok: false, error: "Change your own password under Edit profile." };
+  if (!canResetPassword(actor.role, target.role))
+    return { ok: false, error: "Only a super admin can reset the password of an account at or above your own rank." };
+
+  const token = await signResetToken(target);
+  await writeAudit(actor.id, "user.password_reset_link", "user", targetId, {
+    targetName: target.displayName,
+  });
+  return {
+    ok: true,
+    // In the fragment, so the token is never sent to the server in an address or a referrer.
+    path: `/reset-password#${token}`,
+    message: `Link created. It works once and expires in ${RESET_HOURS} hours.`,
+  };
 }
 
 // ─── Privileges (Json arrays: extraPrivileges / revokedPrivileges) ───────────

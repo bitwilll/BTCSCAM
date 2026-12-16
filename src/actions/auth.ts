@@ -5,6 +5,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { createSession, destroySession, hashPassword, safeNext, verifyPassword } from "@/lib/auth";
 import { slugify } from "@/lib/format";
+import { passwordProblem, readResetToken, resetStillValid } from "@/lib/passwords";
 
 export type AuthState = { error?: string } | null;
 
@@ -73,6 +74,38 @@ export async function loginAction(_prev: AuthState, formData: FormData): Promise
 
   await createSession(user.id);
   redirect(safeNext(next));
+}
+
+/** Choose a new password using a reset link a staff member created. */
+export async function resetPasswordAction(_prev: AuthState, formData: FormData): Promise<AuthState> {
+  const token = String(formData.get("token") ?? "");
+  const next = String(formData.get("next") ?? "");
+  const confirm = String(formData.get("confirm") ?? "");
+
+  const claim = await readResetToken(token);
+  const user = claim ? await prisma.user.findUnique({ where: { id: claim.userId } }) : null;
+  if (!claim || !user || !resetStillValid(claim.stamp, user.passwordHash))
+    return { error: "This reset link has expired or has already been used. Ask for a new one." };
+
+  const problem = passwordProblem(next);
+  if (problem) return { error: problem };
+  if (next !== confirm) return { error: "The two passwords do not match." };
+
+  await prisma.user.update({
+    where: { id: user.id },
+    // Anyone still logged in on this account from before is logged out.
+    data: { passwordHash: await hashPassword(next), sessionsValidAfter: new Date() },
+  });
+  await prisma.auditLog.create({
+    data: {
+      actorId: user.id,
+      action: "user.password_reset",
+      targetType: "user",
+      targetId: user.id,
+      meta: { via: "reset link" },
+    },
+  });
+  redirect("/login?reset=1");
 }
 
 export async function logoutAction(): Promise<void> {
