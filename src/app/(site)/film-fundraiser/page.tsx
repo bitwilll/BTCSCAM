@@ -8,7 +8,7 @@ import { num } from "@/lib/format";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Rugged — Feature Film Fundraiser | BTCSCAM.COM",
+  title: "Rugged — Feature Film Fundraiser",
   description:
     "Help fund 'Rugged', a documentary feature tracing one pig-butchering ring from first DM to courtroom. Crypto-only, community-funded, all-or-nothing.",
 };

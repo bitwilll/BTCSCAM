@@ -8,7 +8,7 @@ import { NewThreadForm } from "./_components/NewThreadForm";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "New Thread · Forum · BTCSCAM.COM",
+  title: "New Thread · Forum",
   description: "Start a new forum thread — post a scam sighting, ask for help, or open an investigation.",
 };
 

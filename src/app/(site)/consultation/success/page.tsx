@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Request Received | BTCSCAM.COM",
+  title: "Request Received",
   description: "Your confidential consultation request has been received.",
 };
 

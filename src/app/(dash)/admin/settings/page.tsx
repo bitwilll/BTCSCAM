@@ -9,7 +9,7 @@ import { WalletForm } from "./_components/WalletForm";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Site Settings · BTCSCAM.COM",
+  title: "Site Settings",
   description: "Manage site-wide settings and crypto wallet addresses.",
 };
 

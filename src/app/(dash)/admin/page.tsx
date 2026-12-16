@@ -10,7 +10,7 @@ import { num } from "@/lib/format";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Admin Panel · BTCSCAM.COM",
+  title: "Admin Panel",
   description: "Administrative control centre for BTCSCAM.COM.",
 };
 

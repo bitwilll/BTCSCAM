@@ -11,7 +11,7 @@ import { num } from "@/lib/format";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Edit Profile — My Desk · BTCSCAM.COM",
+  title: "Edit Profile — My Desk",
   description: "Update your display name, byline title and bio on BTCSCAM.COM.",
 };
 

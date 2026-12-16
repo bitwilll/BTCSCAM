@@ -7,7 +7,7 @@ import { Kicker, ButtonLink } from "@/components/ui";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "The Magazine — Investigations & Field Guides — BTCSCAM.COM",
+  title: "The Magazine — Investigations & Field Guides",
   description: "Long-form investigations, deep field guides and the reporting behind the headlines.",
 };
 

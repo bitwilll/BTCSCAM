@@ -11,7 +11,7 @@ import { num, timeAgo } from "@/lib/format";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Staff Overview · BTCSCAM.COM",
+  title: "Staff Overview",
   description: "Newsroom and operations dashboard for BTCSCAM.COM staff.",
 };
 

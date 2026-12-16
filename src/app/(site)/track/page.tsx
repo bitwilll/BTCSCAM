@@ -7,7 +7,7 @@ import { TrackForm } from "./_components/TrackForm";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Track An Order — BTCSCAM.COM",
+  title: "Track an Order",
   description: "Look up any store order's status with your order number and email.",
 };
 

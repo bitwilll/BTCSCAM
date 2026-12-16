@@ -16,9 +16,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const product = await prisma.product.findUnique({ where: { slug } });
-  if (!product) return { title: "Product not found — BTCSCAM.COM" };
+  if (!product) return { title: "Product not found" };
   return {
-    title: `${product.name} — BTCSCAM.COM Store`,
+    title: `${product.name} — Store`,
     description: product.description,
   };
 }

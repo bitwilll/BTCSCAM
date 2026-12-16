@@ -9,7 +9,7 @@ import { ThreadRow } from "./_components/ThreadRow";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Community Forum · BTCSCAM.COM",
+  title: "Community Forum",
   description:
     "Community-verified scam intelligence — fresh sightings, victim support, on-chain investigations and wallet-security discussion.",
 };

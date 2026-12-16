@@ -7,7 +7,7 @@ import { ROLE_LABELS, SITE, type Role } from "@/lib/constants";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "About — BTCSCAM.COM",
+  title: "About",
   description:
     "Who we are, how we verify scam intelligence, and why editorial independence matters. Community-verified scam intelligence — not financial advice.",
 };

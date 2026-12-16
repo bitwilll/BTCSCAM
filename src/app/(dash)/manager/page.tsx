@@ -15,7 +15,7 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Manager Console · BTCSCAM Staff",
+  title: "Manager Console · Staff",
   description: "Operations overview — orders to fulfill, open consultations, donations, and community.",
 };
 

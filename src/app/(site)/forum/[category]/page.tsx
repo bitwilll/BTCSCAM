@@ -17,9 +17,9 @@ type PageProps = {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { category: slug } = await params;
   const category = await prisma.forumCategory.findUnique({ where: { slug } });
-  if (!category) return { title: "Category not found · Forum · BTCSCAM.COM" };
+  if (!category) return { title: "Category not found · Forum" };
   return {
-    title: `${category.name} · Forum · BTCSCAM.COM`,
+    title: `${category.name} · Forum`,
     description: category.description ?? `Community threads in ${category.name}.`,
   };
 }

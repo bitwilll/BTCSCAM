@@ -11,7 +11,7 @@ import { ConsultReply } from "./_components/ConsultReply";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Consultation Case · Staff · BTCSCAM.COM",
+  title: "Consultation Case · Staff",
   description: "Consultation case detail and message thread.",
 };
 

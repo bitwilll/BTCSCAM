@@ -10,7 +10,7 @@ import { num } from "@/lib/format";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Users & Roles · BTCSCAM.COM",
+  title: "Users & Roles",
   description: "Manage accounts, roles and privileges.",
 };
 

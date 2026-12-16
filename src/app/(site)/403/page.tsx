@@ -3,7 +3,7 @@ import { Container, Kicker, ButtonLink } from "@/components/ui";
 import { SITE } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "403 — Access Restricted · BTCSCAM.COM",
+  title: "403 — Access Restricted",
   description: "You don't have the privileges required to view this area of BTCSCAM.COM.",
 };
 

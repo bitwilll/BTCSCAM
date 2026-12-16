@@ -6,7 +6,7 @@ import { SITE } from "@/lib/constants";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Report Received · BTCSCAM.COM",
+  title: "Report Received",
   description: "Your scam report has been received and queued for triage.",
 };
 

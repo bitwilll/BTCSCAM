@@ -8,7 +8,7 @@ import { SITE } from "@/lib/constants";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Subscribe — The Rug Report & Scam Alerts | BTCSCAM.COM",
+  title: "Subscribe — The Rug Report & Scam Alerts",
   description:
     "Free email intelligence: The Rug Report (weekly debrief) and real-time Scam Alerts. No spam, unsubscribe anytime.",
 };

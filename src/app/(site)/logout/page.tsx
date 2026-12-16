@@ -4,7 +4,7 @@ import { logoutAction } from "@/actions/auth";
 import { Container, Button } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Log Out — BTCSCAM.COM",
+  title: "Log Out",
   description: "Sign out of your BTCSCAM.COM account.",
 };
 

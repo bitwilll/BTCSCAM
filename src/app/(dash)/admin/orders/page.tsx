@@ -10,7 +10,7 @@ import { OrderControls } from "./_components/OrderControls";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Orders · Staff · BTCSCAM.COM",
+  title: "Orders · Staff",
   description: "Fulfil crypto store orders — advance status and attach tracking.",
 };
 

@@ -8,7 +8,7 @@ import { byline, timeAgo } from "@/lib/format";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Audit Log · BTCSCAM.COM",
+  title: "Audit Log",
   description: "Immutable trail of privileged staff actions.",
 };
 

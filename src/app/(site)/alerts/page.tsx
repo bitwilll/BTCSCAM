@@ -8,7 +8,7 @@ import { SITE } from "@/lib/constants";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Crypto Scam Alerts — BTCSCAM.COM",
+  title: "Crypto Scam Alerts",
   description:
     "Live warnings on active crypto scams as they are sighted: frozen ponzis, trojanized wallet apps, drainer kits, address-poisoning waves and deepfake giveaways.",
 };

@@ -9,7 +9,7 @@ import { StatusTag } from "./_components/StatusTag";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Sting Operations — BTCSCAM.COM",
+  title: "Sting Operations",
   description:
     "Community-run honeypots and undercover operations that document scam infrastructure and feed the Scam Database.",
 };

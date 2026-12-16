@@ -6,7 +6,7 @@ import { Tag, EmptyState } from "@/components/ui";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Gatherings — BTCSCAM.COM",
+  title: "Gatherings",
   description:
     "Meetups, watch parties and workshops for the community of investigators tracking crypto scams — in person and virtual.",
 };

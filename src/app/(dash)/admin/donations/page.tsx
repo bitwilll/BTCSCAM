@@ -9,7 +9,7 @@ import { DonationControls } from "./_components/DonationControls";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Donations · Staff · BTCSCAM.COM",
+  title: "Donations · Staff",
   description: "Reconcile crypto donations and confirm on-chain receipts.",
 };
 

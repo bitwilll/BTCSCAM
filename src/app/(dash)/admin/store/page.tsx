@@ -9,7 +9,7 @@ import { ProductControls } from "./_components/ProductControls";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Store & Products · Staff · BTCSCAM.COM",
+  title: "Store & Products · Staff",
   description: "Manage merch — toggle availability and keep stock levels current.",
 };
 

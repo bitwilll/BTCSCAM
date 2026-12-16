@@ -10,7 +10,7 @@ import { ConsultControls } from "./_components/ConsultControls";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Consultations · Staff · BTCSCAM.COM",
+  title: "Consultations · Staff",
   description: "Handle victim-support and security consultation requests.",
 };
 

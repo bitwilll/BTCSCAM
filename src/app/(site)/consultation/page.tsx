@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ConsultationForm } from "./_components/ConsultationForm";
 
 export const metadata: Metadata = {
-  title: "Scam Consultation | BTCSCAM.COM",
+  title: "Scam Consultation",
   description:
     "Ask before you send. Free community-desk answers or a private expert session — scam-or-fame analysis before it costs anything.",
 };

@@ -12,7 +12,7 @@ import { ScamEntryCard } from "./_components/ScamEntryCard";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Scam Database — BTCSCAM.COM",
+  title: "Scam Database",
   description:
     "Community-verified intelligence on active crypto scams: ponzis, drainers, impersonation kits, giveaway loops and more. Filter by type, status and chain.",
 };

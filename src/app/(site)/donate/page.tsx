@@ -11,7 +11,7 @@ import { DonationPledgeForm } from "./_components/DonationPledgeForm";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Donate — Fund the Watch | BTCSCAM.COM",
+  title: "Donate — Fund the Watch",
   description:
     "Independent, community-funded, no advertisers. Support crypto-scam investigations with a crypto-only donation.",
 };

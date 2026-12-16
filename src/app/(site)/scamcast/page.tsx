@@ -7,7 +7,7 @@ import { EpisodeRows, type CastEpisode } from "./_components/EpisodeRows";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "ScamCast — The BTCSCAM Podcast & Video — BTCSCAM.COM",
+  title: "ScamCast — The BTCSCAM Podcast & Video",
   description: "Deep-dives, victim interviews and on-chain post-mortems. Anatomy of the scams that mattered.",
 };
 

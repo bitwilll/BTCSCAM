@@ -12,7 +12,7 @@ import { ArticleControls } from "./_components/ArticleControls";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Article Desk · Staff · BTCSCAM.COM",
+  title: "Article Desk · Staff",
   description: "Manage the editorial pipeline — draft, review, publish, feature and archive articles.",
 };
 

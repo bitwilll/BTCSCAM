@@ -13,7 +13,7 @@ import { CommunityDelete } from "./_components/CommunityDelete";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Community Content · Staff · BTCSCAM.COM",
+  title: "Community Content · Staff",
   description: "Manage sting operations, gatherings, scam art and media items.",
 };
 

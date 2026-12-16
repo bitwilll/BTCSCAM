@@ -14,9 +14,9 @@ type Params = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const op = await prisma.stingOperation.findUnique({ where: { slug } });
-  if (!op) return { title: "Operation not found — BTCSCAM.COM" };
+  if (!op) return { title: "Operation not found" };
   return {
-    title: `${op.title} — Sting Operations · BTCSCAM.COM`,
+    title: `${op.title} — Sting Operations`,
     description: op.summary,
   };
 }

@@ -15,7 +15,7 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Editor Desk · BTCSCAM Staff",
+  title: "Editor Desk · Staff",
   description: "Editorial overview — drafts, articles in review, and scam reports awaiting triage.",
 };
 

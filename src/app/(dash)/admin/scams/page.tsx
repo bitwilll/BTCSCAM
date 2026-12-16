@@ -10,7 +10,7 @@ import { ScamControls } from "./_components/ScamControls";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Scam Database · Staff · BTCSCAM.COM",
+  title: "Scam Database · Staff",
   description: "Curate the tracked scam database — status, severity and community verification.",
 };
 

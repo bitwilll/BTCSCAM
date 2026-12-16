@@ -8,7 +8,7 @@ import { usd, byline } from "@/lib/format";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Your Orders — BTCSCAM.COM",
+  title: "Your Orders",
   description: "Track your store orders and crypto payments.",
 };
 

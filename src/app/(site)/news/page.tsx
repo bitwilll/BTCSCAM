@@ -8,7 +8,7 @@ import { SITE } from "@/lib/constants";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "The Wire — Latest Crypto Scam News — BTCSCAM.COM",
+  title: "The Wire — Latest Crypto Scam News",
   description: "Community-verified reporting on the scams, drainers and exchange failures moving right now.",
 };
 

@@ -22,9 +22,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     where: { slug },
     select: { title: true, dek: true },
   });
-  if (!article) return { title: "Article not found — BTCSCAM.COM" };
+  if (!article) return { title: "Article not found" };
   return {
-    title: `${article.title} — BTCSCAM.COM`,
+    title: article.title,
     description: article.dek ?? SITE.tagline,
   };
 }

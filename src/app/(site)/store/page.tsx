@@ -14,7 +14,7 @@ const MOSAIC_MIN = 6;
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Store — BTCSCAM.COM",
+  title: "Store",
   description: "Merch, print and field guides that fund community scam investigations. We accept crypto only.",
 };
 

@@ -11,7 +11,7 @@ import { CheckoutForm } from "./_components/CheckoutForm";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Checkout — BTCSCAM.COM",
+  title: "Checkout",
   description: "Confirm shipping and pay with crypto. No cards, no processors.",
 };
 

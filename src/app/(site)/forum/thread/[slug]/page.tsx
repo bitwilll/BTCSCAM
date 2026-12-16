@@ -22,9 +22,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     where: { slug },
     select: { title: true, body: true },
   });
-  if (!thread) return { title: "Thread not found · Forum · BTCSCAM.COM" };
+  if (!thread) return { title: "Thread not found · Forum" };
   return {
-    title: `${thread.title} · Forum · BTCSCAM.COM`,
+    title: `${thread.title} · Forum`,
     description: thread.body.slice(0, 155),
   };
 }

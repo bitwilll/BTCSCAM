@@ -9,7 +9,7 @@ import { CartControls } from "./_components/CartControls";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Your Cart — BTCSCAM.COM",
+  title: "Your Cart",
   description: "Review the merch funding the watch before crypto checkout.",
 };
 

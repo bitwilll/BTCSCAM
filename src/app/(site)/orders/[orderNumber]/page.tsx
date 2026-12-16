@@ -39,7 +39,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { orderNumber } = await params;
   return {
-    title: `Order ${orderNumber} — BTCSCAM.COM`,
+    title: `Order ${orderNumber}`,
     description: "Order status and crypto payment tracking.",
   };
 }

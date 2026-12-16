@@ -11,7 +11,7 @@ import { byline, compactUsd, dateline, num, usd } from "@/lib/format";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "My Desk — BTCSCAM.COM",
+  title: "My Desk",
   description: "Your saved intel, filed reports, orders, threads and consultation requests on BTCSCAM.COM.",
 };
 

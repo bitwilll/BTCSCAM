@@ -20,9 +20,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     where: { slug },
     select: { name: true, summary: true },
   });
-  if (!entry) return { title: "Entry not found — BTCSCAM.COM" };
+  if (!entry) return { title: "Entry not found" };
   return {
-    title: `${entry.name} — Scam Database — BTCSCAM.COM`,
+    title: `${entry.name} — Scam Database`,
     description: entry.summary,
   };
 }

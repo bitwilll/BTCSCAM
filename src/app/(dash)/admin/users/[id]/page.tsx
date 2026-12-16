@@ -14,7 +14,7 @@ import { UserModActions } from "./_components/UserModActions";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Manage User · BTCSCAM.COM",
+  title: "Manage User",
   description: "Assign roles, grant privileges and moderate an account.",
 };
 

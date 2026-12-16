@@ -6,7 +6,7 @@ import { ReportForm } from "./_components/ReportForm";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Report a Scam · BTCSCAM.COM",
+  title: "Report a Scam",
   description:
     "File a crypto-scam report with the community. Name the operation, share addresses and evidence — our triage team verifies and adds it to the public database.",
 };

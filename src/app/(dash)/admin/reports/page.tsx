@@ -11,7 +11,7 @@ import { ReportControls } from "./_components/ReportControls";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Report Triage · Staff · BTCSCAM.COM",
+  title: "Report Triage · Staff",
   description: "Triage, assign and resolve incoming community scam reports.",
 };
 

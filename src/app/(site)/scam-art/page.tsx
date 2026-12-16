@@ -5,7 +5,7 @@ import { ButtonLink, EmptyState } from "@/components/ui";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Scam Art — BTCSCAM.COM",
+  title: "Scam Art",
   description:
     "A community gallery of satire, warning posters and protest art about crypto scams. Turning the playbook into a punchline.",
 };
