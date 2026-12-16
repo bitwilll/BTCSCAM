@@ -7,6 +7,7 @@ import { PrismaClient } from "@prisma/client";
 // the first ones are named here, through a private setting on the hosting provider:
 //
 //   SUPER_ADMIN_EMAILS   comma-separated account email addresses
+//   SUPER_ADMIN_RUN      optional label; change it to apply the same list once more
 //
 // The addresses are deliberately NOT in this repository, which is public.
 //
@@ -19,7 +20,7 @@ import { PrismaClient } from "@prisma/client";
 //     matters because sign-up does not verify email addresses: without this rule,
 //     anyone could register a listed address that was still unclaimed and be promoted.
 // To run it again (for example after a missing account has been created), change the
-// setting; a different list counts as a new one.
+// list, or keep the list and give SUPER_ADMIN_RUN a new value. Either counts as new.
 //
 // Results go to the build log with the addresses masked, and each promotion is
 // written to the audit log. A failure is logged and never fails the build.
@@ -56,12 +57,16 @@ async function main() {
     return;
   }
 
-  const fingerprint = createHash("sha256").update(list.join(",")).digest("hex").slice(0, 16);
+  const run = (process.env.SUPER_ADMIN_RUN ?? "").trim();
+  const fingerprint = createHash("sha256")
+    .update(list.join(",") + (run ? `|${run}` : ""))
+    .digest("hex")
+    .slice(0, 16);
   const prisma = new PrismaClient();
   try {
     const done = await prisma.siteSetting.findUnique({ where: { key: MARKER } });
     if (done?.value.startsWith(`${fingerprint}:`)) {
-      console.log("sync-roles: this list was already handled, nothing to do.");
+      console.log("sync-roles: this list was already handled, nothing to do. (Set SUPER_ADMIN_RUN to a new value to apply it again.)");
       return;
     }
 
