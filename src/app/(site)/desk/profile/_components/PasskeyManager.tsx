@@ -2,8 +2,9 @@
 
 import { useState, useSyncExternalStore, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { browserSupportsWebAuthn, startRegistration } from "@simplewebauthn/browser";
+import { browserSupportsWebAuthn } from "@simplewebauthn/browser";
 import { removePasskey } from "@/actions/account";
+import { addPasskey } from "@/components/auth/passkey-client";
 
 // The "Passkeys" block on the profile page: what the person has, add one, remove one.
 
@@ -31,38 +32,15 @@ export function PasskeyManager({ passkeys, limit }: { passkeys: PasskeyRow[]; li
   async function add() {
     setBusy(true);
     setMessage(null);
-    try {
-      const asked = await fetch("/api/passkeys/register/options", { method: "POST" });
-      const options = await asked.json();
-      if (!asked.ok) throw new Error(options.error);
-
-      const response = await startRegistration({ optionsJSON: options });
-
-      const saved = await fetch("/api/passkeys/register/verify", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ response, name }),
-      });
-      const result = await saved.json();
-      if (!saved.ok) throw new Error(result.error);
-
+    const result = await addPasskey(name);
+    if (result.ok) {
       setName("");
       setMessage({ ok: true, text: "Passkey added. You can use it the next time you log in." });
       router.refresh();
-    } catch (e) {
-      const kind = e instanceof Error ? e.name : "";
-      setMessage({
-        ok: false,
-        text:
-          kind === "InvalidStateError"
-            ? "This device already has a passkey for your account."
-            : kind === "NotAllowedError" || kind === "AbortError"
-              ? "No passkey was created."
-              : (e instanceof Error && e.message) || "The passkey could not be added. Please try again.",
-      });
-    } finally {
-      setBusy(false);
+    } else {
+      setMessage({ ok: false, text: result.error });
     }
+    setBusy(false);
   }
 
   function remove(id: string) {

@@ -45,7 +45,8 @@ export async function registerAction(_prev: AuthState, formData: FormData): Prom
     },
   });
   await createSession(user.id);
-  redirect("/desk");
+  // A short welcome that offers a passkey; "Not now" there leads on to the desk.
+  redirect("/desk/welcome");
 }
 
 const loginSchema = z.object({

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { logoutAction } from "@/actions/auth";
 import { ThemeToggle } from "./ThemeToggle";
 
 // v4 nav structure
@@ -42,6 +43,9 @@ const NAV: { label: string; href?: string; items?: [string, string][] }[] = [
 
 type NavUser = { displayName: string; isStaff: boolean } | null;
 
+const MENU_ITEM =
+  "block w-full text-left px-5 py-[13px] font-sans text-[18px] text-ink border-b border-rule hover:bg-surface-alt hover:no-underline";
+
 export function PrimaryNav({ user, cartCount = 0 }: { user: NavUser; cartCount?: number }) {
   const [open, setOpen] = useState<string>("");
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -70,7 +74,7 @@ export function PrimaryNav({ user, cartCount = 0 }: { user: NavUser; cartCount?:
                 {g.href ? (
                   <Link
                     href={g.href}
-                    className={`inline-block px-3 xl:px-4 py-[13px] font-sans text-[16px] hover:text-accent hover:no-underline ${
+                    className={`inline-block px-2.5 xl:px-4 py-[13px] font-sans text-[16px] hover:text-accent hover:no-underline ${
                       act ? "font-bold text-ink" : "font-normal text-body-2"
                     }`}
                   >
@@ -80,7 +84,7 @@ export function PrimaryNav({ user, cartCount = 0 }: { user: NavUser; cartCount?:
                   <button
                     onClick={() => setOpen(isOpen ? "" : g.label)}
                     aria-expanded={isOpen}
-                    className={`px-3 xl:px-4 py-[13px] font-sans text-[16px] bg-transparent border-0 cursor-pointer hover:text-accent ${
+                    className={`px-2.5 xl:px-4 py-[13px] font-sans text-[16px] bg-transparent border-0 cursor-pointer hover:text-accent ${
                       act ? "font-bold text-ink" : "font-normal text-body-2"
                     }`}
                   >
@@ -119,7 +123,7 @@ export function PrimaryNav({ user, cartCount = 0 }: { user: NavUser; cartCount?:
         </button>
 
         {/* right actions */}
-        <div className="flex gap-2 min-[360px]:gap-3 sm:gap-4 xl:gap-[22px] py-[9px] font-sans text-[16px] items-center">
+        <div className="flex gap-2 min-[360px]:gap-3 sm:gap-4 lg:gap-3 xl:gap-[22px] py-[9px] font-sans text-[16px] items-center">
           <ThemeToggle className="-mx-1.5" />
           <Link
             href="/cart"
@@ -132,18 +136,54 @@ export function PrimaryNav({ user, cartCount = 0 }: { user: NavUser; cartCount?:
               </span>
             )}
           </Link>
-          <Link
-            href={user ? "/desk" : "/login"}
-            className="text-body-2 hover:underline underline-offset-4 hidden sm:inline"
-          >
-            {user ? "MY DESK" : "LOG IN"}
-          </Link>
-          {user?.isStaff && (
+          {user ? (
+            // Account menu. The wrapper is as tall as the bar, so the pointer can travel
+            // from the label down into the menu without leaving it.
+            <div
+              className="relative hidden sm:block -my-[9px] py-[9px]"
+              onMouseEnter={() => setOpen("account")}
+              onMouseLeave={() => setOpen("")}
+            >
+              <button
+                type="button"
+                onClick={() => setOpen(open === "account" ? "" : "account")}
+                aria-expanded={open === "account"}
+                aria-haspopup="true"
+                className="min-h-[44px] whitespace-nowrap bg-transparent border-0 cursor-pointer font-sans text-[16px] text-body-2 hover:text-accent"
+              >
+                MY DESK{" "}
+                <span className="text-[14px] text-meta">{open === "account" ? "−" : "+"}</span>
+              </button>
+              {open === "account" && (
+                <div className="absolute top-full right-0 z-50 min-w-[240px] bg-paper border border-ink fade-up-fast">
+                  <Link href="/desk" onClick={() => setOpen("")} className={MENU_ITEM}>
+                    My Desk
+                  </Link>
+                  <Link href="/desk/profile" onClick={() => setOpen("")} className={MENU_ITEM}>
+                    Profile &amp; passkeys
+                  </Link>
+                  {user.isStaff && (
+                    <Link href="/staff" onClick={() => setOpen("")} className={MENU_ITEM}>
+                      Staff console
+                    </Link>
+                  )}
+                  <form action={logoutAction}>
+                    <button
+                      type="submit"
+                      className={`${MENU_ITEM} border-b-0 bg-transparent border-x-0 border-t-0 cursor-pointer font-bold`}
+                    >
+                      Log out
+                    </button>
+                  </form>
+                </div>
+              )}
+            </div>
+          ) : (
             <Link
-              href="/staff"
+              href="/login"
               className="text-body-2 hover:underline underline-offset-4 hidden sm:inline"
             >
-              STAFF
+              LOG IN
             </Link>
           )}
           <Link
@@ -208,6 +248,16 @@ export function PrimaryNav({ user, cartCount = 0 }: { user: NavUser; cartCount?:
               >
                 STAFF
               </Link>
+            )}
+            {user && (
+              <form action={logoutAction}>
+                <button
+                  type="submit"
+                  className="py-3 font-sans font-bold text-[16px] text-ink bg-transparent border-0 cursor-pointer"
+                >
+                  LOG OUT
+                </button>
+              </form>
             )}
           </div>
         </div>

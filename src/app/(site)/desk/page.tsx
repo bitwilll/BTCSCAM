@@ -4,7 +4,8 @@ import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/guards";
 import { canAny } from "@/lib/rbac";
 import { PRIVILEGES, ROLE_LABELS } from "@/lib/constants";
-import { Container, Tag, Avatar, ButtonLink, EmptyState } from "@/components/ui";
+import { Container, Tag, Avatar, Button, ButtonLink, EmptyState } from "@/components/ui";
+import { logoutAction } from "@/actions/auth";
 import { ArticleRow } from "@/components/content/cards";
 import { byline, compactUsd, dateline, num, usd } from "@/lib/format";
 
@@ -172,6 +173,11 @@ export default async function DeskPage() {
                   Staff console
                 </ButtonLink>
               )}
+              <form action={logoutAction}>
+                <Button type="submit" variant="quiet" size="sm">
+                  Log out
+                </Button>
+              </form>
             </div>
           </div>
         </div>
