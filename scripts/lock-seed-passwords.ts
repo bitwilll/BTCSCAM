@@ -3,14 +3,15 @@ import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { seedPassword } from "./seed-password";
 
-// Locks staff accounts that still have the development password.
+// Locks accounts that still have the development password.
 //
 // `pnpm db:seed` creates the newsroom accounts (editors, the manager, copywriters,
-// contributors) with one shared password, and prisma/seed.ts is public. On a live
-// site that makes those accounts open to anyone who reads the repository.
+// contributors) and two sample members with one shared password, and prisma/seed.ts is
+// public. On a live site that makes those accounts open to anyone who reads the
+// repository.
 //
-// For every account with a staff role (anything above "member") that still has that
-// password, this script:
+// It looks at every account with a staff role and at every account the seed made
+// (those have an @btcscam.com address). For each one still on that password, it:
 //   • replaces the password with a random one that nobody knows,
 //   • closes every session already open on the account (see sessionsValidAfter in
 //     src/lib/auth.ts), so someone who had already logged in is thrown out, and
@@ -18,8 +19,8 @@ import { seedPassword } from "./seed-password";
 // The account itself, its role, its bylines and its articles are left as they are.
 //
 // There is no password reset on the site yet, so a locked account stays locked until
-// someone with database access gives it a new password. Member accounts created by the
-// seed are reported but left alone.
+// someone with database access gives it a new password. A member who signed up
+// themselves is never looked at, whatever password they chose.
 //
 // It changes nothing once no account is on the development password, so it is safe on
 // every build. A failure is logged and never fails the build.
@@ -48,22 +49,17 @@ async function main() {
 
   const prisma = new PrismaClient();
   try {
-    // Every staff account, plus the seed's own member accounts (they all have an
-    // @btcscam.com address). That keeps the check to a handful of rows however many
-    // members have signed up.
+    // Every staff account, plus the seed's own accounts (they all have an @btcscam.com
+    // address). That keeps the check to a handful of rows however many members have
+    // signed up.
     const accounts = await prisma.user.findMany({
       where: { OR: [{ role: { not: "member" } }, { email: { endsWith: "@btcscam.com" } }] },
       select: { id: true, username: true, role: true, displayName: true, passwordHash: true },
     });
 
     let locked = 0;
-    const membersOnIt: string[] = [];
     for (const a of accounts) {
       if (!(await bcrypt.compare(known, a.passwordHash))) continue;
-      if (a.role === "member") {
-        membersOnIt.push(a.username);
-        continue;
-      }
       await prisma.$transaction([
         prisma.user.update({
           where: { id: a.id },
@@ -92,13 +88,9 @@ async function main() {
 
     console.log(
       locked
-        ? `lock-seed-passwords: ${locked} staff account(s) locked.`
-        : `lock-seed-passwords: no staff account has the development password (${accounts.length} checked).`,
+        ? `lock-seed-passwords: ${locked} account(s) locked.`
+        : `lock-seed-passwords: no staff or seed account has the development password (${accounts.length} checked).`,
     );
-    if (membersOnIt.length)
-      console.log(
-        `lock-seed-passwords: note: ${membersOnIt.length} member account(s) from the seed still have it and were left alone: ${membersOnIt.join(", ")}.`,
-      );
   } finally {
     await prisma.$disconnect();
   }
