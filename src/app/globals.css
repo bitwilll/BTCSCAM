@@ -28,7 +28,8 @@
   --masthead: #fef3e2;
   --text-meta: #6e6a60;
   --text-body-2: #54504a;
-  --text-faint: #b8b4aa;
+  --text-faint: #716d63; /* quietest text grey: still 4.5:1 on paper, card and surface-dim */
+  --line-strong: #b8b4aa; /* dashed and emphasised borders, never text */
   --accent-link: #9c5a06;
   --brand: #f7931a;
   --action-hover: #3a3833;
@@ -60,6 +61,13 @@
   --link-fill: #9c5a06;
 }
 
+/* On the near-black panels the quietest text has to be a light grey, not a mid one. */
+.bg-dark,
+.on-dark,
+.hatch-dark {
+  --text-faint: #b8b4aa;
+}
+
 /* ── Dark theme ─────────────────────────────────────────────────────────
    Set on <html data-theme="dark"> by the inline script in app/layout.tsx (the
    visitor's saved choice, else their device setting). Ink and paper swap, so
@@ -84,6 +92,7 @@
   --text-meta: #a8a397;
   --text-body-2: #cdc8bd;
   --text-faint: #8a857b;
+  --line-strong: #8a857b;
   --accent-link: #e9a857;
   --action-hover: #cfcabf;
   --danger: #f26d64;
@@ -153,7 +162,7 @@
   --color-panel: var(--surface-alt);
   --color-panel-2: var(--rule);
   --color-line: var(--rule);
-  --color-line-strong: var(--text-faint);
+  --color-line-strong: var(--line-strong);
   --color-ink-900: var(--ink-900);
   --color-ink-800: var(--dark-line);
   --color-ink-700: var(--ink-700);

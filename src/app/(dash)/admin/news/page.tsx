@@ -78,7 +78,7 @@ export default async function NewsAdminPage({
       {/* Items */}
       <div className="space-y-4">
         {items.length === 0 && (
-          <div className="border border-dashed border-faint p-8 text-center mono text-sm text-meta">
+          <div className="border border-dashed border-line-strong p-8 text-center mono text-sm text-meta">
             No {status} items. Click “Fetch latest news”.
           </div>
         )}

@@ -47,7 +47,7 @@ export default async function AuditLogPage() {
       </div>
 
       {logs.length === 0 ? (
-        <div className="border border-dashed border-faint bg-surface-dim p-10 text-center">
+        <div className="border border-dashed border-line-strong bg-surface-dim p-10 text-center">
           <p className="font-display text-2xl text-body-2">Nothing logged yet</p>
           <p className="mono text-sm text-meta mt-2">
             Privileged actions (role changes, bans, settings edits) will appear here.

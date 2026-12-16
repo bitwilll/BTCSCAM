@@ -114,7 +114,7 @@ export default async function AdminUsersPage({
 
       {/* Table */}
       {users.length === 0 ? (
-        <div className="border border-dashed border-faint bg-surface-dim p-10 text-center">
+        <div className="border border-dashed border-line-strong bg-surface-dim p-10 text-center">
           <p className="font-display text-2xl text-body-2">No users match</p>
           <p className="mono text-sm text-meta mt-2">Try a different search or clear the filters.</p>
         </div>

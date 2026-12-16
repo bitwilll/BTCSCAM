@@ -143,7 +143,7 @@ export default function ForSatoshiPage() {
               </div>
             </div>
           ))}
-          <div className="mt-3.5 border border-dashed border-faint p-4 text-[16px] leading-[1.55] text-meta">
+          <div className="mt-3.5 border border-dashed border-line-strong p-4 text-[16px] leading-[1.55] text-meta">
             PRS WELCOME. FIRST-TIMERS GET A REVIEW BUDDY FROM THE FORUM.
           </div>
         </div>
