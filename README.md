@@ -13,6 +13,9 @@
 - **Store** — merch with a cart, crypto-only checkout, and order tracking
 - **Donations & film fundraiser** — crypto-only (on-chain address + QR)
 - **Consultation desk** — victim support / recovery guidance intake
+- **Watchdesk chat** — the chat bubble on every public page stores what a visitor sends; staff with
+  `consult.handle` or `report.triage` read and answer it in the console (`/admin/chat`), and the reply
+  shows up in the visitor's bubble
 - **Staff area** — Editor Desk, Manager Console, and an Admin Panel with full **RBAC**:
   roles (member → contributor → copywriter → editor → manager → admin), plus per-user
   privilege **grant/revoke** on top of role defaults, ban/deactivate, and an audit log.

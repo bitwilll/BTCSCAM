@@ -5,6 +5,7 @@ import { prisma } from "@/lib/db";
 import { getSession } from "@/lib/auth";
 import { can } from "@/lib/rbac";
 import { PRIVILEGES as PV, ROLE_LABELS } from "@/lib/constants";
+import { CHAT_WAITING, canHandleChat } from "@/lib/chat";
 import { Avatar, Kicker, SectionHeader } from "@/components/ui";
 import { num, timeAgo } from "@/lib/format";
 
@@ -28,6 +29,7 @@ export default async function StaffOverviewPage() {
     draftArticles,
     pledgedDonations,
     recentAudit,
+    chatsWaiting,
   ] = await Promise.all([
     prisma.scamReport.count({ where: { status: { in: ["pending", "triaging"] } } }),
     prisma.consultationRequest.count({ where: { status: { in: ["new", "scheduled", "in_progress"] } } }),
@@ -39,10 +41,12 @@ export default async function StaffOverviewPage() {
     can(user, PV.AUDIT_VIEW)
       ? prisma.auditLog.findMany({ orderBy: { createdAt: "desc" }, take: 6, include: { actor: true } })
       : Promise.resolve([]),
+    canHandleChat(user) ? prisma.chatConversation.count({ where: CHAT_WAITING }) : Promise.resolve(0),
   ]);
 
   type Stat = { show: boolean; label: string; value: string; sub: string; tone?: "ink" | "red" | "accent"; href: string };
   const stats: Stat[] = [
+    { show: canHandleChat(user), label: "Chats waiting", value: num(chatsWaiting), sub: "visitors waiting on a reply", tone: chatsWaiting ? "red" : "ink", href: "/admin/chat" },
     { show: can(user, PV.REPORT_TRIAGE), label: "Pending reports", value: num(pendingReports), sub: "awaiting triage", tone: pendingReports ? "red" : "ink", href: "/admin/reports" },
     { show: can(user, PV.CONSULT_HANDLE), label: "Open consultations", value: num(openConsults), sub: "victims awaiting response", tone: openConsults ? "accent" : "ink", href: "/admin/consultations" },
     { show: can(user, PV.ORDER_MANAGE), label: "Orders to fulfil", value: num(openOrders), sub: "pending payment / processing", href: "/admin/orders" },
@@ -55,6 +59,7 @@ export default async function StaffOverviewPage() {
 
   type QL = { show: boolean; label: string; href: string };
   const links: QL[] = [
+    { show: canHandleChat(user), label: "Chat inbox", href: "/admin/chat" },
     { show: can(user, PV.STAFF_ACCESS), label: "Editor desk", href: "/editor" },
     { show: can(user, PV.REPORT_TRIAGE), label: "Scam reports", href: "/admin/reports" },
     { show: can(user, PV.SCAM_EDIT), label: "Scam database", href: "/admin/scams" },

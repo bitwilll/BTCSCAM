@@ -1,13 +1,23 @@
 import { requireStaff } from "@/lib/guards";
 import { can } from "@/lib/rbac";
 import { PRIVILEGES as PV, ROLE_LABELS } from "@/lib/constants";
+import { prisma } from "@/lib/db";
+import { CHAT_WAITING, canHandleChat } from "@/lib/chat";
 import { DashShell, type DashNavItem } from "@/components/dash/DashShell";
 
 export default async function DashLayout({ children }: { children: React.ReactNode }) {
   const user = await requireStaff();
 
+  // Visitors waiting on the chat are the one thing here that cannot sit until tomorrow,
+  // so the count rides on the menu of every console page.
+  const chatAccess = canHandleChat(user);
+  const chatWaiting = chatAccess
+    ? await prisma.chatConversation.count({ where: CHAT_WAITING }).catch(() => 0)
+    : 0;
+
   const all: (DashNavItem & { show: boolean })[] = [
     { label: "Overview", href: "/staff", group: "", show: true },
+    { label: chatWaiting ? `Chat Inbox (${chatWaiting})` : "Chat Inbox", href: "/admin/chat", group: "", show: chatAccess },
     // Editorial
     { label: "Editor Desk", href: "/editor", group: "Editorial", show: can(user, PV.STAFF_ACCESS) },
     { label: "Articles", href: "/admin/articles", group: "Editorial", show: can(user, PV.ARTICLE_CREATE) },

@@ -48,6 +48,57 @@ const STEPS: { name: string; sql: string[] }[] = [
     name: "User.sessionsValidAfter column",
     sql: [`ALTER TABLE "User" ADD COLUMN IF NOT EXISTS "sessionsValidAfter" TIMESTAMP(3)`],
   },
+  {
+    name: "Chat storage (ChatConversation, ChatMessage)",
+    sql: [
+      `CREATE TABLE IF NOT EXISTS "ChatConversation" (
+        "id" TEXT NOT NULL,
+        "tokenHash" TEXT,
+        "userId" TEXT,
+        "status" TEXT NOT NULL DEFAULT 'open',
+        "awaitingReply" BOOLEAN NOT NULL DEFAULT true,
+        "endedByVisitor" BOOLEAN NOT NULL DEFAULT false,
+        "startedOnPath" TEXT,
+        "ipHash" TEXT,
+        "visitorSeenAt" TIMESTAMP(3),
+        "lastMessageAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        CONSTRAINT "ChatConversation_pkey" PRIMARY KEY ("id")
+      )`,
+      `CREATE TABLE IF NOT EXISTS "ChatMessage" (
+        "id" TEXT NOT NULL,
+        "conversationId" TEXT NOT NULL,
+        "fromStaff" BOOLEAN NOT NULL DEFAULT false,
+        "authorId" TEXT,
+        "body" TEXT NOT NULL,
+        "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        CONSTRAINT "ChatMessage_pkey" PRIMARY KEY ("id")
+      )`,
+      `CREATE UNIQUE INDEX IF NOT EXISTS "ChatConversation_tokenHash_key" ON "ChatConversation"("tokenHash")`,
+      `CREATE INDEX IF NOT EXISTS "ChatConversation_status_lastMessageAt_idx" ON "ChatConversation"("status", "lastMessageAt")`,
+      `CREATE INDEX IF NOT EXISTS "ChatConversation_userId_idx" ON "ChatConversation"("userId")`,
+      `CREATE INDEX IF NOT EXISTS "ChatConversation_ipHash_createdAt_idx" ON "ChatConversation"("ipHash", "createdAt")`,
+      `CREATE INDEX IF NOT EXISTS "ChatMessage_conversationId_createdAt_idx" ON "ChatMessage"("conversationId", "createdAt")`,
+      `DO $$ BEGIN
+        IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'ChatConversation_userId_fkey') THEN
+          ALTER TABLE "ChatConversation" ADD CONSTRAINT "ChatConversation_userId_fkey"
+            FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+        END IF;
+      END $$`,
+      `DO $$ BEGIN
+        IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'ChatMessage_conversationId_fkey') THEN
+          ALTER TABLE "ChatMessage" ADD CONSTRAINT "ChatMessage_conversationId_fkey"
+            FOREIGN KEY ("conversationId") REFERENCES "ChatConversation"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+        END IF;
+      END $$`,
+      `DO $$ BEGIN
+        IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'ChatMessage_authorId_fkey') THEN
+          ALTER TABLE "ChatMessage" ADD CONSTRAINT "ChatMessage_authorId_fkey"
+            FOREIGN KEY ("authorId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+        END IF;
+      END $$`,
+    ],
+  },
 ];
 
 async function main() {

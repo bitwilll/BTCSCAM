@@ -51,6 +51,8 @@ model User {
   consultMessages   ConsultationMessage[]
   auditActions      AuditLog[]    @relation("AuditActor")
   passkeys          Passkey[]
+  chatConversations ChatConversation[] @relation("ChatVisitor")
+  chatMessages      ChatMessage[]      @relation("ChatAuthor")
 }
 
 // A passkey (WebAuthn credential) a user can sign in with instead of a password.
@@ -387,6 +389,54 @@ model ConsultationMessage {
   fromStaff Boolean  @default(false)
   body      String
   createdAt DateTime @default(now())
+}
+
+// ─────────────────────────────────────────────────────────── Live chat ──
+// A conversation started from the chat bubble on the public site and answered from the
+// staff console (/admin/chat). Both tables are created in production by
+// scripts/sync-schema.ts.
+
+model ChatConversation {
+  id             String    @id @default(cuid())
+  // Who may read and continue it:
+  //   - started while signed in: that account (userId), from any browser it signs in on;
+  //   - started by anyone else: the one browser holding the token whose SHA-256 is kept
+  //     here. The token itself exists only in that browser's httpOnly cookie.
+  tokenHash      String?   @unique
+  userId         String?
+  user           User?     @relation("ChatVisitor", fields: [userId], references: [id], onDelete: SetNull)
+  status         String    @default("open") // open|closed
+  awaitingReply  Boolean   @default(true) // the last word was the visitor's
+  // The visitor removed the conversation from their browser, so a reply cannot reach them.
+  endedByVisitor Boolean   @default(false)
+  startedOnPath  String? // the page the visitor was on when they started it
+  // Keyed fingerprint of the visitor's address (never the address itself), used only to
+  // limit how many conversations one address can open.
+  ipHash         String?
+  visitorSeenAt  DateTime? // when the visitor's browser last checked for replies
+  lastMessageAt  DateTime  @default(now())
+  createdAt      DateTime  @default(now())
+
+  messages ChatMessage[]
+
+  @@index([status, lastMessageAt])
+  @@index([userId])
+  @@index([ipHash, createdAt])
+}
+
+model ChatMessage {
+  id             String           @id @default(cuid())
+  conversationId String
+  conversation   ChatConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  fromStaff      Boolean          @default(false)
+  // The staff member who replied, or the signed-in member who wrote it. Null for a
+  // visitor who was not signed in.
+  authorId       String?
+  author         User?            @relation("ChatAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+  body           String
+  createdAt      DateTime         @default(now())
+
+  @@index([conversationId, createdAt])
 }
 
 // ───────────────────────────────────────────────── Community & media ──

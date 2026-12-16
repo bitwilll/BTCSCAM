@@ -89,6 +89,8 @@ async function main() {
     prisma.donation.deleteMany(),
     prisma.consultationMessage.deleteMany(),
     prisma.consultationRequest.deleteMany(),
+    prisma.chatMessage.deleteMany(),
+    prisma.chatConversation.deleteMany(),
     prisma.stingOperation.deleteMany(),
     prisma.gathering.deleteMany(),
     prisma.scamArt.deleteMany(),

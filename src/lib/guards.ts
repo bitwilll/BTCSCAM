@@ -1,7 +1,7 @@
 import "server-only";
 import { redirect } from "next/navigation";
 import { getSession } from "./auth";
-import { can } from "./rbac";
+import { can, canAny } from "./rbac";
 import type { SessionUser } from "./rbac";
 import type { Privilege } from "./constants";
 
@@ -19,6 +19,16 @@ export async function requirePrivilege(
 ): Promise<SessionUser> {
   const user = await requireUser(returnTo);
   if (!can(user, privilege)) redirect("/403");
+  return user;
+}
+
+/** Require at least one of the given privileges; redirect to /login or /403 otherwise. */
+export async function requireAnyPrivilege(
+  privileges: Privilege[],
+  returnTo?: string,
+): Promise<SessionUser> {
+  const user = await requireUser(returnTo);
+  if (!canAny(user, privileges)) redirect("/403");
   return user;
 }
 
