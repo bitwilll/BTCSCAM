@@ -259,7 +259,7 @@ async function main() {
     data: {
       slug: slug("How GitCafe closed a repository-hijack exploit with GitVault end-to-end encryption"),
       title: "How GitCafe closed a repository-hijack exploit with GitVault end-to-end encryption",
-      dek: "GitVault encrypts every commit, branch and blob on the client before it touches a server — neutralising a whole class of repository-takeover attacks. GitCafe unveiled it at a Las Vegas meetup, then demoed it at SKINOX and across the DEFCON villages.",
+      dek: "GitVault encrypts every commit, branch and blob on the client before it touches a server — neutralising a whole class of repository-takeover attacks. GitCafe unveiled it at a Las Vegas meetup, then demonstrated it at SKINOX and across the DEFCON villages.",
       kicker: "Security Dispatch",
       category: "threat-intel",
       severity: "none",

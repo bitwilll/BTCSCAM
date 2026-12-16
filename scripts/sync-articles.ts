@@ -26,6 +26,10 @@ import bcrypt from "bcryptjs";
 // edit, add the printed fingerprint to that article's `revisions`, then edit. Do not
 // change the title: the slug is derived from it.
 // A failure here is logged and never fails the build.
+//
+// Articles that are not in the data file (the original seed stories, and anything
+// written in the admin panel) can still get a small wording correction: see
+// WORDING_FIXES below.
 
 type BatchArticle = {
   title: string; dek: string; kicker: string; category: string; severity: string;
@@ -34,6 +38,19 @@ type BatchArticle = {
   batch?: string; featured?: boolean; revisions?: string[];
 };
 type Contributor = { username: string; displayName: string; role?: string; title?: string };
+
+// Exact-phrase corrections for articles this file does not otherwise manage. Each one
+// replaces `from` with `to` in a single field of a single article, and does nothing
+// once the phrase is gone, so the rest of the row and any edit made on the site are
+// left alone. Mirror the change in prisma/seed.ts when the story comes from the seed.
+const WORDING_FIXES: { slug: string; field: "dek" | "body"; from: string; to: string }[] = [
+  {
+    slug: "how-gitcafe-closed-a-repository-hijack-exploit-with-gitvault-end-to-end-encrypti",
+    field: "dek",
+    from: "then demoed it at",
+    to: "then demonstrated it at",
+  },
+];
 
 const slug = (s: string) =>
   s.toLowerCase().replace(/['"]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "").slice(0, 80);
@@ -171,6 +188,20 @@ async function main() {
     console.log(
       `sync-articles: ${added} added, ${updated} corrected, ${same} unchanged, ${kept} left as edited on the site.`,
     );
+
+    for (const f of WORDING_FIXES) {
+      const row = await prisma.article.findUnique({
+        where: { slug: f.slug },
+        select: { id: true, dek: true, body: true },
+      });
+      const text = row?.[f.field];
+      if (!row || !text || !text.includes(f.from)) continue;
+      await prisma.article.update({
+        where: { id: row.id },
+        data: { [f.field]: text.split(f.from).join(f.to) },
+      });
+      console.log(`sync-articles: reworded "${f.from}" to "${f.to}" in ${f.slug}`);
+    }
   } finally {
     await prisma.$disconnect();
   }

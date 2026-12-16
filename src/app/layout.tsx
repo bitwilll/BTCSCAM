@@ -49,8 +49,9 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    // data-theme is rewritten by THEME_SCRIPT before the first paint (saved choice, else
-    // the device setting), so the server's "light" may not match: hence the suppression.
+    // Light is the default. THEME_SCRIPT switches data-theme to "dark" before the first
+    // paint for a visitor who chose dark, so the server's "light" may not match: hence
+    // the suppression.
     <html
       lang="en"
       data-theme="light"

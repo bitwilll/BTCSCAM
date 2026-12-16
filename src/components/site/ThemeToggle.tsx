@@ -3,38 +3,17 @@
 import { useSyncExternalStore } from "react";
 import { THEME_KEY } from "@/lib/theme";
 
-// Light / dark switch. The theme lives in <html data-theme>, which the inline script in
-// app/layout.tsx sets before the first paint (saved choice, else the device setting).
-// This button only flips that attribute; the colours themselves are in globals.css.
+// Light / dark switch. The theme lives in <html data-theme>: light for everyone by
+// default, dark once the inline script in app/layout.tsx finds a saved choice of dark.
+// The device's own light/dark setting is deliberately ignored. This button only flips
+// that attribute; the colours themselves are in globals.css.
 
 type Theme = "light" | "dark";
 
-const DARK_QUERY = "(prefers-color-scheme: dark)";
-const deviceTheme = (): Theme => (window.matchMedia(DARK_QUERY).matches ? "dark" : "light");
-
-function savedTheme(): Theme | null {
-  try {
-    const s = localStorage.getItem(THEME_KEY);
-    return s === "dark" || s === "light" ? s : null;
-  } catch {
-    return null;
-  }
-}
-
 function subscribe(onChange: () => void) {
-  const root = document.documentElement;
   const observer = new MutationObserver(onChange);
-  observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-  // A visitor who has not picked a theme keeps following their device as it changes.
-  const media = window.matchMedia(DARK_QUERY);
-  const onDevice = () => {
-    if (!savedTheme()) root.setAttribute("data-theme", deviceTheme());
-  };
-  media.addEventListener("change", onDevice);
-  return () => {
-    observer.disconnect();
-    media.removeEventListener("change", onDevice);
-  };
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => observer.disconnect();
 }
 
 const current = (): Theme =>
@@ -48,10 +27,9 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   const toggle = () => {
     document.documentElement.setAttribute("data-theme", next);
     try {
-      // Only remember a choice that differs from the device setting. Switching back to
-      // what the device asks for means "follow my device" again.
-      if (next === deviceTheme()) localStorage.removeItem(THEME_KEY);
-      else localStorage.setItem(THEME_KEY, next);
+      // Light is the default, so only a choice of dark has to be remembered.
+      if (next === "dark") localStorage.setItem(THEME_KEY, "dark");
+      else localStorage.removeItem(THEME_KEY);
     } catch {
       // Private mode or blocked storage: the switch still works for this page view.
     }

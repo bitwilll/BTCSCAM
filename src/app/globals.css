@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* `dark:` utilities follow <html data-theme="dark">, not the device setting directly. */
+/* `dark:` utilities follow <html data-theme="dark">, never the device setting. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ────────────── BTCSCAM.COM v4 design tokens (from BTCSCAM Portal v4.dc) ──
@@ -69,8 +69,8 @@
 }
 
 /* ── Dark theme ─────────────────────────────────────────────────────────
-   Set on <html data-theme="dark"> by the inline script in app/layout.tsx (the
-   visitor's saved choice, else their device setting). Ink and paper swap, so
+   Set on <html data-theme="dark"> by the inline script in app/layout.tsx, only for
+   a visitor who chose dark with the switch; light is the default. Ink and paper swap, so
    `bg-ink text-paper` buttons become light buttons on a dark page. Every text
    pair below was checked at 4.5:1 or better against the surfaces it sits on.
    Text colours (danger, safe) are lighter here than their fills, which keep

@@ -3,6 +3,7 @@
 
 export const THEME_KEY = "theme";
 
-/** Runs in <head> before the page paints, so there is no flash of the wrong theme:
- *  the visitor's saved choice wins, otherwise their device setting decides. */
-export const THEME_SCRIPT = `(function(){try{var s=localStorage.getItem("${THEME_KEY}");var t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
+/** Runs in <head> before the page paints, so there is no flash of the wrong theme.
+ *  Every visitor starts in the light theme, whatever their device is set to. Dark shows
+ *  only for someone who chose it with the switch, which saves "dark" under THEME_KEY. */
+export const THEME_SCRIPT = `(function(){try{if(localStorage.getItem("${THEME_KEY}")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}})()`;
