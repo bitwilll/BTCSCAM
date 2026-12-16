@@ -1,8 +1,7 @@
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { seedPassword } from "./seed-password";
 
 // One-time grant of the Super Admin role.
 //
@@ -37,16 +36,6 @@ import bcrypt from "bcryptjs";
 
 const ROLE = "superadmin";
 const MARKER = "superadmin.grant";
-
-/** The shared password prisma/seed.ts gives the accounts it creates, read from that file. */
-function seedPassword(): string | null {
-  try {
-    const seed = readFileSync(join(process.cwd(), "prisma", "seed.ts"), "utf8");
-    return seed.match(/const DEV_PASSWORD = "([^"]+)"/)?.[1] ?? null;
-  } catch {
-    return null;
-  }
-}
 
 const mask = (email: string) => {
   const [name, domain = ""] = email.split("@");

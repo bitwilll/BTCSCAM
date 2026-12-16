@@ -27,11 +27,13 @@ export async function signSession(userId: string): Promise<string> {
     .sign(secret);
 }
 
-async function readToken(token: string): Promise<string | null> {
+async function readToken(token: string): Promise<{ userId: string; issuedAt: number } | null> {
   try {
     const { payload } = await jwtVerify(token, secret);
     if (payload.aud !== undefined) return null; // a scoped token is not a session
-    return typeof payload.sub === "string" ? payload.sub : null;
+    if (typeof payload.sub !== "string") return null;
+    // Milliseconds. A token with no issue time counts as the oldest possible.
+    return { userId: payload.sub, issuedAt: typeof payload.iat === "number" ? payload.iat * 1000 : 0 };
   } catch {
     return null;
   }
@@ -104,11 +106,15 @@ export const getSession = cache(async (): Promise<SessionUser | null> => {
   const jar = await cookies();
   const token = jar.get(COOKIE)?.value;
   if (!token) return null;
-  const userId = await readToken(token);
-  if (!userId) return null;
+  const session = await readToken(token);
+  if (!session) return null;
 
-  const u = await prisma.user.findUnique({ where: { id: userId } });
+  const u = await prisma.user.findUnique({ where: { id: session.userId } });
   if (!u || !u.isActive) return null;
+  // Every session on this account opened up to a given moment has been closed on
+  // purpose (an account that was locked, for instance). The token itself is still
+  // validly signed, so this is the only thing that turns it away.
+  if (u.sessionsValidAfter && session.issuedAt <= u.sessionsValidAfter.getTime()) return null;
 
   return {
     id: u.id,

@@ -44,6 +44,10 @@ const STEPS: { name: string; sql: string[] }[] = [
       END $$`,
     ],
   },
+  {
+    name: "User.sessionsValidAfter column",
+    sql: [`ALTER TABLE "User" ADD COLUMN IF NOT EXISTS "sessionsValidAfter" TIMESTAMP(3)`],
+  },
 ];
 
 async function main() {
