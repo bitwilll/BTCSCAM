@@ -38,6 +38,15 @@ function LoginForm() {
             {pending ? "Signing in…" : "Log in"}
           </Button>
         </form>
+        <p className="mt-3 text-[14px] leading-[1.5] text-meta">
+          Forgot your password?{" "}
+          <a
+            href="mailto:community@btcscam.com?subject=Password%20reset"
+            className="text-accent underline underline-offset-4 hover:text-ink"
+          >
+            Email community@btcscam.com
+          </a>
+        </p>
         <PasskeyLogin next={next} />
         <div className="mt-6 border-t border-rule pt-5">
           <p className="text-[14px] text-meta uppercase tracking-[.05em]">No account yet?</p>
