@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ThemeToggle } from "./ThemeToggle";
 
 // v4 nav structure
 const NAV: { label: string; href?: string; items?: [string, string][] }[] = [
@@ -53,7 +54,7 @@ export function PrimaryNav({ user, cartCount = 0 }: { user: NavUser; cartCount?:
 
   return (
     <nav className="sticky top-0 z-40 bg-masthead border-t border-ink rule-double">
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 flex items-center justify-between gap-2 sm:gap-3">
+      <div className="mx-auto max-w-[1280px] px-3 min-[360px]:px-4 sm:px-6 flex items-center justify-between gap-2 sm:gap-3">
         {/* desktop nav */}
         <div className="hidden lg:flex flex-wrap items-baseline">
           {NAV.map((g) => {
@@ -118,7 +119,8 @@ export function PrimaryNav({ user, cartCount = 0 }: { user: NavUser; cartCount?:
         </button>
 
         {/* right actions */}
-        <div className="flex gap-4 xl:gap-[22px] py-[9px] font-sans text-[16px] items-center">
+        <div className="flex gap-2 min-[360px]:gap-3 sm:gap-4 xl:gap-[22px] py-[9px] font-sans text-[16px] items-center">
+          <ThemeToggle className="-mx-1.5" />
           <Link
             href="/cart"
             className="text-body-2 inline-flex items-center gap-[7px] min-h-[44px] hover:underline underline-offset-4"
@@ -146,7 +148,7 @@ export function PrimaryNav({ user, cartCount = 0 }: { user: NavUser; cartCount?:
           )}
           <Link
             href="/report"
-            className="px-3.5 sm:px-4 py-[9px] font-sans text-[14px] tracking-[.05em] whitespace-nowrap bg-ink text-paper border border-ink hover:bg-action-hover hover:no-underline"
+            className="px-2.5 min-[360px]:px-3.5 sm:px-4 py-[9px] font-sans text-[14px] tracking-[.05em] whitespace-nowrap bg-ink text-paper border border-ink hover:bg-action-hover hover:no-underline"
           >
             REPORT A SCAM
           </Link>

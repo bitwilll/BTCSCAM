@@ -51,7 +51,7 @@ export default async function NewsPage({ searchParams }: { searchParams: SearchP
       className={`px-3.5 py-2 font-sans font-bold text-[16px] uppercase border hover:no-underline ${
         isActive
           ? "bg-ink text-paper border-ink"
-          : "bg-white text-body-2 border-rule hover:border-ink hover:text-ink"
+          : "bg-card text-body-2 border-rule hover:border-ink hover:text-ink"
       }`}
     >
       {label}

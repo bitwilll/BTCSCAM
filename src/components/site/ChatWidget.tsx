@@ -52,7 +52,7 @@ export function ChatWidget() {
 
       {/* Panel */}
       {open && (
-        <div className="fixed right-5 bottom-24 z-[290] w-[min(370px,calc(100vw-40px))] bg-white border border-ink shadow-overlay flex flex-col fade-up-fast">
+        <div className="fixed right-5 bottom-24 z-[290] w-[min(370px,calc(100vw-40px))] bg-card border border-ink shadow-overlay flex flex-col fade-up-fast">
           <div className="bg-dark text-paper px-4 py-3 flex justify-between items-center gap-2.5">
             <span className="inline-flex items-center gap-[9px] font-sans font-bold text-[16px] tracking-[.05em]">
               <span className="w-[9px] h-[9px] bg-up blink-dot" />
@@ -84,7 +84,7 @@ export function ChatWidget() {
               e.preventDefault();
               send(draft);
             }}
-            className="flex gap-2 p-3 border-t-2 border-ink bg-white"
+            className="flex gap-2 p-3 border-t-2 border-ink bg-card"
           >
             <input
               value={draft}

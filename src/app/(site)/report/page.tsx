@@ -82,7 +82,7 @@ export default async function ReportPage({
             <div
               key={s.num}
               className={`flex items-center gap-2 px-4 py-2.5 border font-sans font-bold text-[16px] ${
-                i === 0 ? "border-ink bg-ink text-paper" : "border-rule bg-white text-body-2"
+                i === 0 ? "border-ink bg-ink text-paper" : "border-rule bg-card text-body-2"
               }`}
             >
               <span>{s.num}</span>

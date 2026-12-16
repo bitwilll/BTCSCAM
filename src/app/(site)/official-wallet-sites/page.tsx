@@ -161,7 +161,7 @@ export default function OfficialWalletSitesPage() {
       </header>
 
       {/* ── checker ── */}
-      <section className="mt-9 bg-white p-6 shadow-card sm:p-8" aria-labelledby="check-heading">
+      <section className="mt-9 bg-card p-6 shadow-card sm:p-8" aria-labelledby="check-heading">
         <h2 id="check-heading" className="font-display text-[24px] leading-[1.25] text-ink">
           Got a link? Check it before you trust it.
         </h2>
@@ -235,7 +235,7 @@ export default function OfficialWalletSitesPage() {
         <SectionHeader title="How a fake address is built" />
         <div className="grid gap-5 sm:grid-cols-2">
           {TRICKS.map((t, i) => (
-            <div key={t.title} className="bg-white p-6 shadow-card">
+            <div key={t.title} className="bg-card p-6 shadow-card">
               <div className="flex items-baseline gap-3">
                 <span className="font-display text-[24px] text-accent">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="font-display text-[21px] leading-[1.3] text-ink">{t.title}</h3>
@@ -277,7 +277,7 @@ export default function OfficialWalletSitesPage() {
       </section>
 
       {/* ── habits ── */}
-      <section className="mt-14 bg-ink p-7 text-paper sm:p-10" id="habits">
+      <section className="mt-14 bg-dark p-7 text-paper sm:p-10" id="habits">
         <h2 className="kicker" style={{ color: "#FFB877" }}>
           Three habits that beat every fake site
         </h2>

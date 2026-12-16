@@ -14,10 +14,11 @@ export type HeroSlide = {
   credit: string | null;
 };
 
+// Chip fills, each dark enough to carry the white 11px label at 4.5:1 or better.
 const SEV_COLOR: Record<string, string> = {
   critical: "#D2322E",
-  high: "#E0574F",
-  elevated: "#C9A227",
+  high: "#C8473F",
+  elevated: "#8A6D00",
 };
 
 const ROTATE_MS = 6000;
@@ -50,7 +51,7 @@ export function NewsCarousel({ slides }: { slides: HeroSlide[] }) {
     <section
       aria-roledescription="carousel"
       aria-label="Latest headlines"
-      className="hero relative block w-screen overflow-hidden"
+      className="hero on-dark relative block w-screen overflow-hidden"
       style={{ marginLeft: "calc(50% - 50vw)", backgroundColor: "#101010" }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -83,7 +84,7 @@ export function NewsCarousel({ slides }: { slides: HeroSlide[] }) {
                 {s.severity && s.severity !== "none" && (
                   <span
                     className="text-[11px] font-bold uppercase tracking-[.08em] text-white px-2 py-[3px]"
-                    style={{ background: SEV_COLOR[s.severity] ?? "#E0574F" }}
+                    style={{ background: SEV_COLOR[s.severity] ?? "#C8473F" }}
                   >
                     {s.severity}
                   </span>

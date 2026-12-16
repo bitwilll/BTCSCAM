@@ -1,12 +1,25 @@
 @import "tailwindcss";
 
+/* `dark:` utilities follow <html data-theme="dark">, not the device setting directly. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* ────────────── BTCSCAM.COM v4 design tokens (from BTCSCAM Portal v4.dc) ──
    Faces: Fraunces 600 (headlines/titles ONLY) · Geist (all UI/body)
           · IBM Plex Mono (addresses/txids/prices ONLY)
    Type scale: 14 16 18 21 24 32 40 + page clamp(32,4.5vw,52) + hero clamp(40,5.5vw,72)
    Brand orange = logo/brand marks ONLY — never buttons. CTAs are ink.
 ──────────────────────────────────────────────────────────────────────────── */
-:root {
+/* The light values are also re-declared on every area whose colours are fixed in both
+   themes, so those areas look exactly the same in dark mode as they do in light:
+     .bg-dark   near-black panels: the ticker, the hero, stat blocks, the staff rail
+     .on-dark   light text laid over a photo, or over a dark panel from outside it
+     .bg-brand  orange fills, which carry dark text
+   Everything inside them resolves ink, paper and the rest to the values below. */
+:root,
+.bg-dark,
+.on-dark,
+.bg-brand,
+.bg-btc {
   --paper: #fcfbf9;
   --ink: #101010;
   --rule: #e4e1db;
@@ -34,6 +47,64 @@
   --ticker-text: #cfc7b8;
   --shadow-card: 0 1px 2px rgba(16, 16, 16, 0.07), 0 6px 24px rgba(16, 16, 16, 0.06);
   --shadow-overlay: 0 14px 40px rgba(16, 16, 16, 0.35);
+
+  /* Tokens that only differ between the two themes. */
+  --card: #ffffff; /* raised surface: cards, inputs, popovers */
+  --ink-900: #1c1c16;
+  --ink-700: #3e3b35;
+  --danger-fill: #d2322e; /* solid fills that carry white text */
+  --danger-deep: #a02320;
+  --safe-fill: #1e7f4f;
+  --safe-fill-deep: #17663f;
+  --safe-soft-bg: #eaf4ee;
+  --link-fill: #9c5a06;
+}
+
+/* ── Dark theme ─────────────────────────────────────────────────────────
+   Set on <html data-theme="dark"> by the inline script in app/layout.tsx (the
+   visitor's saved choice, else their device setting). Ink and paper swap, so
+   `bg-ink text-paper` buttons become light buttons on a dark page. Every text
+   pair below was checked at 4.5:1 or better against the surfaces it sits on.
+   Text colours (danger, safe) are lighter here than their fills, which keep
+   white text — hence the separate *-fill tokens. */
+:root {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #131210;
+  --card: #1c1b18;
+  --ink: #efebe3;
+  --ink-900: #e6e2d9;
+  --ink-700: #cdc8bd;
+  --rule: #33312b;
+  --surface-alt: #282621;
+  --surface-dim: #1a1916;
+  --masthead: #1d1912;
+  --text-meta: #a8a397;
+  --text-body-2: #cdc8bd;
+  --text-faint: #8a857b;
+  --accent-link: #e9a857;
+  --action-hover: #cfcabf;
+  --danger: #f26d64;
+  --danger-fill: #c62f2b;
+  --danger-deep: #f6b0aa;
+  --danger-soft-bg: #3b1a18;
+  --danger-soft-fg: #f6b0aa;
+  --warn-bg: #2f2710;
+  --warn-fg: #e8ca6a;
+  --gold: #d9aa40;
+  --safe: #52c78f;
+  --safe-deep: #74d6a6;
+  --safe-soft-bg: #13291d;
+  --dark-line: #3a3832;
+  --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 6px 24px rgba(0, 0, 0, 0.35);
+  --shadow-overlay: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 14px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* A near-black panel on a near-black page needs an edge. */
+:root[data-theme="dark"] .bg-dark {
+  box-shadow: inset 0 0 0 1px #2c2b25;
 }
 
 @theme inline {
@@ -62,6 +133,16 @@
   --color-dark: var(--dark);
   --color-dark-line: var(--dark-line);
   --color-ticker: var(--ticker-text);
+  --color-card: var(--card);
+  --color-safe-soft: var(--safe-soft-bg);
+  --color-danger-deep: var(--danger-deep);
+
+  /* Fills keep white text in both themes, so `bg-*` reads the *-fill tokens while
+     `text-*` and `border-*` read the (lighter in dark) base tokens above. */
+  --background-color-danger: var(--danger-fill);
+  --background-color-safe: var(--safe-fill);
+  --background-color-safe-deep: var(--safe-fill-deep);
+  --background-color-btc-dark: var(--link-fill);
 
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-geist), system-ui, sans-serif;
@@ -73,9 +154,9 @@
   --color-panel-2: var(--rule);
   --color-line: var(--rule);
   --color-line-strong: var(--text-faint);
-  --color-ink-900: #1c1c16;
+  --color-ink-900: var(--ink-900);
   --color-ink-800: var(--dark-line);
-  --color-ink-700: #3e3b35;
+  --color-ink-700: var(--ink-700);
   --color-ink-600: var(--text-body-2);
   --color-ink-500: var(--text-meta);
   --color-ink-400: var(--text-faint);
@@ -104,7 +185,7 @@ body {
 
 ::selection {
   background: var(--brand);
-  color: var(--ink);
+  color: #101010;
 }
 
 :focus-visible {

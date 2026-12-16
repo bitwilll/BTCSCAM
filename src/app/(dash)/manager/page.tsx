@@ -120,7 +120,7 @@ export default async function ManagerConsolePage() {
       {/* Stat tiles */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-10">
         {statTiles.map((s) => (
-          <div key={s.label} className="bg-white shadow-card p-4">
+          <div key={s.label} className="bg-card shadow-card p-4">
             <div className="kicker text-meta">{s.label}</div>
             <div className={`mono font-black text-[32px] mt-1 ${s.tone === "accent" ? "text-accent" : "text-ink"}`}>
               {s.value}
@@ -135,7 +135,7 @@ export default async function ManagerConsolePage() {
         <section>
           <SectionHeader title="Orders To Fulfill" action={{ label: "Open Orders", href: "/admin/orders" }} />
           {orders.length > 0 ? (
-            <div className="border border-ink bg-white">
+            <div className="border border-ink bg-card">
               {orders.map((o) => (
                 <OrderRow key={o.id} order={o} />
               ))}
@@ -152,7 +152,7 @@ export default async function ManagerConsolePage() {
         <section>
           <SectionHeader title="Consultations" action={{ label: "Open Consultations", href: "/admin/consultations" }} />
           {consults.length > 0 ? (
-            <div className="border border-ink bg-white">
+            <div className="border border-ink bg-card">
               {consults.map((c) => (
                 <ConsultationRow key={c.id} consult={c} />
               ))}

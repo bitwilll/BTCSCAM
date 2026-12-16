@@ -53,7 +53,7 @@ export default async function SubscribePage() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 items-start [&>*]:min-w-0">
         {/* The Rug Report — shadow card */}
-        <section className="bg-white shadow-card p-7 flex flex-col">
+        <section className="bg-card shadow-card p-7 flex flex-col">
           <div className="flex items-center gap-2.5">
             <Tag tone="black">Weekly</Tag>
             <Kicker color="accent">The Rug Report</Kicker>
@@ -74,7 +74,7 @@ export default async function SubscribePage() {
         </section>
 
         {/* Scam Alerts — shadow card */}
-        <section className="bg-white shadow-card p-7 flex flex-col">
+        <section className="bg-card shadow-card p-7 flex flex-col">
           <div className="flex items-center gap-2.5">
             <Tag tone="red">Real-time</Tag>
             <Kicker color="red">Scam Alerts</Kicker>

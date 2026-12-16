@@ -45,7 +45,7 @@ export default async function NewThreadPage() {
       </div>
 
       {/* ── composer card (v4) ── */}
-      <div className="mt-5 bg-white shadow-card p-5">
+      <div className="mt-5 bg-card shadow-card p-5">
         <div className="kicker text-meta">
           New thread — posting as {user.displayName} · TS {ts}
         </div>

@@ -44,7 +44,7 @@ export function ProductCard({
 
   return (
     <article
-      className={`group flex h-full min-w-0 flex-col ${TILE[variant]} bg-white shadow-card transition-[transform,box-shadow] duration-150 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[6px_6px_0_#101010]`}
+      className={`group flex h-full min-w-0 flex-col ${TILE[variant]} bg-card shadow-card transition-[transform,box-shadow] duration-150 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[6px_6px_0_#101010]`}
     >
       <Link
         href={`/store/${product.slug}`}

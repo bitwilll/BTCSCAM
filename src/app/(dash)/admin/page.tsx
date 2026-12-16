@@ -167,7 +167,7 @@ export default async function AdminHubPage() {
                 <Link
                   key={s.href}
                   href={s.href}
-                  className="group bg-white shadow-card p-5 hover:bg-surface-dim transition-colors flex flex-col justify-between gap-6 hover:no-underline"
+                  className="group bg-card shadow-card p-5 hover:bg-surface-dim transition-colors flex flex-col justify-between gap-6 hover:no-underline"
                 >
                   <div>
                     <span className="kicker text-ink group-hover:text-accent">{s.label} →</span>

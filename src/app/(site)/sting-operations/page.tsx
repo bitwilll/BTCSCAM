@@ -98,7 +98,7 @@ export default async function StingOperationsPage() {
           style={{ gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 12 }}
         >
           {RULES.map((r) => (
-            <div key={r.n} className="bg-white shadow-card px-[18px] py-4">
+            <div key={r.n} className="bg-card shadow-card px-[18px] py-4">
               <span className="font-sans font-bold text-[14px] tracking-[.05em] text-accent uppercase">
                 {r.n}
               </span>
@@ -127,7 +127,7 @@ export default async function StingOperationsPage() {
             {openOps.map((op) => (
               <article
                 key={op.id}
-                className="mt-4 bg-white shadow-card px-6 py-[22px] flex flex-wrap items-center gap-y-5 gap-x-8"
+                className="mt-4 bg-card shadow-card px-6 py-[22px] flex flex-wrap items-center gap-y-5 gap-x-8"
               >
                 <div className="min-w-0" style={{ flex: "2 1 380px" }}>
                   <div className="flex flex-wrap items-center gap-3">

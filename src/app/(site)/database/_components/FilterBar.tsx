@@ -76,7 +76,7 @@ export function FilterBar({
             defaultValue={q ?? ""}
             placeholder="Search name, domain, handle, chain…"
             aria-label="Search the database"
-            className="w-full border border-ink bg-white px-4 py-[13px] mono text-[15px] text-ink outline-ink placeholder:text-faint"
+            className="w-full border border-ink bg-card px-4 py-[13px] mono text-[15px] text-ink outline-ink placeholder:text-faint"
           />
           <button type="submit" className="sr-only">
             Search

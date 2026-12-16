@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440"><rect width="1200" height="440" fill="#1A1916"/><rect x="0" y="0" width="1200" height="8" fill="#F06A40"/>
+<text x="48" y="56" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#EE8257" text-anchor="start" letter-spacing="2">WHY "JUST THE FIRST FOUR LETTERS" IS A TRAP</text>
+<text x="48" y="98" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700" fill="#F1EDE5" text-anchor="start">Four letters is the whole word</text>
+<text x="48" y="140" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#A8A297" text-anchor="start">Recovery phrases are built from a fixed public list of 2,048 words. The list was designed so that</text><text x="48" y="165.56" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#A8A297" text-anchor="start">no two words share the same first four letters. Type four letters and the rest is known.</text>
+<rect x="48" y="212" width="252" height="150" fill="#2A251C" stroke="#F1EDE5" stroke-width="2"/>
+  <text x="68" y="244" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#A8A297" text-anchor="start" letter-spacing="1.5">YOU TYPE</text>
+  <text x="68" y="284" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="34" font-weight="700" fill="#F26D64" text-anchor="start">aban</text>
+  <path d="M68 302h212" stroke="#F1EDE5" stroke-opacity=".2" stroke-width="1.5"/>
+  <text x="68" y="326" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#A8A297" text-anchor="start" letter-spacing="1.5">THEY HAVE</text>
+  <text x="68" y="352" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="24" font-weight="700" fill="#F1EDE5">aban<tspan fill="#EE8257">don</tspan></text><rect x="332" y="212" width="252" height="150" fill="#2A251C" stroke="#F1EDE5" stroke-width="2"/>
+  <text x="352" y="244" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#A8A297" text-anchor="start" letter-spacing="1.5">YOU TYPE</text>
+  <text x="352" y="284" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="34" font-weight="700" fill="#F26D64" text-anchor="start">wago</text>
+  <path d="M352 302h212" stroke="#F1EDE5" stroke-opacity=".2" stroke-width="1.5"/>
+  <text x="352" y="326" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#A8A297" text-anchor="start" letter-spacing="1.5">THEY HAVE</text>
+  <text x="352" y="352" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="24" font-weight="700" fill="#F1EDE5">wago<tspan fill="#EE8257">n</tspan></text><rect x="616" y="212" width="252" height="150" fill="#2A251C" stroke="#F1EDE5" stroke-width="2"/>
+  <text x="636" y="244" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#A8A297" text-anchor="start" letter-spacing="1.5">YOU TYPE</text>
+  <text x="636" y="284" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="34" font-weight="700" fill="#F26D64" text-anchor="start">scis</text>
+  <path d="M636 302h212" stroke="#F1EDE5" stroke-opacity=".2" stroke-width="1.5"/>
+  <text x="636" y="326" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#A8A297" text-anchor="start" letter-spacing="1.5">THEY HAVE</text>
+  <text x="636" y="352" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="24" font-weight="700" fill="#F1EDE5">scis<tspan fill="#EE8257">sors</tspan></text><rect x="900" y="212" width="252" height="150" fill="#2A251C" stroke="#F1EDE5" stroke-width="2"/>
+  <text x="920" y="244" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#A8A297" text-anchor="start" letter-spacing="1.5">YOU TYPE</text>
+  <text x="920" y="284" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="34" font-weight="700" fill="#F26D64" text-anchor="start">zoo</text>
+  <path d="M920 302h212" stroke="#F1EDE5" stroke-opacity=".2" stroke-width="1.5"/>
+  <text x="920" y="326" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#A8A297" text-anchor="start" letter-spacing="1.5">THEY HAVE</text>
+  <text x="920" y="352" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="24" font-weight="700" fill="#F1EDE5">zoo<tspan fill="#EE8257"></tspan></text>
+<text x="48" y="410" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#F1EDE5" text-anchor="start">Giving the first four letters of each word is exactly the same as giving the whole phrase.</text>
+</svg>

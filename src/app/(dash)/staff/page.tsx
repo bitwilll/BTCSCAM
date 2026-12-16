@@ -87,7 +87,7 @@ export default async function StaffOverviewPage() {
       {visibleStats.length > 0 && (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
           {visibleStats.map((s) => (
-            <Link key={s.label} href={s.href} className="block bg-white shadow-card p-4 hover:no-underline hover:bg-surface-dim transition-colors">
+            <Link key={s.label} href={s.href} className="block bg-card shadow-card p-4 hover:no-underline hover:bg-surface-dim transition-colors">
               <div className="kicker text-meta">{s.label}</div>
               <div className={`mono font-black text-[32px] mt-1 ${toneClass[s.tone ?? "ink"]}`}>{s.value}</div>
               <div className="text-[14px] text-meta mt-0.5">{s.sub}</div>
@@ -117,7 +117,7 @@ export default async function StaffOverviewPage() {
           {recentAudit.length === 0 ? (
             <p className="text-[14px] text-meta py-6 uppercase tracking-[.05em]">No recorded activity yet.</p>
           ) : (
-            <ul className="border border-ink bg-white">
+            <ul className="border border-ink bg-card">
               {recentAudit.map((a) => (
                 <li key={a.id} className="flex items-center gap-3 px-4 py-3 border-t border-rule first:border-t-0 hover:bg-surface-dim">
                   <Avatar name={a.actor?.displayName ?? "System"} size={28} />

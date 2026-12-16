@@ -24,7 +24,7 @@ export function WalletTestForm({ initialQuery = "" }: { initialQuery?: string })
           onKeyDown={(e) => e.key === "Enter" && run()}
           placeholder="bc1q… · 0x… · T… · paste the full address"
           aria-label="Wallet address or domain to check"
-          className="min-w-0 border border-ink px-[18px] py-[15px] bg-white mono font-medium text-[16px] outline-ink"
+          className="min-w-0 border border-ink px-[18px] py-[15px] bg-card mono font-medium text-[16px] outline-ink"
           style={{ flex: "1 1 320px" }}
         />
         <button
@@ -46,7 +46,7 @@ export function WalletTestForm({ initialQuery = "" }: { initialQuery?: string })
       )}
 
       {res?.state === "flagged" && (
-        <div role="alert" className="mt-[18px] border border-danger bg-white">
+        <div role="alert" className="mt-[18px] border border-danger bg-card">
           <div className="bg-danger text-white px-[18px] py-3 flex gap-2.5 items-center flex-wrap">
             <span className="inline-flex items-center gap-2 font-bold text-[18px] tracking-[.05em]">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -87,7 +87,7 @@ export function WalletTestForm({ initialQuery = "" }: { initialQuery?: string })
       )}
 
       {res?.state === "clean" && (
-        <div role="status" className="mt-[18px] border border-safe bg-white p-[18px]">
+        <div role="status" className="mt-[18px] border border-safe bg-card p-[18px]">
           <div className="inline-flex items-center gap-2 font-bold text-[16px] tracking-[.05em] text-safe uppercase">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M20 6 9 17l-5-5" />

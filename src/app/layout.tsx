@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Geist, IBM_Plex_Mono } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 // v4 faces: Fraunces 600 (headlines/titles ONLY) · Geist (all UI/body) ·
@@ -48,10 +49,17 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
+    // data-theme is rewritten by THEME_SCRIPT before the first paint (saved choice, else
+    // the device setting), so the server's "light" may not match: hence the suppression.
     <html
       lang="en"
+      data-theme="light"
+      suppressHydrationWarning
       className={`${fraunces.variable} ${geist.variable} ${plexMono.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col bg-paper text-ink">
         {children}
         <SpeedInsights />

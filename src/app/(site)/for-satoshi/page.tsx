@@ -89,7 +89,7 @@ export default function ForSatoshiPage() {
             Tools
           </div>
           {SAT_TOOLS.map((t) => (
-            <div key={t.n} className="mt-2.5 border border-ink bg-white px-[18px] py-4">
+            <div key={t.n} className="mt-2.5 border border-ink bg-card px-[18px] py-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2.5">
                 <code className="mono font-bold text-[18px] text-ink">{t.n}</code>
                 <span className="font-sans font-bold text-[16px] text-safe">{t.meta}</span>
@@ -110,7 +110,7 @@ export default function ForSatoshiPage() {
             Techniques
           </div>
           {SAT_TECHS.map((t) => (
-            <div key={t.n} className="mt-2.5 border border-ink bg-white px-[18px] py-4">
+            <div key={t.n} className="mt-2.5 border border-ink bg-card px-[18px] py-4">
               <div className="font-display text-[18px] leading-[1.4] tracking-[-0.01em] text-ink">
                 {t.n}
               </div>
@@ -130,7 +130,7 @@ export default function ForSatoshiPage() {
             Open source work
           </div>
           {SAT_OSS.map((t) => (
-            <div key={t.n} className="mt-2.5 border border-ink bg-white px-[18px] py-4">
+            <div key={t.n} className="mt-2.5 border border-ink bg-card px-[18px] py-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2.5">
                 <code className="mono font-bold text-[18px] text-ink">{t.n}</code>
                 <span className="font-sans font-bold text-[16px] text-safe">{t.meta}</span>

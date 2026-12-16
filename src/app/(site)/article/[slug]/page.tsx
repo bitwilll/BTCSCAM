@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
@@ -8,6 +7,7 @@ import { Avatar, MediaPlaceholder, SeverityTag, StatBlock } from "@/components/u
 import { categoryMeta } from "@/components/content/cards";
 import { SaveButton } from "@/components/content/SaveButton";
 import { NewsletterSignup } from "@/components/content/NewsletterSignup";
+import { inlineMd } from "@/components/content/inline-md";
 import { CopyLinkButton } from "./_components/CopyLinkButton";
 import { byline, compactUsd } from "@/lib/format";
 import { SITE } from "@/lib/constants";
@@ -107,28 +107,7 @@ function parseBody(body: string): Block[] {
 }
 
 /** Inline **bold** and [label](url) links inside a run of body text. */
-function inline(text: string): ReactNode[] {
-  return text
-    .split(/(\*\*[^*]+\*\*|\[[^\]]+\]\((?:https?:\/\/|\/)[^)\s]+\))/g)
-    .filter(Boolean)
-    .map((part, i) => {
-      if (/^\*\*[^*]+\*\*$/.test(part)) return <strong key={i}>{part.slice(2, -2)}</strong>;
-      const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
-      if (link) {
-        const external = link[2].startsWith("http");
-        return (
-          <a
-            key={i}
-            href={link[2]}
-            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          >
-            {link[1]}
-          </a>
-        );
-      }
-      return part;
-    });
-}
+const inline = inlineMd;
 
 function renderBlocks(blocks: Block[]) {
   return blocks.map((b, i) => {
@@ -137,22 +116,36 @@ function renderBlocks(blocks: Block[]) {
         return <h2 key={i}>{inline(b.text)}</h2>;
       case "quote":
         return <blockquote key={i}>“{b.text}”</blockquote>;
-      case "figure":
+      case "figure": {
+        // Explainer diagrams come as four files: name.svg, a portrait twin for phones
+        // (name-m.svg) and a dark-theme twin of each (name-dark.svg, name-m-dark.svg,
+        // built by scripts/darken-explainers.mjs). <picture> can pick by screen width
+        // but not by our theme switch, so both themes are in the markup and CSS shows
+        // one. (Browsers still fetch the hidden one; the files are a few KB each.)
+        const explainer = b.src.startsWith("/explainers/") && b.src.endsWith(".svg");
+        const variant = (phone: boolean, dark: boolean) =>
+          b.src.replace(/\.svg$/, `${phone ? "-m" : ""}${dark ? "-dark" : ""}.svg`);
+        const picture = (dark: boolean, className?: string) => (
+          <picture className={className}>
+            {explainer && <source media="(max-width: 640px)" srcSet={variant(true, dark)} />}
+            <img
+              src={explainer ? variant(false, dark) : b.src}
+              alt={b.alt}
+              loading="lazy"
+              className="block w-full h-auto border border-ink bg-paper"
+            />
+          </picture>
+        );
         return (
           <figure key={i} style={{ marginTop: 36 }}>
-            {/* Explainer diagrams ship a portrait twin (name-m.svg) whose text stays
-                readable on a phone; every file under /explainers has one. */}
-            <picture>
-              {b.src.startsWith("/explainers/") && b.src.endsWith(".svg") && (
-                <source media="(max-width: 640px)" srcSet={b.src.replace(/\.svg$/, "-m.svg")} />
-              )}
-              <img
-                src={b.src}
-                alt={b.alt}
-                loading="lazy"
-                className="block w-full h-auto border border-ink bg-paper"
-              />
-            </picture>
+            {explainer ? (
+              <>
+                {picture(false, "dark:hidden")}
+                {picture(true, "hidden dark:block")}
+              </>
+            ) : (
+              picture(false)
+            )}
             {b.caption && (
               <figcaption className="mt-2 text-[14px] leading-[1.5] text-meta">
                 {inline(b.caption)}
@@ -160,6 +153,7 @@ function renderBlocks(blocks: Block[]) {
             )}
           </figure>
         );
+      }
       case "list":
         return (
           <ul key={i}>
@@ -383,7 +377,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
               />
               <Link
                 href="/database"
-                className="inline-block relative z-10 ml-5 kicker text-paper border-b border-brand pb-0.5 hover:no-underline"
+                className="on-dark inline-block relative z-10 ml-5 kicker text-paper border-b border-brand pb-0.5 hover:no-underline"
                 style={{ marginTop: "-44px", position: "relative" }}
               >
                 Check the database →

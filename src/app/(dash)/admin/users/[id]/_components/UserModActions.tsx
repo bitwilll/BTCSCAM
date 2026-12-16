@@ -57,7 +57,7 @@ export function UserModActions({
             disabled={!canBan || pending}
             onClick={toggleBan}
             className={`kicker px-4 py-2.5 disabled:opacity-40 disabled:cursor-not-allowed ${
-              banned ? "bg-ink text-paper hover:bg-action-hover" : "bg-danger text-white hover:bg-ink"
+              banned ? "bg-ink text-paper hover:bg-action-hover" : "bg-danger text-white hover:opacity-85"
             }`}
           >
             {pending ? "…" : banned ? "Reinstate" : "Ban User"}
@@ -77,7 +77,7 @@ export function UserModActions({
             disabled={!canManage || pending}
             onClick={toggleActive}
             className={`kicker px-4 py-2.5 disabled:opacity-40 disabled:cursor-not-allowed ${
-              active ? "bg-ink text-paper hover:bg-danger" : "bg-ink text-paper hover:bg-action-hover"
+              active ? "bg-ink text-paper hover:bg-danger hover:text-white" : "bg-ink text-paper hover:bg-action-hover"
             }`}
           >
             {pending ? "…" : active ? "Deactivate" : "Activate"}

@@ -73,8 +73,8 @@ export default function RugReportPage() {
           The Rug Report
         </div>
         <p
-          className="mt-3.5 mx-auto text-[18px] leading-[1.6] max-w-[46ch]"
-          style={{ color: "#44413B", textWrap: "pretty" }}
+          className="mt-3.5 mx-auto text-[18px] leading-[1.6] max-w-[46ch] text-ink-700"
+          style={{ textWrap: "pretty" }}
         >
           Every scam that mattered this week — and, more importantly, how to not be next. Free,
           forever. Read by watchmen in 140 countries.

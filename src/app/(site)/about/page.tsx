@@ -89,7 +89,7 @@ export default async function AboutPage() {
         style={{ gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))" }}
       >
         {NUMBERS.map(([label, value]) => (
-          <div key={label} className="border border-ink bg-white px-[18px] py-4">
+          <div key={label} className="border border-ink bg-card px-[18px] py-4">
             <div className="text-[16px] text-meta">{label}</div>
             <div className="mt-0.5 font-sans font-black text-[40px] text-ink">{value}</div>
           </div>

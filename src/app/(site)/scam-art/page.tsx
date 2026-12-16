@@ -60,7 +60,7 @@ export default async function ScamArtPage() {
           {pieces.map((art) => (
             <figure
               key={art.id}
-              className="border border-ink bg-white transition-transform duration-150 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[6px_6px_0_var(--ink)]"
+              className="border border-ink bg-card transition-transform duration-150 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[6px_6px_0_var(--ink)]"
             >
               <div
                 className="border-b border-ink bg-surface-alt bg-cover bg-center"

@@ -84,7 +84,7 @@ export default async function FilmFundraiserPage() {
             >
               <div className="h-full bg-ink" style={{ width: `${pct}%` }} />
             </div>
-            <div className="mt-2 text-[16px] uppercase tracking-[.02em] text-meta">
+            <div className="mt-2 text-[16px] uppercase tracking-[.02em] text-ticker">
               {num(backerCount)} backers · 23 days left · All-or-nothing
             </div>
           </div>
@@ -98,7 +98,7 @@ export default async function FilmFundraiserPage() {
           style={{ gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))" }}
         >
           {TIERS.map((t) => (
-            <div key={t.name} className="flex flex-col gap-3 border border-ink bg-white p-[22px]">
+            <div key={t.name} className="flex flex-col gap-3 border border-ink bg-card p-[22px]">
               <div className="flex items-baseline justify-between gap-2.5">
                 <span className="font-sans font-bold text-[21px] tracking-[-0.01em] text-ink">
                   {t.name}

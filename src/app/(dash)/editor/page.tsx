@@ -114,7 +114,7 @@ export default async function EditorDeskPage() {
       {/* Stat tiles */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
         {statTiles.map((s) => (
-          <div key={s.label} className="bg-white shadow-card p-4">
+          <div key={s.label} className="bg-card shadow-card p-4">
             <div className="kicker text-meta">{s.label}</div>
             <div className={`mono font-black text-[32px] mt-1 ${s.tone === "red" ? "text-danger" : s.tone === "accent" ? "text-accent" : "text-ink"}`}>
               {s.value}
@@ -129,7 +129,7 @@ export default async function EditorDeskPage() {
         <section>
           <SectionHeader title="Article Queue" action={{ label: "Open Articles", href: "/admin/articles" }} />
           {articles.length > 0 ? (
-            <div className="border border-ink bg-white">
+            <div className="border border-ink bg-card">
               {articles.map((a) => (
                 <ArticleRow key={a.id} article={a} />
               ))}
@@ -146,7 +146,7 @@ export default async function EditorDeskPage() {
         <section>
           <SectionHeader title="Reports To Triage" action={{ label: "Open Reports", href: "/admin/reports" }} />
           {reports.length > 0 ? (
-            <div className="border border-ink bg-white">
+            <div className="border border-ink bg-card">
               {reports.map((r) => (
                 <ReportRow key={r.id} report={r} />
               ))}

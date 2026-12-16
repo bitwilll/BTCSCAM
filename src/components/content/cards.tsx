@@ -75,7 +75,7 @@ export function ArticleRow({
         </div>
       </div>
       <div
-        className="flex-none w-full aspect-[16/9] sm:w-[150px] sm:h-[100px] sm:aspect-auto bg-surface-alt bg-cover bg-center"
+        className="flex-none w-full aspect-[16/9] sm:w-[150px] sm:h-[100px] sm:aspect-auto bg-surface-alt bg-cover bg-center dark:ring-1 dark:ring-white/10"
         style={article.coverImageUrl ? { backgroundImage: `url(${article.coverImageUrl})` } : undefined}
         aria-hidden="true"
       />

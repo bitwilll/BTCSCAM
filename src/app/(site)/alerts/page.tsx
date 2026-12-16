@@ -44,7 +44,7 @@ function AlertItem({ alert }: { alert: AlertRow }) {
   return (
     <Link
       href="/database"
-      className="grid grid-cols-[auto_1fr] gap-x-3.5 gap-y-2.5 sm:flex sm:gap-3.5 sm:items-start px-3 sm:px-2 py-3.5 border-b border-rule bg-white transition-colors hover:bg-surface-dim hover:no-underline"
+      className="grid grid-cols-[auto_1fr] gap-x-3.5 gap-y-2.5 sm:flex sm:gap-3.5 sm:items-start px-3 sm:px-2 py-3.5 border-b border-rule bg-card transition-colors hover:bg-surface-dim hover:no-underline"
     >
       {/* Phone: severity and the dossier link share the top line, the text runs full width below. */}
       <span className="flex-none sm:min-w-[84px] sm:text-center">
@@ -166,7 +166,7 @@ export default async function AlertsPage() {
 
         {/* ── Where it's hitting (v4 regions) ── */}
         <aside className="min-w-0" style={{ flex: "1 1 320px" }}>
-          <div className="bg-white shadow-card px-[18px] pt-[18px] pb-5">
+          <div className="bg-card shadow-card px-[18px] pt-[18px] pb-5">
             <div className="kicker text-meta">Where it&apos;s hitting · 30 days</div>
             <div className="mt-3 aspect-[16/9] hatch flex items-center justify-center">
               <span className="text-[16px] text-meta text-center px-3">

@@ -127,7 +127,7 @@ export default async function DeskPage() {
   return (
     <Container className="pt-8 pb-10 fade-up">
       {/* ── Identity card: avatar + name + TS + tier bar | stat grid (v4) ── */}
-      <header className="border border-ink bg-white flex flex-wrap">
+      <header className="border border-ink bg-card flex flex-wrap">
         <div className="min-w-0 p-[26px] flex gap-[18px] items-center" style={{ flex: "1.6 1 380px" }}>
           <Avatar name={user.displayName} size={76} />
           <div className="min-w-0">

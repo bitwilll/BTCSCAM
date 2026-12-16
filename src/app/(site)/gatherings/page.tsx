@@ -35,7 +35,7 @@ function GatheringLine({ g, past = false }: { g: GatheringRow; past?: boolean })
       }`}
     >
       {/* Date block */}
-      <div className="flex-none w-[88px] text-center border border-ink bg-white px-1.5 py-2.5">
+      <div className="flex-none w-[88px] text-center border border-ink bg-card px-1.5 py-2.5">
         <div className="font-display text-[21px] leading-none">{dateBlock(g.startsAt)}</div>
       </div>
       {/* Title + meta */}

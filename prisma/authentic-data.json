@@ -2755,7 +2755,7 @@
       "slug": "seed-phrases-post-quantum",
       "batch": "2026-12b",
       "date": "2026-12-16",
-      "author": "lena",
+      "author": "jthakor",
       "cover": "/covers/seed-phrase-post-quantum.svg",
       "coverLabel": "Illustration: BTCSCAM graphics desk",
       "title": "Your seed phrase will survive quantum computers. Your addresses may not",
@@ -2805,6 +2805,9 @@
         "**What to do now**\n- Nothing urgent. No quantum computer capable of this exists today.\n- Use a 24-word phrase for long-term holdings, and consider an added passphrase.\n- Stop reusing addresses.\n- Keep your wallet's firmware and software current, installed only from the maker's own site.\n- Keep your recovery phrase offline and private. That advice does not change in any future.",
         "The recovery phrase was designed as the one thing you keep while everything built on top of it changes. That design holds through a change of signature scheme. The risk in the quantum transition is less the mathematics than the number of people who will be told, convincingly, that their words have expired and must be typed in somewhere to be renewed.",
         "— Sources: [NIST Post-Quantum Cryptography project](https://csrc.nist.gov/projects/post-quantum-cryptography) · [BIP-39, mnemonic code for generating deterministic keys](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki) · [BIP-32, hierarchical deterministic wallets](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki) · [Vitalik Buterin, quantum emergency hard fork](https://ethresear.ch/t/how-to-hard-fork-to-save-most-users-funds-in-a-quantum-emergency/18901)"
+      ],
+      "revisions": [
+        "18b044db91bb787996d5ca1a822bb4b1"
       ]
     },
     {

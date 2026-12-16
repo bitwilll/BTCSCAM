@@ -5,7 +5,7 @@ import Link from "next/link";
 import { checkWalletDomain, WALLET_SITES, type DomainVerdict } from "@/lib/official-wallets";
 
 const TONE = {
-  good: "border-safe bg-[#EAF4EE]",
+  good: "border-safe bg-safe-soft",
   bad: "border-danger bg-danger-soft",
   warn: "border-warn-fg bg-warn",
 } as const;
@@ -35,7 +35,7 @@ export function DomainChecker({ checkedOn }: { checkedOn: string }) {
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
-          className="min-w-0 border border-ink bg-white px-[18px] py-[15px] mono font-medium text-[16px] outline-ink"
+          className="min-w-0 border border-ink bg-card px-[18px] py-[15px] mono font-medium text-[16px] outline-ink"
           style={{ flex: "1 1 280px" }}
         />
         <button

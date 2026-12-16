@@ -68,7 +68,7 @@ export default async function DonatePage() {
         className="mt-6 grid gap-[18px]"
         style={{ gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))" }}
       >
-        <div className="flex flex-col gap-2.5 border border-ink bg-white p-[22px]">
+        <div className="flex flex-col gap-2.5 border border-ink bg-card p-[22px]">
           <div className="font-sans font-bold text-[18px] text-accent">01</div>
           <div className="font-display text-[24px] text-ink">Your art</div>
           <p className="flex-1 text-[16px] leading-[1.55] text-body-2">
@@ -79,7 +79,7 @@ export default async function DonatePage() {
           </ButtonLink>
         </div>
 
-        <div className="flex flex-col gap-2.5 border border-ink bg-white p-[22px]">
+        <div className="flex flex-col gap-2.5 border border-ink bg-card p-[22px]">
           <div className="font-sans font-bold text-[18px] text-accent">02</div>
           <div className="font-display text-[24px] text-ink">Your time</div>
           <p className="flex-1 text-[16px] leading-[1.55] text-body-2">
@@ -90,7 +90,7 @@ export default async function DonatePage() {
           </ButtonLink>
         </div>
 
-        <div className="flex flex-col gap-2.5 border border-ink bg-white p-[22px]">
+        <div className="flex flex-col gap-2.5 border border-ink bg-card p-[22px]">
           <div className="font-sans font-bold text-[18px] text-accent">03</div>
           <div className="font-display text-[24px] text-ink">Your share</div>
           <p className="flex-1 text-[16px] leading-[1.55] text-body-2">
@@ -168,7 +168,7 @@ export default async function DonatePage() {
               Optional, but it helps us match incoming transactions, send a receipt, and put your
               name on the supporters wall. All fields are optional — give anonymously if you like.
             </p>
-            <div className="border border-ink bg-white p-6 sm:p-8">
+            <div className="border border-ink bg-card p-6 sm:p-8">
               <DonationPledgeForm methods={methods.length ? methods : undefined} />
             </div>
           </div>

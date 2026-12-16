@@ -62,7 +62,7 @@ export function Field({
         type={type}
         autoComplete={autoComplete}
         required
-        className="w-full border border-ink bg-paper px-3.5 py-3 text-[16px] font-sans focus:outline-none focus:bg-white"
+        className="w-full border border-ink bg-paper px-3.5 py-3 text-[16px] font-sans focus:outline-none focus:bg-card"
       />
       {hint && <span className="mt-1.5 block text-[14px] text-meta">{hint}</span>}
     </label>

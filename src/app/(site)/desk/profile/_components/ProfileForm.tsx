@@ -5,7 +5,7 @@ import { updateProfile, type ProfileState } from "@/actions/account";
 import { Button } from "@/components/ui";
 
 const INPUT =
-  "w-full border border-ink bg-paper px-3.5 py-3 text-[16px] font-sans focus:outline-none focus:bg-white";
+  "w-full border border-ink bg-paper px-3.5 py-3 text-[16px] font-sans focus:outline-none focus:bg-card";
 
 export function ProfileForm({
   displayName,

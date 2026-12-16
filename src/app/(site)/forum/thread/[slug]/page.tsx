@@ -176,7 +176,7 @@ export default async function ThreadPage({ params }: PageProps) {
       </div>
 
       {/* ── thread card (v4) ── */}
-      <div className="mt-4 bg-white shadow-card">
+      <div className="mt-4 bg-card shadow-card">
         <div className="px-6 py-[22px]">
           <div className="flex gap-2 items-center flex-wrap">
             {thread.isPinned && <Tag tone="black">Pinned</Tag>}

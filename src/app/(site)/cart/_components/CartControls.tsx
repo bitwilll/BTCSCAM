@@ -62,7 +62,7 @@ export function CartControls({ itemId, quantity }: { itemId: string; quantity: n
         type="button"
         disabled={pending}
         onClick={remove}
-        className="ml-1.5 cursor-pointer font-bold text-[14px] uppercase tracking-[.02em] text-danger hover:text-[#A02320] disabled:cursor-not-allowed disabled:opacity-50"
+        className="ml-1.5 cursor-pointer font-bold text-[14px] uppercase tracking-[.02em] text-danger hover:text-danger-deep disabled:cursor-not-allowed disabled:opacity-50"
       >
         Remove
       </button>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { logoutAction } from "@/actions/auth";
+import { ThemeToggle } from "@/components/site/ThemeToggle";
 
 export type DashNavItem = { label: string; href: string; group?: string };
 
@@ -37,7 +38,7 @@ export function DashShell({
             <span className="strike-scam text-paper">SCAM</span>
           </Link>
           <div className="kicker text-brand mt-3">Staff console</div>
-          <div className="mt-1 text-[14px] uppercase tracking-[.05em] text-meta">
+          <div className="mt-1 text-[14px] uppercase tracking-[.05em] text-ticker">
             Signed in as {user.displayName}
           </div>
         </div>
@@ -69,7 +70,7 @@ export function DashShell({
           ))}
         </nav>
         <div className="mx-[18px] mb-6 border border-dark-line bg-[#12120D] p-3.5">
-          <div className="text-[14px] uppercase tracking-[.05em] text-meta">Shift status</div>
+          <div className="text-[14px] uppercase tracking-[.05em] text-ticker">Shift status</div>
           <div className="flex items-center gap-2 mt-2 text-[14px] font-bold uppercase tracking-[.05em] text-up">
             <span className="w-2 h-2 bg-up blink-dot" aria-hidden="true" />
             On duty
@@ -89,6 +90,7 @@ export function DashShell({
               <div className="kicker text-ink">{user.displayName}</div>
               <div className="text-[14px] uppercase tracking-[.05em] text-meta">{user.role}</div>
             </div>
+            <ThemeToggle className="-mx-2" />
             <Link href="/" className="kicker text-meta hover:text-ink">
               View site ↗
             </Link>

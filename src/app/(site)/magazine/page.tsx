@@ -90,7 +90,7 @@ export default async function MagazinePage() {
             <Link
               href="/news"
               aria-label="Issue 03 cover: Bruegel, The Triumph of Death — read online"
-              className="block border border-ink -rotate-2 hover:rotate-0 hover:-translate-y-1.5 transition-transform duration-200"
+              className="on-dark block border border-ink -rotate-2 hover:rotate-0 hover:-translate-y-1.5 transition-transform duration-200"
               style={{
                 width: "min(360px,100%)",
                 aspectRatio: "3/4",

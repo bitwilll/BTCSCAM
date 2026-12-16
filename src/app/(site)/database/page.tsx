@@ -127,7 +127,7 @@ export default async function DatabasePage({
       </div>
 
       {/* ── Totals strip: severity stats + at-risk, proportion bar (v4) ── */}
-      <div className="mt-5 bg-white shadow-card px-5 py-[18px]">
+      <div className="mt-5 bg-card shadow-card px-5 py-[18px]">
         <div className="flex gap-7 flex-wrap items-baseline">
           {sevStats.map((sv) => (
             <Link
@@ -169,7 +169,7 @@ export default async function DatabasePage({
         <div className="min-w-0" style={{ flex: "2.2 1 560px" }}>
           <div className="mt-[18px] border-t border-ink">
             {entries.length === 0 ? (
-              <div role="status" className="px-6 py-11 text-center bg-white border-b border-rule">
+              <div role="status" className="px-6 py-11 text-center bg-card border-b border-rule">
                 <div className="font-display text-[21px] text-ink">
                   No tracked entry matches your search.
                 </div>
@@ -198,7 +198,7 @@ export default async function DatabasePage({
 
         {/* ── Sidebar ── */}
         <aside className="mt-[18px]" style={{ flex: "1 1 260px", minWidth: 240 }}>
-          <div className="bg-white shadow-card p-[18px]">
+          <div className="bg-card shadow-card p-[18px]">
             <h3 className="kicker text-meta">Most-reported this week</h3>
             {topReported.map((tp) => (
               <div
@@ -224,7 +224,7 @@ export default async function DatabasePage({
             ))}
           </div>
 
-          <div className="mt-5 bg-white shadow-card p-[18px]">
+          <div className="mt-5 bg-card shadow-card p-[18px]">
             <h3 className="kicker text-meta">Check before you send</h3>
             <form action="/wallet-test" method="get">
               <input

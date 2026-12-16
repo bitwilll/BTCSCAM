@@ -13,7 +13,7 @@ export type CastEpisode = {
   date: string;
 };
 
-/** v4-sanctioned brand-fill control: PLAY = bg-brand text-ink · playing = bg-ink text-brand. */
+/** v4-sanctioned brand-fill control: PLAY = bg-brand text-ink · playing = bg-dark text-brand. */
 function PlayButton({
   playing,
   onClick,
@@ -30,7 +30,7 @@ function PlayButton({
       aria-pressed={playing}
       aria-label={playing ? `Stop ${label}` : `Play ${label}`}
       className={`flex-none w-[92px] h-16 font-sans font-bold text-[16px] tracking-[.05em] border border-ink cursor-pointer ${
-        playing ? "bg-ink text-brand" : "bg-brand text-ink"
+        playing ? "bg-dark text-brand" : "bg-brand text-ink"
       }`}
     >
       {playing ? "STOP" : "PLAY"}
@@ -61,7 +61,7 @@ export function EpisodeRows({ episodes }: { episodes: CastEpisode[] }) {
   return (
     <>
       {/* ── Latest episode, featured big ── */}
-      <article className="mt-3.5 border border-ink bg-white grid md:grid-cols-2 items-stretch">
+      <article className="mt-3.5 border border-ink bg-card grid md:grid-cols-2 items-stretch">
         <div
           className="bg-surface-alt bg-cover bg-center border-b md:border-b-0 md:border-r border-ink min-h-[220px]"
           style={featured.imageUrl ? { backgroundImage: `url(${featured.imageUrl})` } : undefined}
@@ -104,7 +104,7 @@ export function EpisodeRows({ episodes }: { episodes: CastEpisode[] }) {
         return (
           <div
             key={e.id}
-            className="mt-3.5 border border-ink bg-white px-5 py-[18px] flex flex-wrap items-center gap-y-3.5 gap-x-5"
+            className="mt-3.5 border border-ink bg-card px-5 py-[18px] flex flex-wrap items-center gap-y-3.5 gap-x-5"
           >
             <PlayButton playing={playing} onClick={() => toggle(e.id)} label={e.title} />
             <div className="min-w-0" style={{ flex: "1 1 300px" }}>

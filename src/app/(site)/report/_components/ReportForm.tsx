@@ -7,7 +7,7 @@ import { SCAM_TYPES } from "@/lib/constants";
 
 // v4 field recipe: 1px ink border · white · 13px/16px padding · 16px Geist · ink outline
 const INPUT =
-  "mt-2 w-full border border-ink bg-white px-4 py-[13px] text-[16px] text-ink placeholder:text-faint outline-ink";
+  "mt-2 w-full border border-ink bg-card px-4 py-[13px] text-[16px] text-ink placeholder:text-faint outline-ink";
 const INPUT_MONO = `${INPUT} mono font-medium`;
 
 type ScamType = (typeof SCAM_TYPES)[number];
@@ -98,7 +98,7 @@ export function ReportForm({
                 aria-pressed={active}
                 onClick={() => setCategory(t)}
                 className={`text-left p-4 border cursor-pointer ${
-                  active ? "border-ink bg-masthead" : "border-rule bg-white hover:bg-surface-dim"
+                  active ? "border-ink bg-masthead" : "border-rule bg-card hover:bg-surface-dim"
                 }`}
               >
                 <span className="block font-display text-[18px] text-ink">
@@ -126,7 +126,7 @@ export function ReportForm({
                 className={`px-3.5 py-2 font-sans font-bold text-[16px] tracking-[.05em] border cursor-pointer ${
                   active
                     ? "border-ink bg-ink text-paper"
-                    : "border-rule bg-white text-body-2 hover:bg-surface-alt"
+                    : "border-rule bg-card text-body-2 hover:bg-surface-alt"
                 }`}
               >
                 {sv}
@@ -165,7 +165,7 @@ export function ReportForm({
           <select
             name="chain"
             defaultValue=""
-            className="mt-2 w-full border border-ink bg-white px-3 py-[13px] text-[16px] text-ink outline-ink"
+            className="mt-2 w-full border border-ink bg-card px-3 py-[13px] text-[16px] text-ink outline-ink"
           >
             {CHAINS.map((c) => (
               <option key={c} value={c}>

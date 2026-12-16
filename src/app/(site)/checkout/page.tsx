@@ -53,7 +53,7 @@ export default async function CheckoutPage() {
 
         {/* ── Order summary ── */}
         <aside>
-          <div className="bg-white p-6 shadow-card">
+          <div className="bg-card p-6 shadow-card">
             <div className="mb-4 flex items-center gap-[18px] border-b border-ink pb-2.5">
               <h2 className="kicker text-ink">Order summary</h2>
             </div>

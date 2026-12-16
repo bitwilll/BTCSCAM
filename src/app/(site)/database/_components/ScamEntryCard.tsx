@@ -32,7 +32,7 @@ export function ScamEntryCard({
   const stale = isStale(entry.status, lastSeen);
 
   return (
-    <div className="border-b border-rule bg-white">
+    <div className="border-b border-rule bg-card">
       <div
         data-dbrow="1"
         className="flex flex-wrap items-center gap-y-2.5 gap-x-[18px] px-[18px] py-4 transition-colors hover:bg-surface-dim"

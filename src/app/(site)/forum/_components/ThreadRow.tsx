@@ -29,9 +29,9 @@ export function ThreadRow({
   const ts = trustScore(thread.author?.reputation);
 
   return (
-    <article className="flex items-start gap-4 bg-white px-3 py-4 border-b border-rule hover:bg-surface-dim">
+    <article className="flex items-start gap-4 bg-card px-3 py-4 border-b border-rule hover:bg-surface-dim">
       {/* upvote count block (v4: arrow + count, min 56px) */}
-      <div className="flex flex-col items-center gap-0.5 min-w-[56px] shrink-0 border border-rule bg-white px-2.5 py-2">
+      <div className="flex flex-col items-center gap-0.5 min-w-[56px] shrink-0 border border-rule bg-card px-2.5 py-2">
         <span className="text-meta inline-flex">
           <ArrowUpIcon />
         </span>

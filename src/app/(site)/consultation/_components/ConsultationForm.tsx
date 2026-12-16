@@ -37,7 +37,7 @@ const PLANS = [
 ] as const;
 
 const inputCls =
-  "mt-2 w-full border border-ink bg-white px-4 py-[13px] font-sans text-[16px] outline-ink";
+  "mt-2 w-full border border-ink bg-card px-4 py-[13px] font-sans text-[16px] outline-ink";
 
 export function ConsultationForm() {
   const [state, action, pending] = useActionState<ServiceState, FormData>(requestConsultation, null);
@@ -56,7 +56,7 @@ export function ConsultationForm() {
               onClick={() => setPlan(p.id)}
               aria-pressed={active}
               className={`min-w-0 flex-1 basis-[300px] cursor-pointer p-[22px] text-left border ${
-                active ? "border-ink bg-masthead" : "border-rule bg-white"
+                active ? "border-ink bg-masthead" : "border-rule bg-card"
               }`}
             >
               <div className="flex items-baseline justify-between gap-2.5">

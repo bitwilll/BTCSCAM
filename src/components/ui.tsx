@@ -188,7 +188,8 @@ export function MediaPlaceholder({
   if (src) {
     return (
       <div
-        className={`overflow-hidden bg-surface-alt bg-cover bg-center ${className}`}
+        // Many covers are near-black; in the dark theme a hairline keeps their edge visible.
+        className={`overflow-hidden bg-surface-alt bg-cover bg-center dark:ring-1 dark:ring-white/10 ${className}`}
         style={{ aspectRatio: ratio, backgroundImage: `url(${src})` }}
         role="img"
         aria-label={alt ?? label.replace(/[[\]]/g, "").trim()}

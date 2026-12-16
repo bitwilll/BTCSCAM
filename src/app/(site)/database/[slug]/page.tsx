@@ -8,6 +8,7 @@ import { CopyButton } from "@/components/crypto/CopyButton";
 import { compactUsd, num, byline, timeAgo, toStrArray } from "@/lib/format";
 import { VerificationChip, isStale, StaleNote } from "../_components/verification";
 import { VerdictButtons } from "../_components/VerdictButtons";
+import { inlineMd } from "@/components/content/inline-md";
 
 export const dynamic = "force-dynamic";
 
@@ -26,16 +27,34 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   };
 }
 
-// Minimal, safe markdown-ish renderer for the details field (no raw HTML injection).
+// Minimal, safe markdown-ish renderer for the details field (no raw HTML injection):
+// headings, "- " lists, and inline **bold**, *italic* and [links](url).
 function renderDetails(md: string) {
   return md
     .split(/\n{2,}/)
     .map((block) => block.trim())
     .filter(Boolean)
     .map((block, i) => {
-      if (block.startsWith("### ")) return <h3 key={i}>{block.slice(4)}</h3>;
-      if (block.startsWith("## ")) return <h2 key={i}>{block.slice(3)}</h2>;
-      return <p key={i}>{block}</p>;
+      if (block.startsWith("### ")) return <h3 key={i}>{inlineMd(block.slice(4))}</h3>;
+      if (block.startsWith("## ")) return <h2 key={i}>{inlineMd(block.slice(3))}</h2>;
+      // A block may open with a lead-in line ("Sources:") and continue as a list.
+      const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
+      const firstItem = lines.findIndex((l) => l.startsWith("- "));
+      if (firstItem !== -1 && lines.slice(firstItem).every((l) => l.startsWith("- "))) {
+        return (
+          <div key={i}>
+            {firstItem > 0 && <p>{inlineMd(lines.slice(0, firstItem).join(" "))}</p>}
+            <ul className={firstItem > 0 ? "mt-3" : undefined}>
+              {lines.slice(firstItem).map((l, j) => (
+                <li key={j}>
+                  <span>{inlineMd(l.slice(2))}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      }
+      return <p key={i}>{inlineMd(block)}</p>;
     });
 }
 
@@ -110,10 +129,10 @@ export default async function ScamDetailPage({ params }: { params: Params }) {
 
       <div className="grid lg:grid-cols-[1fr_320px] gap-10">
         {/* ── Main column ── */}
-        <div>
+        <div className="min-w-0">
           <div className="kicker text-meta">Summary</div>
           {entry.details ? (
-            <div className="prose-bs mt-2">{renderDetails(entry.details)}</div>
+            <div className="prose-bs mt-2 [overflow-wrap:anywhere]">{renderDetails(entry.details)}</div>
           ) : (
             <p className="mt-2 text-[16px] leading-[1.6] text-body-2 max-w-[70ch]">
               No extended write-up yet. Add evidence through{" "}
@@ -194,7 +213,7 @@ export default async function ScamDetailPage({ params }: { params: Params }) {
           {staffVerified && (
             <div>
               <div className="kicker text-meta">How verified</div>
-              <p className="mt-2 text-[16px] leading-[1.55]" style={{ color: "#3E3B35" }}>
+              <p className="mt-2 text-[16px] leading-[1.55] text-ink-700">
                 Two independent verifiers reproduced the indicators; staff review signed off.
                 First seen {byline(entry.firstSeen)}.
               </p>

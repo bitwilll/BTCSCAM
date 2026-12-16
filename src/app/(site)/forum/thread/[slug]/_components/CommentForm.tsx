@@ -37,7 +37,7 @@ export function CommentForm({
 
   // v4 comment composer: white card, shadow-card, paper textarea, posting-as line.
   return (
-    <form action={action} className={`bg-white shadow-card ${compact ? "p-3.5" : "p-4"}`}>
+    <form action={action} className={`bg-card shadow-card ${compact ? "p-3.5" : "p-4"}`}>
       <input type="hidden" name="threadId" value={threadId} />
       {parentId && <input type="hidden" name="parentId" value={parentId} />}
       <textarea

@@ -28,7 +28,7 @@ export default async function ReportSuccessPage({
   return (
     <div className="mx-auto w-full max-w-[900px] px-6 pt-9 pb-16 fade-up">
       {/* ── Green-bordered confirmation card (v4) ── */}
-      <div className="bg-white border border-safe shadow-card p-9 text-center">
+      <div className="bg-card border border-safe shadow-card p-9 text-center">
         <div className="inline-flex items-center gap-2 bg-safe text-white px-3.5 py-1.5">
           <svg
             width="14"

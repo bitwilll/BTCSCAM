@@ -36,7 +36,7 @@ export function DonationPledgeForm({ methods = CRYPTO_METHODS }: { methods?: rea
           <select
             name="cryptoMethod"
             defaultValue={methods[0]?.method}
-            className="mt-2 w-full border border-ink bg-white px-4 py-[13px] font-sans text-[16px] outline-ink"
+            className="mt-2 w-full border border-ink bg-card px-4 py-[13px] font-sans text-[16px] outline-ink"
           >
             {methods.map((m) => (
               <option key={m.method} value={m.method}>
@@ -69,7 +69,7 @@ export function DonationPledgeForm({ methods = CRYPTO_METHODS }: { methods?: rea
           rows={3}
           maxLength={500}
           placeholder="Keep exposing them."
-          className="mt-2 w-full border border-ink bg-white px-4 py-[13px] font-sans text-[16px] leading-[1.55] outline-ink resize-y"
+          className="mt-2 w-full border border-ink bg-card px-4 py-[13px] font-sans text-[16px] leading-[1.55] outline-ink resize-y"
         />
       </label>
 
@@ -127,7 +127,7 @@ function Text({
         placeholder={placeholder}
         min={type === "number" ? "0" : undefined}
         step={type === "number" ? "any" : undefined}
-        className="mt-2 w-full border border-ink bg-white px-4 py-[13px] font-sans text-[16px] outline-ink"
+        className="mt-2 w-full border border-ink bg-card px-4 py-[13px] font-sans text-[16px] outline-ink"
       />
       {hint && <span className="mt-1 block text-[14px] text-meta">{hint}</span>}
     </label>

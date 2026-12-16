@@ -9,8 +9,15 @@ import { byline, compactUsd, timeAgo } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
+// Stories that stay in the homepage slider however many newer ones are published.
+// They sit straight after the lead story. Matched by slug: one that is unpublished
+// or deleted simply drops out.
+const HERO_PINNED = [
+  "how-gitcafe-closed-a-repository-hijack-exploit-with-gitvault-end-to-end-encrypti",
+];
+
 export default async function HomePage() {
-  const [lead, recentForHero, latest, mostRead, homeAlerts, dbAgg, dbCount] = await Promise.all([
+  const [lead, recentForHero, pinnedForHero, latest, mostRead, homeAlerts, dbAgg, dbCount] = await Promise.all([
     prisma.article.findFirst({
       where: { status: "published", isFeatured: true },
       orderBy: { publishedAt: "desc" },
@@ -21,6 +28,10 @@ export default async function HomePage() {
       where: { status: "published", isFeatured: false, coverImageUrl: { not: null } },
       orderBy: { publishedAt: "desc" },
       take: 6,
+      include: { author: true },
+    }),
+    prisma.article.findMany({
+      where: { status: "published", slug: { in: HERO_PINNED } },
       include: { author: true },
     }),
     prisma.article.findMany({
@@ -45,13 +56,16 @@ export default async function HomePage() {
 
   const lossTotal = compactUsd(Number(dbAgg._sum.amountAtRiskUsd ?? 0));
 
-  // Hero carousel: the featured investigation first, then the newest cover-image
-  // stories (the Coldcard hack and other breaking items), de-duplicated to 6.
+  // Hero carousel: the featured investigation first, then the pinned stories, then the
+  // newest cover-image stories, de-duplicated. Six slides plus however many are pinned.
+  const pinned = HERO_PINNED.map((s) => pinnedForHero.find((a) => a.slug === s)).filter(
+    (a): a is NonNullable<typeof a> => Boolean(a),
+  );
   const heroSeen = new Set<string>();
-  const heroSlides: HeroSlide[] = [lead, ...recentForHero]
+  const heroSlides: HeroSlide[] = [lead, ...pinned, ...recentForHero]
     .filter((a): a is NonNullable<typeof a> => Boolean(a))
     .filter((a) => (heroSeen.has(a.slug) ? false : (heroSeen.add(a.slug), true)))
-    .slice(0, 6)
+    .slice(0, 6 + pinned.length)
     .map((a) => ({
       slug: a.slug,
       title: a.title,
@@ -147,7 +161,7 @@ export default async function HomePage() {
             />
             <Link
               href="/database"
-              className="inline-block -mt-3 relative z-10 ml-5 kicker text-paper border-b border-brand pb-0.5 hover:no-underline"
+              className="on-dark inline-block -mt-3 relative z-10 ml-5 kicker text-paper border-b border-brand pb-0.5 hover:no-underline"
               style={{ marginTop: "-44px", position: "relative" }}
             >
               Open the database →
@@ -168,7 +182,7 @@ export default async function HomePage() {
         >
           The Rug Report
         </div>
-        <p className="mt-3.5 mx-auto text-[18px] leading-[1.6] max-w-[46ch]" style={{ color: "#44413B" }}>
+        <p className="mt-3.5 mx-auto text-[18px] leading-[1.6] max-w-[46ch] text-ink-700">
           Every scam that mattered this week — and how not to be next. Read by people who would
           rather learn the easy way.
         </p>

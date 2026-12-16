@@ -18,7 +18,7 @@ export default function ConsultationSuccessPage() {
   return (
     <div className="mx-auto w-full max-w-[980px] px-6 pt-9 fade-up">
       {/* ── v4 confirmation card ── */}
-      <div className="border border-ink bg-white p-9 text-center">
+      <div className="border border-ink bg-card p-9 text-center">
         <div className="inline-block bg-safe px-3.5 py-1.5 font-sans font-bold text-[16px] uppercase tracking-[.05em] text-white">
           Request received
         </div>
