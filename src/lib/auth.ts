@@ -30,9 +30,55 @@ export async function signSession(userId: string): Promise<string> {
 async function readToken(token: string): Promise<string | null> {
   try {
     const { payload } = await jwtVerify(token, secret);
+    if (payload.aud !== undefined) return null; // a scoped token is not a session
     return typeof payload.sub === "string" ? payload.sub : null;
   } catch {
     return null;
+  }
+}
+
+/**
+ * A short-lived signed value for something other than a session (the passkey challenge).
+ * It carries an audience and never a `sub`, so it cannot be mistaken for a session
+ * token, and a session token cannot be passed off as one of these.
+ */
+export async function signScoped(
+  audience: string,
+  payload: Record<string, string>,
+  ttlSeconds: number,
+): Promise<string> {
+  return new SignJWT(payload)
+    .setProtectedHeader({ alg: "HS256" })
+    .setAudience(audience)
+    .setIssuedAt()
+    .setExpirationTime(Math.floor(Date.now() / 1000) + ttlSeconds)
+    .sign(secret);
+}
+
+export async function readScoped(
+  audience: string,
+  token: string,
+): Promise<Record<string, unknown> | null> {
+  try {
+    const { payload } = await jwtVerify(token, secret, { audience });
+    return payload;
+  } catch {
+    return null;
+  }
+}
+
+/** Where to send someone after signing in: a path on this site, or their desk. */
+export function safeNext(next: string | null | undefined): string {
+  const n = (next ?? "").trim();
+  if (!n.startsWith("/")) return "/desk";
+  // Let the URL parser decide, the way a browser would: "//host", "/\\host" and the
+  // same with a tab or newline tucked in all resolve to another site and are refused.
+  try {
+    const base = "http://same-site.invalid";
+    const url = new URL(n, base);
+    return url.origin === base ? url.pathname + url.search + url.hash : "/desk";
+  } catch {
+    return "/desk";
   }
 }
 

@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
-import { createSession, destroySession, hashPassword, verifyPassword } from "@/lib/auth";
+import { createSession, destroySession, hashPassword, safeNext, verifyPassword } from "@/lib/auth";
 import { slugify } from "@/lib/format";
 
 export type AuthState = { error?: string } | null;
@@ -71,7 +71,7 @@ export async function loginAction(_prev: AuthState, formData: FormData): Promise
   if (!user.isActive) return { error: "This account is inactive." };
 
   await createSession(user.id);
-  redirect(next && next.startsWith("/") ? next : "/desk");
+  redirect(safeNext(next));
 }
 
 export async function logoutAction(): Promise<void> {

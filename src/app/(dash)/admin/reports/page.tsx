@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description: "Triage, assign and resolve incoming community scam reports.",
 };
 
-const STAFF_ROLES = ["copywriter", "editor", "manager", "admin"];
+const STAFF_ROLES = ["copywriter", "editor", "manager", "admin", "superadmin"];
 
 const STATUS_TONE: Record<string, "outline" | "warn" | "green" | "black" | "red" | "paper"> = {
   pending: "paper",

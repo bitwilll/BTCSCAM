@@ -7,6 +7,8 @@ export const ROLES = [
   "editor",
   "manager",
   "admin",
+  // Above the administrators: an administrator cannot change, suspend or create one.
+  "superadmin",
 ] as const;
 export type Role = (typeof ROLES)[number];
 
@@ -17,6 +19,7 @@ export const ROLE_LABELS: Record<Role, string> = {
   editor: "Editor",
   manager: "Manager",
   admin: "Administrator",
+  superadmin: "Super Admin",
 };
 
 // Granular privileges. Roles bundle these; admins can grant/revoke individually.
@@ -116,6 +119,9 @@ export const ROLE_PRIVILEGES: Record<Role, Privilege[]> = {
   editor: EDITOR_PRIVS,
   manager: MANAGER_PRIVS,
   admin: ADMIN_PRIVS,
+  // Same privileges as an administrator. What sets the tier apart is who may manage
+  // it: see canManageRole / canAssignRole in rbac.ts.
+  superadmin: ADMIN_PRIVS,
 };
 
 export const PRIVILEGE_LABELS: Record<string, string> = {

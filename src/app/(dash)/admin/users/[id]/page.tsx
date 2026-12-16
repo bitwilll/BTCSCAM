@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
 import { requirePrivilege } from "@/lib/guards";
-import { can, effectivePrivileges, roleRank } from "@/lib/rbac";
+import { can, canAssignRole as mayAssign, canManageRole, effectivePrivileges } from "@/lib/rbac";
 import { ROLES, ROLE_LABELS, PRIVILEGES as PV, ALL_PRIVILEGES, type Role } from "@/lib/constants";
 import { Avatar, Kicker, SectionHeader, Tag } from "@/components/ui";
 import { byline, num, toStrArray } from "@/lib/format";
@@ -26,11 +26,10 @@ export default async function ManageUserPage({ params }: { params: Promise<{ id:
   if (!target) notFound();
 
   const isSelf = target.id === actor.id;
-  const outranksActor = actor.role !== "admin" && roleRank(target.role) >= roleRank(actor.role);
+  const outranksActor = !canManageRole(actor.role, target.role);
   const manageable = !isSelf && !outranksActor;
 
-  const assignableRoles: Role[] =
-    actor.role === "admin" ? [...ROLES] : ROLES.filter((r) => roleRank(r) <= roleRank(actor.role));
+  const assignableRoles: Role[] = ROLES.filter((r) => mayAssign(actor.role, r));
 
   const canAssignRole = can(actor, PV.USER_ASSIGN_ROLE) && manageable;
   const canGrantPriv = can(actor, PV.USER_GRANT_PRIVILEGE) && manageable;
@@ -44,7 +43,9 @@ export default async function ManageUserPage({ params }: { params: Promise<{ id:
   const roleDisabledReason = isSelf
     ? "You cannot change your own role."
     : outranksActor
-      ? "This user is ranked at or above you — only an administrator can manage them."
+      ? target.role === "superadmin"
+        ? "This account is a super admin. Only another super admin can manage it."
+        : "This user is ranked at or above you — only an administrator can manage them."
       : undefined;
 
   return (
@@ -65,7 +66,7 @@ export default async function ManageUserPage({ params }: { params: Promise<{ id:
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2 mt-4">
-          <Kicker color={target.role === "admin" ? "red" : "accent"}>{ROLE_LABELS[target.role as Role] ?? target.role}</Kicker>
+          <Kicker color={target.role === "admin" || target.role === "superadmin" ? "red" : "accent"}>{ROLE_LABELS[target.role as Role] ?? target.role}</Kicker>
           <span className="text-faint">·</span>
           {target.isBanned ? <Tag tone="red">Banned</Tag> : !target.isActive ? <Tag tone="outline">Inactive</Tag> : <Tag tone="green">Active</Tag>}
           {isSelf && <Tag tone="paper">You</Tag>}

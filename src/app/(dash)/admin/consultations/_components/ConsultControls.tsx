@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { setConsultStatus, assignConsult, type Result } from "@/actions/admin-ops";
-import { CONSULT_STATUSES } from "@/lib/constants";
+import { CONSULT_STATUSES, ROLE_LABELS, type Role } from "@/lib/constants";
 
 const sel =
   "mt-1 w-full border border-ink bg-paper px-2 py-1.5 text-xs focus:outline-none focus:border-ink disabled:opacity-50";
@@ -62,7 +62,7 @@ export function ConsultControls({
           <option value="">— Unassigned —</option>
           {staff.map((u) => (
             <option key={u.id} value={u.id}>
-              {u.displayName} ({u.role})
+              {u.displayName} ({ROLE_LABELS[u.role as Role] ?? u.role})
             </option>
           ))}
         </select>

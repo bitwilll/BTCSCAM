@@ -6,13 +6,23 @@ import { canAny } from "@/lib/rbac";
 import { PRIVILEGES, ROLE_LABELS } from "@/lib/constants";
 import { Container, PageHeader, Avatar } from "@/components/ui";
 import { ProfileForm } from "./_components/ProfileForm";
+import { PasskeyManager } from "./_components/PasskeyManager";
+import { MAX_PASSKEYS } from "@/lib/passkeys";
 import { num } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
+// "Dec 16, 2026", worked out on the server so it cannot differ between server and browser.
+const shortDate = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
 export const metadata: Metadata = {
   title: "Edit Profile — My Desk",
-  description: "Update your display name, byline title and bio on BTCSCAM.COM.",
+  description: "Update your display name, byline title, bio and passkeys on BTCSCAM.COM.",
 };
 
 export default async function ProfilePage() {
@@ -23,6 +33,11 @@ export default async function ProfilePage() {
   const record = await prisma.user.findUnique({
     where: { id: user.id },
     select: { bio: true },
+  });
+  const passkeys = await prisma.passkey.findMany({
+    where: { userId: user.id },
+    orderBy: { createdAt: "asc" },
+    select: { id: true, name: true, createdAt: true, lastUsedAt: true, backedUp: true },
   });
 
   return (
@@ -44,6 +59,16 @@ export default async function ProfilePage() {
             bio={record?.bio ?? ""}
             title={user.title ?? ""}
             isStaff={isStaff}
+          />
+          <PasskeyManager
+            limit={MAX_PASSKEYS}
+            passkeys={passkeys.map((k) => ({
+              id: k.id,
+              name: k.name,
+              added: shortDate.format(k.createdAt),
+              lastUsed: k.lastUsedAt ? shortDate.format(k.lastUsedAt) : null,
+              synced: k.backedUp,
+            }))}
           />
         </div>
 

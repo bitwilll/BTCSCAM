@@ -7,7 +7,7 @@ import {
   linkReportScam,
   type Result,
 } from "@/actions/admin-ops";
-import { REPORT_STATUSES } from "@/lib/constants";
+import { REPORT_STATUSES, ROLE_LABELS, type Role } from "@/lib/constants";
 
 const sel =
   "w-full mt-1 border border-ink bg-paper px-2 py-1.5 text-xs focus:outline-none focus:border-ink disabled:opacity-50";
@@ -76,7 +76,7 @@ export function ReportControls({
             <option value="">— Unassigned —</option>
             {staff.map((u) => (
               <option key={u.id} value={u.id}>
-                {u.displayName} ({u.role})
+                {u.displayName} ({ROLE_LABELS[u.role as Role] ?? u.role})
               </option>
             ))}
           </select>

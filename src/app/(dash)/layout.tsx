@@ -1,6 +1,6 @@
 import { requireStaff } from "@/lib/guards";
 import { can } from "@/lib/rbac";
-import { PRIVILEGES as PV } from "@/lib/constants";
+import { PRIVILEGES as PV, ROLE_LABELS } from "@/lib/constants";
 import { DashShell, type DashNavItem } from "@/components/dash/DashShell";
 
 export default async function DashLayout({ children }: { children: React.ReactNode }) {
@@ -31,7 +31,7 @@ export default async function DashLayout({ children }: { children: React.ReactNo
   const items = all.filter((i) => i.show).map(({ show: _show, ...rest }) => rest);
 
   return (
-    <DashShell items={items} user={{ displayName: user.displayName, role: user.role }}>
+    <DashShell items={items} user={{ displayName: user.displayName, role: ROLE_LABELS[user.role] ?? user.role }}>
       {children}
     </DashShell>
   );

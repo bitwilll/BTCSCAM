@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { requirePrivilege } from "@/lib/guards";
-import { isRole, roleRank, type SessionUser } from "@/lib/rbac";
+import { canAssignRole, canManageRole, isRole, type SessionUser } from "@/lib/rbac";
 import { ALL_PRIVILEGES, CRYPTO_METHODS, PRIVILEGES } from "@/lib/constants";
 import { shortAddr, toStrArray } from "@/lib/format";
 
@@ -13,12 +13,12 @@ export type ActionResult = { ok: boolean; error?: string; message?: string };
 // ─── Guard helpers ──────────────────────────────────────────────────────────
 
 /**
- * A non-admin may only act on a target whose role rank is strictly LOWER than
- * their own. Admins may act on anyone. This blocks lateral / upward tampering.
+ * A super admin may act on anyone and an administrator on anyone but a super admin.
+ * Everyone else may only act on a target whose role rank is strictly LOWER than their
+ * own. This blocks lateral / upward tampering. The rule itself lives in rbac.ts.
  */
 function canActOnRole(actor: SessionUser, targetRole: string): boolean {
-  if (actor.role === "admin") return true;
-  return roleRank(targetRole) < roleRank(actor.role);
+  return canManageRole(actor.role, targetRole);
 }
 
 function uniq(list: string[]): string[] {
@@ -73,8 +73,8 @@ export async function setUserRole(targetId: string, newRole: string): Promise<Ac
   if ("error" in found) return { ok: false, error: found.error };
   const { target } = found;
 
-  // Non-admins cannot assign a role ranked higher than their own.
-  if (actor.role !== "admin" && roleRank(newRole) > roleRank(actor.role))
+  // Nobody can assign a role ranked higher than their own.
+  if (!canAssignRole(actor.role, newRole))
     return { ok: false, error: "You cannot assign a role higher than your own." };
 
   if (target.role === newRole) return { ok: true, message: "No change — role already set." };

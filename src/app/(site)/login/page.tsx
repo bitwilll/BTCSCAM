@@ -4,6 +4,7 @@ import { useActionState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { loginAction, type AuthState } from "@/actions/auth";
 import { Container, Button, ButtonLink } from "@/components/ui";
+import { PasskeyLogin } from "@/components/auth/PasskeyLogin";
 
 function LoginForm() {
   const [state, action, pending] = useActionState<AuthState, FormData>(loginAction, null);
@@ -30,6 +31,7 @@ function LoginForm() {
             {pending ? "Signing in…" : "Log in"}
           </Button>
         </form>
+        <PasskeyLogin next={next} />
         <div className="mt-6 border-t border-rule pt-5">
           <p className="text-[14px] text-meta uppercase tracking-[.05em]">No account yet?</p>
           <ButtonLink href="/register" variant="ghost" size="md" full className="mt-2.5">

@@ -1,5 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "buildCommand": "prisma generate && tsx scripts/sync-articles.ts && tsx scripts/sync-wallets.ts && node scripts/darken-explainers.mjs && next build"
+  "buildCommand": "prisma generate && tsx scripts/sync-schema.ts && tsx scripts/sync-articles.ts && tsx scripts/sync-wallets.ts && tsx scripts/sync-roles.ts && node scripts/darken-explainers.mjs && next build"
 }

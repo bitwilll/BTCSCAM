@@ -21,7 +21,7 @@ model User {
   username      String   @unique
   passwordHash  String
   displayName   String
-  role          String   @default("member") // reader|member|contributor|copywriter|editor|manager|admin
+  role          String   @default("member") // member|contributor|copywriter|editor|manager|admin|superadmin
   title         String? // e.g. "Chief Investigations Editor"
   bio           String?
   avatarLabel   String? // placeholder label for avatar
@@ -47,6 +47,26 @@ model User {
   consultAssigned   ConsultationRequest[] @relation("ConsultAssignee")
   consultMessages   ConsultationMessage[]
   auditActions      AuditLog[]    @relation("AuditActor")
+  passkeys          Passkey[]
+}
+
+// A passkey (WebAuthn credential) a user can sign in with instead of a password.
+// Only the public half is stored; the private key never leaves the user's device or
+// password manager. The table is created in production by scripts/sync-schema.ts.
+model Passkey {
+  id         String    @id // credential ID, base64url
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  publicKey  String // COSE public key, base64url
+  counter    BigInt    @default(0) // signature counter reported by the authenticator
+  transports Json      @default("[]")
+  deviceType String // singleDevice | multiDevice
+  backedUp   Boolean   @default(false)
+  name       String // the label the user gave it
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime?
+
+  @@index([userId])
 }
 
 // ─────────────────────────────────────────────────────────────── Content ──

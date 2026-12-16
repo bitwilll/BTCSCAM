@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
 import { getSession } from "@/lib/auth";
 import { can } from "@/lib/rbac";
-import { PRIVILEGES as PV } from "@/lib/constants";
+import { PRIVILEGES as PV, ROLE_LABELS } from "@/lib/constants";
 import { Avatar, Kicker, SectionHeader } from "@/components/ui";
 import { num, timeAgo } from "@/lib/format";
 
@@ -79,7 +79,7 @@ export default async function StaffOverviewPage() {
           Good hunting, {user.displayName.split(/\s+/)[0]}.
         </h1>
         <p className="eyebrow mt-3">
-          Signed in as {user.displayName} · {user.role} · {user.privileges.length} privileges
+          Signed in as {user.displayName} · {ROLE_LABELS[user.role] ?? user.role} · {user.privileges.length} privileges
         </p>
       </div>
 

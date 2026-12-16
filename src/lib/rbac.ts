@@ -52,3 +52,24 @@ export function roleRank(role: string): number {
   const idx = (ROLES as readonly string[]).indexOf(role);
   return idx < 0 ? 0 : idx;
 }
+
+/**
+ * May someone holding `actorRole` change an account that holds `targetRole`
+ * (its role, privileges, suspension or active state)?
+ *   - a super admin: anyone;
+ *   - an administrator: anyone except a super admin;
+ *   - everyone else: only roles strictly below their own.
+ */
+export function canManageRole(actorRole: string, targetRole: string): boolean {
+  if (actorRole === "superadmin") return true;
+  if (actorRole === "admin") return targetRole !== "superadmin";
+  return roleRank(targetRole) < roleRank(actorRole);
+}
+
+/**
+ * May someone holding `actorRole` hand out `newRole`? Nobody can assign a role above
+ * their own, so only a super admin can create another super admin.
+ */
+export function canAssignRole(actorRole: string, newRole: string): boolean {
+  return roleRank(newRole) <= roleRank(actorRole);
+}

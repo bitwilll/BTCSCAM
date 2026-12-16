@@ -50,3 +50,21 @@ export async function updateProfile(
   revalidatePath("/desk/profile");
   return { ok: true, message: "Profile updated." };
 }
+
+// ─── Passkeys ───────────────────────────────────────────────────────────────
+// Adding one is a two-step exchange with the browser (see /api/passkeys). Removing
+// one is a plain action: the password still works, so nobody can lock themselves out.
+
+export async function removePasskey(id: string): Promise<{ ok: boolean; error?: string }> {
+  const user = await requireUser("/desk/profile");
+  if (typeof id !== "string" || !id) return { ok: false, error: "That passkey was not found." };
+
+  const gone = await prisma.passkey.deleteMany({ where: { id, userId: user.id } });
+  if (!gone.count) return { ok: false, error: "That passkey was not found." };
+
+  await prisma.auditLog.create({
+    data: { actorId: user.id, action: "passkey.remove", targetType: "user", targetId: user.id, meta: {} },
+  });
+  revalidatePath("/desk/profile");
+  return { ok: true };
+}
