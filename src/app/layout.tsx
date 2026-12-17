@@ -49,12 +49,12 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    // Light is the default. THEME_SCRIPT switches data-theme to "dark" before the first
-    // paint for a visitor who chose dark, so the server's "light" may not match: hence
+    // Dark is the default. THEME_SCRIPT switches data-theme to "light" before the first
+    // paint for a visitor who chose light, so the server's "dark" may not match: hence
     // the suppression.
     <html
       lang="en"
-      data-theme="light"
+      data-theme="dark"
       suppressHydrationWarning
       className={`${fraunces.variable} ${geist.variable} ${plexMono.variable} h-full antialiased`}
     >

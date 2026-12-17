@@ -7,6 +7,7 @@ import type { CmsState } from "@/actions/cms";
 export type ArticleInitial = {
   title?: string;
   dek?: string | null;
+  tldr?: string | null;
   body?: string;
   category?: string;
   kicker?: string | null;
@@ -51,6 +52,10 @@ export function ArticleEditor({
         <div>
           <label className={labelCls}>Subtitle / Standfirst (dek)</label>
           <textarea name="dek" defaultValue={initial.dek ?? ""} rows={2} className={inputCls} placeholder="One or two sentences summarizing the story" />
+        </div>
+        <div>
+          <label className={labelCls}>TL;DR <span className="text-faint normal-case tracking-normal">— the short version in plain language. First line: the gist. Then &quot;- &quot; points. Last: &quot;&gt; &quot; what to do</span></label>
+          <textarea name="tldr" defaultValue={initial.tldr ?? ""} rows={6} maxLength={1500} className={inputCls} placeholder={"The whole story in one or two plain sentences.\n- What happened\n- How it worked\n- Why it matters\n> What the reader should do"} />
         </div>
         <div>
           <label className={labelCls}>Body <span className="text-faint normal-case tracking-normal">— markdown: ## heading, **bold**, - list, &gt; quote</span></label>

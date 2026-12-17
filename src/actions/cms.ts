@@ -14,11 +14,16 @@ export type CmsState = { error?: string } | null;
 const schema = z.object({
   title: z.string().min(6, "Title must be at least 6 characters").max(180),
   dek: z.string().max(400).optional(),
+  tldr: z.string().max(1500, "The TL;DR must be 1,500 characters or fewer").optional(),
   body: z.string().min(20, "Body must be at least 20 characters"),
   category: z.enum(ARTICLE_CATEGORIES as unknown as [string, ...string[]]).default("news"),
   kicker: z.string().max(40).optional(),
   severity: z.enum(SEVERITIES as unknown as [string, ...string[]]).default("none"),
-  coverImageUrl: z.string().url("Cover image must be a valid URL").optional().or(z.literal("")),
+  // A full URL, or a path on this site such as /covers/name.svg.
+  coverImageUrl: z
+    .string()
+    .refine((v) => v === "" || /^\/[^/]/.test(v) || URL.canParse(v), "Cover image must be a URL or a path starting with /")
+    .optional(),
   coverLabel: z.string().max(120).optional(),
   sourceName: z.string().max(80).optional(),
   sourceUrl: z.string().url().optional().or(z.literal("")),
@@ -31,6 +36,7 @@ function parseForm(formData: FormData) {
   return schema.safeParse({
     title: String(formData.get("title") ?? "").trim(),
     dek: String(formData.get("dek") ?? "").trim(),
+    tldr: String(formData.get("tldr") ?? "").trim(),
     body: String(formData.get("body") ?? "").trim(),
     category: String(formData.get("category") ?? "news"),
     kicker: String(formData.get("kicker") ?? "").trim(),
@@ -62,6 +68,7 @@ function toData(d: z.infer<typeof schema>, formData: FormData, canPublish: boole
   return {
     title: d.title,
     dek: d.dek || null,
+    tldr: d.tldr || null,
     body: d.body,
     category: d.category,
     kicker: d.kicker || null,

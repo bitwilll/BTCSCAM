@@ -3,8 +3,8 @@
 import { useSyncExternalStore } from "react";
 import { THEME_KEY } from "@/lib/theme";
 
-// Light / dark switch. The theme lives in <html data-theme>: light for everyone by
-// default, dark once the inline script in app/layout.tsx finds a saved choice of dark.
+// Light / dark switch. The theme lives in <html data-theme>: dark for everyone by
+// default, light once the inline script in app/layout.tsx finds a saved choice of light.
 // The device's own light/dark setting is deliberately ignored. This button only flips
 // that attribute; the colours themselves are in globals.css.
 
@@ -17,8 +17,8 @@ function subscribe(onChange: () => void) {
 }
 
 const current = (): Theme =>
-  document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-const onServer = (): Theme => "light";
+  document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+const onServer = (): Theme => "dark";
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
   const theme = useSyncExternalStore(subscribe, current, onServer);
@@ -27,8 +27,8 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   const toggle = () => {
     document.documentElement.setAttribute("data-theme", next);
     try {
-      // Light is the default, so only a choice of dark has to be remembered.
-      if (next === "dark") localStorage.setItem(THEME_KEY, "dark");
+      // Dark is the default, so only a choice of light has to be remembered.
+      if (next === "light") localStorage.setItem(THEME_KEY, "light");
       else localStorage.removeItem(THEME_KEY);
     } catch {
       // Private mode or blocked storage: the switch still works for this page view.

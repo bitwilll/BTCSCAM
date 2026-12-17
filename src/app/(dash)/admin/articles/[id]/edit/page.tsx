@@ -38,6 +38,7 @@ export default async function EditArticlePage({ params }: { params: Promise<{ id
         initial={{
           title: a.title,
           dek: a.dek,
+          tldr: a.tldr,
           body: a.body,
           category: a.category,
           kicker: a.kicker,

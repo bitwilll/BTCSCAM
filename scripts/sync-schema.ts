@@ -99,6 +99,10 @@ const STEPS: { name: string; sql: string[] }[] = [
       END $$`,
     ],
   },
+  {
+    name: "Article.tldr column",
+    sql: [`ALTER TABLE "Article" ADD COLUMN IF NOT EXISTS "tldr" TEXT`],
+  },
 ];
 
 async function main() {

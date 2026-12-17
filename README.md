@@ -10,6 +10,14 @@
 - **Archive** (`/archive`) — every published story and every alert issued, by month, with search.
   Setting a story's status to *archived* takes it off the front page and news lists but keeps it
   readable in the archive; nothing has to be deleted to retire it
+- **TL;DR on every story** — a button under the headline opens the short version in plain language:
+  the gist, three points and what to do. Editors write it in the article form (first line is the gist,
+  `- ` lines are points, a `> ` line is the advice); `prisma/tldr.json` holds the ones written for the
+  stories already published
+- **Story covers** — drawn as SVG by `node scripts/build-covers.mjs` from `scripts/covers/` (a shared
+  frame, a library of motifs, and one spec line per story giving its caption and figure). They are
+  original work in one house style, so there is no licence to track. `prisma/covers.json` maps each
+  story to its cover
 - **Community forum** — reddit-style threads, nested comments, voting
 - **Report-a-Scam portal** — public intake → staff triage → linked database entries
 - **Scam Database** — community-verified entries with a live Threat Board
@@ -33,6 +41,8 @@ custom JWT auth (`jose` + `bcryptjs`).
 Fraunces (headlines) · Geist (interface and body) · IBM Plex Mono (addresses, hashes, amounts).
 Tokens and helpers live in `src/app/globals.css`; shared pieces in `src/components/ui.tsx`.
 
+- Two themes. Dark charcoal is the default for every visitor; the switch in the header changes to a
+  neutral white-and-grey light theme and remembers the choice. Neither follows the device setting.
 - One page width: wrap a page in `.page` (or `<Container>`) and open it with `<PageHeader>`.
 - Sections use `<SectionHeader>`; lists use `ArticleRow` / `ArticleCard`; filters use `<FilterChip>`.
 - Sentence case everywhere. Capitals only in the small labels (`.kicker`, `.eyebrow`, `<Tag>`).
@@ -66,6 +76,17 @@ pnpm dev                  # http://localhost:3000
 | `jmanager@btcscam.com` | Manager |
 | `dpatel@btcscam.com` | Copywriter |
 | `chainwatcher@btcscam.com` | Member |
+
+## Content that reaches production at build time
+
+The production database is never reseeded. Changes to stories already published go through small
+scripts chained in `vercel.json`, each written to be safe to run again:
+
+- `scripts/sync-schema.ts` — additive schema changes (new tables and columns).
+- `scripts/sync-articles.ts` — the stories in `prisma/authentic-data.json` marked `batch`.
+- `scripts/sync-article-extras.ts` — fills in a TL;DR where a story has none, and gives a story its
+  drawn cover while it still shows one of the retired shared paintings. Anything an editor set by hand
+  is left alone. `--dry-run` reports what it would change.
 
 ## Payments — crypto only
 

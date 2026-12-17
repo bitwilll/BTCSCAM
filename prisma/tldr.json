@@ -1,0 +1,605 @@
+{
+  "inside-the-prince-group-case-forced-labor-pig-butchering-and-a-record-15-billion": {
+    "gist": "US prosecutors say Chen Zhi ran Cambodian compounds where trafficked workers were forced to con strangers with fake romances and fake investments. The US has moved to seize roughly 127,271 bitcoin, worth more than $15 billion then.",
+    "points": [
+      "On October 14, 2025, the US unsealed wire fraud and money laundering conspiracy charges against Chen Zhi, founder of Prince Holding Group, which denies the allegations.",
+      "The con, known as pig butchering, starts as an online friendship or romance, lets you withdraw a small early gain, then takes bigger deposits and stops the withdrawals.",
+      "The FBI documented one case in which 259 Americans lost $18 million, and Chen Zhi has never been in US custody."
+    ],
+    "action": "Refuse to send money to anyone you have only met online, above all when they steer you toward a crypto investment and avoid a live video call."
+  },
+  "how-north-korea-stole-1-46-billion-from-bybit-and-why-the-signature-looked-norma": {
+    "gist": "Thieves never broke into Bybit. They tampered with the outside software its staff used to approve transfers, so the screen showed a normal payment while about $1.46 billion went to the attackers.",
+    "points": [
+      "On February 21, 2025, the exchange Bybit lost roughly $1.46 billion in Ethereum, the largest crypto theft on record, which the FBI attributed to North Korea.",
+      "Forensic firms found the attackers compromised a developer's machine at Safe{Wallet}, an outside provider, and altered what Bybit's approvers were really signing behind a normal-looking screen.",
+      "Bybit said it refilled its reserves so customers were made whole, but more than $1 billion has gone dark and is unlikely to be recovered."
+    ],
+    "action": "Check the destination address of any important transfer on a second device or tool, and refuse to approve anything your wallet cannot show you in full."
+  },
+  "ftx-nearly-four-years-on-the-ten-day-collapse-and-the-freeze-that-every-failure-": {
+    "gist": "FTX secretly diverted customers' deposits to its sister trading firm, according to the Department of Justice. When it filed for bankruptcy in November 2022, about ten days after a damaging report, roughly $8 billion was missing.",
+    "points": [
+      "FTX froze withdrawals on Nov 8, 2022 and filed for bankruptcy three days later; founder Sam Bankman-Fried got 25 years, upheld on appeal on June 12, 2026.",
+      "Five rounds of payouts push the total above $10 billion, but claims are valued at November 2022 prices, so a bitcoin claim is paid at its 2022 price.",
+      "Failing exchanges follow the same pattern: withdrawals slow, then pause, then stop, and by the time a freeze is announced the money is usually already gone."
+    ],
+    "action": "Keep only what you are actively trading on any exchange, move the rest to a wallet you control, and withdraw first if withdrawals start to slow."
+  },
+  "a-fake-ledger-app-sat-in-microsofts-own-store-and-drained-768-000": {
+    "gist": "A fake wallet app sat in Microsoft's official store in 2023 and asked people to type in their 24 secret recovery words. Their wallets were emptied within minutes, and it took roughly $768,000.",
+    "points": [
+      "The app, called \"Ledger Live Web3\", was not made by Ledger; it was listed under the developer name \"Official Dev\" with a single five-star review.",
+      "Being in an official store made it look vetted, and in April 2026 a fake Ledger app on Apple's App Store drained roughly $9.5 million the same way.",
+      "No real wallet app ever needs your recovery phrase (the 24 words that unlock your wallet), so an app that asks for it is the scam."
+    ],
+    "action": "Type the wallet maker's web address yourself to find the download, check the developer name, and never enter your recovery words into any app or site."
+  },
+  "inferno-drainer-and-the-rise-of-rent-a-scam-crimeware": {
+    "gist": "Inferno Drainer is a wallet-emptying kit that criminals rent, paying its makers a cut of every theft. It announced a shutdown in 2023 but kept running, and Check Point Research puts its losses above $250 million.",
+    "points": [
+      "Group-IB attributed roughly $87 million in theft from about 137,000 victims to the kit, which used more than 16,000 fake web addresses copying over 100 crypto brands.",
+      "It does not break in; a fake site gets you to approve one request, dressed up as \"connect wallet\" or \"verify\", that lets it move your assets.",
+      "Once you approve, the transfer cannot be reversed, and as of July 2026 there is no public arrest or indictment of the people running it."
+    ],
+    "action": "Reject any wallet request you cannot explain, and do not follow \"connect\", \"verify\" or \"claim\" links from Discord messages, X replies or airdrop ads."
+  },
+  "deepfake-musk-real-losses-the-coin-doubling-livestream-that-keeps-coming-back": {
+    "gist": "Scammers hijack big YouTube channels, rename them Tesla or SpaceX, and loop a fake AI Elon Musk promising to send back double any crypto you send. Nothing comes back.",
+    "points": [
+      "One hijacked, verified channel with about 420,000 subscribers collected exactly $50,537.19 from a single stream on June 18, 2024 before takedown, according to DFRLab.",
+      "The streams cluster around real SpaceX launches and use a QR code, an on-screen countdown and the hijacked channel's verification badge to look official.",
+      "No criminal indictment is on record and the perpetrators remain at large, so the response has been platform takedowns and warnings from the impersonated firms."
+    ],
+    "action": "Remember that nobody doubles crypto you send them, and never scan a QR code from a livestream to send money."
+  },
+  "address-poisoning-how-a-lookalike-in-your-history-steals-your-next-paste": {
+    "gist": "A crypto holder copied an address from their own transaction history and sent about $68 million to a thief. The thief had planted a lookalike address there and simply waited.",
+    "points": [
+      "On May 3, 2024, 1,155 Wrapped Bitcoin went to an address whose first six and last six characters matched one the victim used often.",
+      "The attacker sent a tiny payment from the lookalike so it sat in the victim's history, and wallets usually show only the start and end of an address.",
+      "The thief returned about $65.7 million after private negotiation but was never publicly identified, and the next victim is unlikely to get a refund."
+    ],
+    "action": "Never copy a payment address from your transaction history; paste it from a saved contact and check the whole string, not just the first and last few characters."
+  },
+  "the-scam-that-follows-the-scam-how-fake-recovery-agents-hunt-crypto-victims-twic": {
+    "gist": "After a crypto scam takes your money, a second set of fraudsters shows up posing as lawyers or officials who can get it back for a fee paid up front. That fee is the whole scheme.",
+    "points": [
+      "The FBI's Internet Crime Complaint Center counted roughly $1.4 billion in losses to recovery scams across 10,516 complaints in its 2025 Annual Report.",
+      "Scammers contact victims unprompted, claim their name is on a \"government list of scam victims\", and demand crypto, gift cards, \"bank fees\" or \"back taxes\".",
+      "The FBI says law enforcement never charges a fee to investigate a crime, and that seniors are disproportionately targeted."
+    ],
+    "action": "Report a loss directly at ic3.gov, send no more money, and treat anyone who contacts you offering to recover lost funds as the next trap."
+  },
+  "how-on-chain-investigators-traced-a-243m-bitcoin-heist-within-days": {
+    "gist": "Callers pretending to be Google and Gemini support talked one Washington, DC resident out of more than 4,100 Bitcoin in a single afternoon. Independent investigators traced the coins in public within days, and arrests followed.",
+    "points": [
+      "On August 18, 2024, the Justice Department says, the victim was persuaded to reset two-step login protection and move coins then worth roughly $230 million to $243 million.",
+      "ZachXBT and the firm zeroShadow mapped the stolen coins in public, and in September 2024 prosecutors arrested and charged Malone Lam and Jeandiel Serrano.",
+      "Prosecutors later described a ring of roughly 14 members that stole more than $263 million and was tied to violent home invasions; nine have pleaded guilty."
+    ],
+    "action": "Hang up on any unprompted \"support\" call, then reach the company through its official app or a web address you typed yourself."
+  },
+  "the-crypto-fraud-numbers-keep-climbing-and-every-total-is-a-floor": {
+    "gist": "Americans reported $11.37 billion in crypto-related losses in 2025, the FBI's complaint center says, up from $9.3 billion in 2024. The real totals are higher, because many victims never file a report.",
+    "points": [
+      "Investment fraud grew fastest: crypto investment schemes rose to about $7.2 billion in 2025 from $5.8 billion in 2024, per the FBI's Internet Crime Complaint Center.",
+      "Chainalysis, which traces money on public blockchains, estimates scams cost victims about $17 billion in 2025, with the average scam payment climbing to $2,764 from $782.",
+      "Victims aged 60 and older lost the most, $2.8 billion in 2024, and both sets of figures are minimums that tend to be revised upward."
+    ],
+    "action": "Treat any investment contact that starts with an unexpected text, direct message or wrong-number message as a scam, and report losses to the FBI's Internet Crime Complaint Center."
+  },
+  "how-a-2021-coldcard-firmware-change-made-bitcoin-seeds-guessable": {
+    "gist": "A 2021 software bug made the secret keys created by Coldcard wallet devices far easier to guess. On July 30, 2026, an attacker emptied some 500 Bitcoin addresses of about $38 million in roughly 25 minutes.",
+    "points": [
+      "Wallet maker Coinkite says a March 2021 update made the device use a weaker software random-number generator when creating seed phrases (the words that unlock a wallet).",
+      "By August 1, Galaxy Research had raised its estimate of total losses to 1,367.05 BTC, about $88.6 million, across 4,585 addresses.",
+      "Updating the device does not repair a seed phrase it already made, so coins protected by that seed stay exposed until they are moved."
+    ],
+    "action": "Install the fixed software update if you own a Coldcard, generate a brand-new seed phrase on the patched device, and move your coins to the new wallet."
+  },
+  "why-the-bitcoin-atm-became-a-scammers-favorite-cash-register": {
+    "gist": "Scammers phone people posing as the government or a bank, invent an emergency, and talk them into feeding cash into a Bitcoin ATM. Americans reported losing more than $388 million this way in 2025.",
+    "points": [
+      "The FBI's Internet Crime Complaint Center counted more than 13,400 complaints about crypto kiosk scams in 2025, with losses up 58% over 2024.",
+      "The machine turns the cash into crypto and sends it to the scammer's wallet almost instantly, and the transfer cannot be reversed.",
+      "People aged 50 and older accounted for over $302 million of the losses, and Indiana, Tennessee and Minnesota have banned the kiosks."
+    ],
+    "action": "Hang up on any caller who demands payment through a crypto kiosk, gift cards or wire transfer, then call the real agency on a number you looked up yourself."
+  },
+  "interpols-first-light-2026-nets-5-811-arrests-as-enforcement-scales-to-the-compo": {
+    "gist": "Police across 97 countries and territories ran a coordinated sweep against fraud from January 15 to April 30, 2026. Interpol says it produced 5,811 arrests, intercepted USD 293 million and identified more than 142,000 victims.",
+    "points": [
+      "Interpol's Operation First Light 2026 targeted romance, impersonation and investment scams, sextortion and business email fraud, and blocked 31,014 bank accounts.",
+      "In Eswatini, police dismantled a network that had built a replica of a Brazilian police station to convince victims on video calls they were under investigation.",
+      "A separate US action announced April 29 reported at least 276 arrests, and prosecutors in San Diego charged managers and recruiters tied to three named scam companies."
+    ],
+    "action": "Stop paying if a platform demands a \"fee\" or \"tax\" to release your money, keep every message and transaction record, and report it to your national police."
+  },
+  "how-a-missing-safety-check-drained-euler-finance-of-197-million-and-why-the-atta": {
+    "gist": "One missing safety check let a single attacker drain roughly $197 million from Euler Finance, a crypto lending service, on March 13, 2023. Within about three weeks, essentially all of the money was returned.",
+    "points": [
+      "The attacker borrowed heavily, gave away part of the assets backing the loan to make the account unhealthy, then collected an outsized discount for closing it out themselves.",
+      "Euler signaled the attacker could keep roughly 10 percent as a bounty and warned of a $1 million reward for information; the final funds arrived on April 3.",
+      "Euler's code had been audited and one missing check still cost $197 million; the recovery was luck and negotiation, not a safety net."
+    ],
+    "action": "Treat an audit as a floor, not a guarantee, before trusting a lending service with your money, and do not count on a thief giving it back."
+  },
+  "how-more-than-100-million-drained-from-atomic-wallet": {
+    "gist": "In June 2023, thousands of wallets on Atomic Wallet, an app where users hold their own keys, were emptied within days. More than $100 million was taken, and how the thieves got in was never confirmed.",
+    "points": [
+      "Elliptic analyzed more than 5,500 affected wallets and concluded the theft exceeded $100 million; Atomic Wallet said fewer than 1% of its users were affected.",
+      "Elliptic and the FBI attributed the theft to North Korea's Lazarus Group, but the company never disclosed a definitive explanation of the breach.",
+      "Over $1 million was frozen, a US class action was dismissed on September 10, 2024, and no funds have been returned."
+    ],
+    "action": "Keep meaningful balances on a device that stays offline, and leave only what you can afford to lose in any always-online wallet app."
+  },
+  "one-stolen-npm-token-a-hundred-poisoned-dapps-inside-the-ledger-connect-kit-atta": {
+    "gist": "A former Ledger employee was phished, and an access credential that was never switched off when they left let a thief slip wallet-draining code into more than 100 crypto websites. At least roughly $600,000 was stolen.",
+    "points": [
+      "On December 14, 2023, the attacker published poisoned versions of Ledger's Connect Kit, a piece of code crypto sites load so they can talk to Ledger devices.",
+      "Visitors saw fake pop-ups asking them to approve transactions that redirected their assets to the attacker, and you did not need to own a Ledger to be hit.",
+      "Ledger says it deployed a fix within roughly 40 minutes of becoming aware, and said on December 20, 2023 that it would reimburse affected users."
+    ],
+    "action": "Slow down on any wallet pop-up you did not start, and refuse to approve a transaction you cannot read in plain terms."
+  },
+  "mixin-network-lost-200m-when-its-cloud-vendors-database-was-breached": {
+    "gist": "Hackers attacked the database of a cloud company that Mixin Network relied on, then used that access to reach the money Mixin held for its users. Roughly $200 million was gone.",
+    "points": [
+      "The attack came in the early hours of September 23, 2023, Hong Kong time, and was the single biggest crypto theft of 2023, TechCrunch reported.",
+      "The thieves did not exploit Mixin's own code; they went through an outside cloud provider that sat between Mixin and its wallets, per the company's account.",
+      "The founder's initial plan covered only half of affected balances, with the rest left to a further solution to be announced later."
+    ],
+    "action": "Remember that coins left on a platform are only as safe as every outside company it relies on, including ones you will never see named."
+  },
+  "poloniex-bled-about-120m-from-its-hot-wallets-in-a-single-night": {
+    "gist": "On November 10, 2023, the exchange Poloniex was drained of about $120 million from its online wallets, in what looked like a stolen-key theft. Owner Justin Sun said users would be fully reimbursed.",
+    "points": [
+      "Security firms estimated the loss at between roughly $114 million and about $130 million, including ether, Sun's own TRX token and bitcoin.",
+      "The theft bore the hallmarks of a leaked or stolen private key, the secret code that lets an attacker approve withdrawals as though they were the exchange itself.",
+      "Poloniex offered the attacker a bounty of 5% of the stolen amount to return the rest, but within days the thief began moving the tokens."
+    ],
+    "action": "Keep money you are not actively trading in a wallet whose keys you control, and spread it out so one stolen key cannot take everything."
+  },
+  "a-compromised-operator-drained-the-heco-bridge-for-over-86m": {
+    "gist": "On November 22, 2023, more than $86.6 million was pulled out of the Heco bridge, a service that moves crypto between blockchains, using its own operator account. The linked exchange HTX was hit the same day.",
+    "points": [
+      "PeckShield noted the withdrawals were started by the bridge's own operator account, pointing to a compromised operator and not a flaw in the code.",
+      "That account had been active since October 2022, suggesting the key was exposed long before it was finally used, PeckShield observed.",
+      "One operator key can command a pool of assets belonging to thousands of users, which is why bridges are among the most heavily attacked parts of crypto."
+    ],
+    "action": "Move assets across a bridge and then off it, and never leave a balance parked inside one."
+  },
+  "the-fbi-blamed-north-koreas-lazarus-group-for-stake-coms-41m-theft": {
+    "gist": "Roughly $41 million drained out of Stake.com, an online crypto casino, on or about September 4, 2023. Within days the FBI publicly attributed the theft to the Lazarus Group, hackers linked to the North Korean state.",
+    "points": [
+      "The break-in appeared to involve a leaked or stolen private key (the secret code that controls a wallet), not a flaw in the casino's code.",
+      "North Korean operators have run campaigns to trick employees of crypto and gambling firms, a tactic GitHub publicly warned about in mid-2023, per CoinDesk.",
+      "Naming the thieves does not return the funds, and stolen crypto is rarely clawed back."
+    ],
+    "action": "Treat unexpected job offers, unfamiliar apps and unsolicited messages as possible lures, and remember that money a site keeps online can be taken with one leaked key."
+  },
+  "how-a-fake-job-test-drained-4-502-bitcoin-from-dmm-bitcoin": {
+    "gist": "A fake recruiter sent a coding \"test\" to a worker at a wallet-software firm. US and Japanese agencies say that opening led North Korean hackers to 4,502.9 bitcoin held by Tokyo's DMM Bitcoin.",
+    "points": [
+      "DMM Bitcoin lost 4,502.9 bitcoin, worth about $305 million by its own accounting, in a single unauthorized transfer in late May 2024, the year's largest crypto theft.",
+      "The attackers got into the wallet-management system of Ginco, a Japanese wallet-software firm, then altered a legitimate transaction request by a DMM employee, the agencies said.",
+      "The exchange did not survive: on Dec. 2, 2024 it said it would wind down and hand its accounts and assets to SBI VC Trade."
+    ],
+    "action": "Treat any unsolicited recruiter coding test as hostile, because running a stranger's script means running their malware."
+  },
+  "the-wazirx-wallet-that-lied-to-the-people-who-signed-it": {
+    "gist": "Staff approving a transfer at WazirX, then India's largest crypto exchange, believed they were signing a harmless transaction. What they actually signed handed control of the wallet to an attacker, who took roughly $230 million.",
+    "points": [
+      "On July 18, 2024, WazirX reported that roughly $230 million had drained from one wallet, nearly half of the exchange's holdings, per CloudSEK.",
+      "The wallet needed several separate approvals, but WazirX said what the custody provider Liminal's interface displayed did not match what was actually signed.",
+      "Researchers attributed it to North Korea's Lazarus Group, and in October 2025 a Singapore court approved a plan aiming to return roughly 85% of affected assets."
+    ],
+    "action": "Check the real transaction on the signing device itself, not just on the website that asks you to approve it."
+  },
+  "a-stolen-key-let-playdapps-attacker-mint-1-8-billion-tokens": {
+    "gist": "An intruder used what analysts call a stolen key to give themselves the power to print a gaming platform's coins. They made about 1.8 billion of them, a loss of roughly $290 million on paper.",
+    "points": [
+      "The attacker created 200 million PLA tokens on Feb. 9, 2024, then 1.59 billion more on Feb. 12 after PlayDapp's $1 million reward offer failed.",
+      "The key let them add themselves as an official minter, the role that creates new tokens, which PlayDapp had reserved for itself.",
+      "Dumping so many new tokens crushed the price, a reminder that a token stays scarce only while the keys that can print it stay safe."
+    ],
+    "action": "Find out who can create new tokens before you hold a game's coin, and be wary if the answer is a single key."
+  },
+  "radiant-capitals-signers-approved-a-50-million-theft-they-couldnt-see": {
+    "gist": "Malware on the approvers' computers showed a routine request on screen while their signing devices approved a hostile one. Radiant Capital lost an estimated $50 million and got none of it back.",
+    "points": [
+      "On Oct. 16, 2024, Radiant Capital, a crypto lending service, lost an estimated $50 million and later moved to wind down.",
+      "Big actions needed three of eleven approvers, but malware fed their hardware wallets (small signing devices) a malicious transaction while the screen showed a legitimate one.",
+      "Mandiant tied the attack to a North Korean group, and it shows a careful multi-person check can fail when everyone trusts the same corrupted screen."
+    ],
+    "action": "Treat the computer as hostile when approving a transfer, and check what you are really signing on the signing device or a separate trusted one."
+  },
+  "cetus-loses-223-million-on-sui-and-validators-freeze-most-of-it": {
+    "gist": "A maths bug let an attacker feed in near-worthless fake tokens and pull about $223 million of real assets out of Cetus. Within hours the network's operators froze roughly $162 million of it.",
+    "points": [
+      "On 22 May 2025 Cetus, the largest decentralized exchange on the Sui blockchain, was drained in the second-largest crypto theft of 2025, per Elliptic.",
+      "Analyses say a bug in a shared open-source maths library made the pools miscount, so the attacker deposited a token or two and withdrew genuine reserves.",
+      "Sui's validators, the operators who run the network, voted on 29 May to return the frozen $162 million, a rare rescue that unsettled some observers."
+    ],
+    "action": "Spread your money across more than one service, and never assume a hack will be reversed."
+  },
+  "phemex-loses-69-million-in-the-years-first-big-exchange-breach": {
+    "gist": "Thieves swept about $69.1 million out of the exchange Phemex's everyday online wallets, across several blockchains at once. Analysts tied it to North Korea. The CEO said the offline wallets holding most customer funds stayed safe.",
+    "points": [
+      "On 23 January 2025 the Singapore-based exchange lost about $69.1 million, at the time the largest crypto theft of the year, per crypto.news.",
+      "The sudden sweep across many chains points to stolen keys, and Halborn argued that keys made or stored the same way let one break-in spread to all.",
+      "Phemex said a compensation plan would follow, but money on an exchange is your loss in a breach until the platform chooses to cover it."
+    ],
+    "action": "Keep only what you actively trade on an exchange, and move long-term savings to a wallet whose keys you control."
+  },
+  "a-former-developers-leftover-keys-drained-49-5-million-from-infini": {
+    "gist": "Nobody broke in. Security firms say an engineer who built Infini's contract quietly kept admin rights over it, and more than three months later that access was used to drain about $49.5 million.",
+    "points": [
+      "On 24 February 2025 Infini, a neobank that issues prepaid cards and pays yield on deposits, lost about $49.5 million in USDC, a dollar-pegged coin.",
+      "Security firm Cyvers traced it to a developer who helped set up the smart contract (the program holding the money) and retained administrative rights.",
+      "The founder said no user key was compromised and pledged full compensation, yet legitimate access, misused, drains funds just the same."
+    ],
+    "action": "Ask who can still move the pooled money before you deposit, because a polished app says nothing about who holds the keys behind it."
+  },
+  "a-rounding-error-cost-zklend-9-5-million-and-eventually-the-whole-protocol": {
+    "gist": "A lending service's maths always rounded down. An attacker used that tiny quirk again and again to puff up a recorded balance, then withdrew about $9.5 million in real assets. The service later shut down.",
+    "points": [
+      "On 12 February 2025 zkLend, a lending market on the Starknet network, was drained of about $9.5 million, or roughly 3,300 ETH, per Cointelegraph.",
+      "Per Halborn, the attacker chose amounts where a division landed on a value like 1.5 and was cut to 1, nudging their recorded balance upward again and again.",
+      "On 25 June 2025 zkLend said it was winding down because the theft had 'deeply eroded user confidence', so the headline loss was not the full cost."
+    ],
+    "action": "Be cautious lending into brand-new pools, and remember a hack can kill a service months after the money is gone."
+  },
+  "monkey-drainer-the-wallet-draining-kit-that-quit-while-ahead": {
+    "gist": "Monkey Drainer was a theft kit for rent. Its maker supplied fake pages that emptied crypto wallets and kept 30% of what other scammers stole. After at least $13 million, the operator shut it down and walked away.",
+    "points": [
+      "Per CertiK, the operation drained at least $13 million before its operator said on 28 February 2023 it would destroy its files, servers and devices.",
+      "The fake pages copied real projects and got victims to sign an approval or transfer, letting a script sweep out tokens and NFTs in seconds.",
+      "The exit changed little, since the operator steered customers to a rival kit called Venom, and a scammer's retirement returns nothing to victims."
+    ],
+    "action": "Treat every signature request as if it were a payment, and distrust any 'claim', 'mint' or 'airdrop' page that demands an approval first."
+  },
+  "how-a-single-signature-empties-a-wallet-approval-and-permit-phishing": {
+    "gist": "You can lose your tokens without sending anything. One harmless-looking 'Sign' click can give a thief the right to move them, the trick behind about 56.7% of the roughly $494 million drainers stole in 2024.",
+    "points": [
+      "Per Scam Sniffer's 2024 report, wallet drainers stole roughly $494 million in 2024 from more than 300,000 victim addresses, a 67% jump on the year before.",
+      "A 'permit' grants spending rights by signature alone, with no fee and no confirmation window, and the thief then submits it to move the funds.",
+      "Nothing appears in the victim's own transaction history, so the first sign of trouble is a drained balance."
+    ],
+    "action": "Read exactly what a 'Sign' request authorizes, and refuse one that names a spender, a value and a deadline you did not intend."
+  },
+  "the-59-million-ad-buy-how-ms-drainer-rode-google-and-x-to-victims": {
+    "gist": "Scammers bought ads on Google and X that led to copies of trusted crypto apps wired to a wallet-emptying kit. Per Scam Sniffer, about $59 million was stolen from 63,210 victims over roughly nine months.",
+    "points": [
+      "Researchers counted more than 10,000 phishing sites tied to the one kit, copying brands such as Zapper, Lido and DefiLlama, per BleepingComputer.",
+      "On Google a tracking-template loophole made the visible address look legitimate, and on X most of the ads came from compromised 'verified' accounts.",
+      "The kit sold for around $1,500 plus a 20% cut of what buyers stole, and one victim lost $24 million in Ether."
+    ],
+    "action": "Skip sponsored results for wallets and crypto apps, and type the address or use a saved bookmark instead."
+  },
+  "pink-drainer-winds-down-after-an-85-million-run": {
+    "gist": "Pink Drainer's crew posed as crypto reporters, spent days building trust, then hijacked their targets' accounts to push fake offers to followers. Linked to roughly $85 million in thefts, it said in May 2024 it was closing.",
+    "points": [
+      "On 17 May 2024 investigator ZachXBT flagged a Telegram message from the group saying it would wind down and destroy its stored data.",
+      "Per BleepingComputer, fake interviews ended with victims dragging a malicious bookmark into their browser, which stole their Discord login token with no password needed.",
+      "The exit recovered nothing for anyone already drained, and one documented wave alone hit 1,932 victims for about $3 million."
+    ],
+    "action": "Refuse to drag in a bookmark or run a 'verification bot' that anyone sends you, above all after an unsolicited interview offer."
+  },
+  "myanmar-bulldozed-kk-park-but-myawaddys-scam-machine-barely-paused": {
+    "gist": "Myanmar's military said it was demolishing KK Park, a border compound where trafficked workers were forced to run online scams. Independent analysts counted only 31 buildings fully flattened, and workers drifted to nearby compounds.",
+    "points": [
+      "The junta announced the raid on October 20, 2025, and by December 13 claimed it had razed 413 buildings, with 222 still to clear, PBS reported.",
+      "Tens of thousands of workers were lured with promises of well-paid jobs, then held under guard and forced to run romance and investment cons.",
+      "A Thai-based network estimated more than 5,300 people were still held in Myanmar's scam centres as of June 2026, Al Jazeera reported."
+    ],
+    "action": "Treat a vague, high-pay job offer in Thai-Myanmar border towns as a trafficking lure, above all if the employer asks to hold your passport or phone."
+  },
+  "how-a-pig-butchering-scam-toppled-a-kansas-bank-and-led-to-a-record-225-million-": {
+    "gist": "A Kansas bank chief was ensnared by online investment scammers and sent them about $47 million taken from his own bank. The bank failed. US prosecutors later moved to seize roughly $225 million tied to such scams.",
+    "points": [
+      "On June 18, 2025, US prosecutors filed to seize roughly $225,364,961 in Tether, the Justice Department's largest seizure tied to crypto scams, according to TRM Labs.",
+      "The money came from pig-butchering, long cons in which scammers court victims online and steer them into fake crypto platforms.",
+      "Heartland Tri-State Bank failed in 2023, its chief Shan Hanes got 24 years in prison, and more than 430 suspected victims were identified worldwide."
+    ],
+    "action": "Remember that no legitimate exchange requires fresh deposits, taxes or insurance before it releases your withdrawal."
+  },
+  "the-sha-zhu-pan-playbook-how-a-wrong-number-becomes-a-drained-bank-account": {
+    "gist": "It starts with a friendly stranger, often a 'wrong number' text. After weeks of warmth they introduce a fake trading app, let you watch pretend profits grow, then block every withdrawal until the money is gone.",
+    "points": [
+      "The FBI's complaint center logged more than 69,000 crypto-investment-fraud complaints in 2023, with losses topping $5.6 billion, figures cited by Chainalysis.",
+      "Small early deposits appear to earn 10 to 20 percent almost instantly, training victims to trust the app before the asks grow to loans and retirement savings.",
+      "The average victim loses almost $122,000, the Global Anti-Scam Organization estimates, and the crews are rarely lone grifters but staff inside industrial scam compounds in Southeast Asia."
+    ],
+    "action": "Walk away the moment a withdrawal triggers a new fee, because no legitimate investment makes you pay money to take your money out."
+  },
+  "the-opening-text-is-the-whole-con-what-2024s-scam-data-reveals-about-the-funnel": {
+    "gist": "The con begins with a message you never asked for. In 2024 Americans reported losing $470 million to scams that started with a text, per the FTC, and $5.7 billion to crypto investment scams, per FBI data.",
+    "points": [
+      "The $470 million lost to text scams in 2024 was roughly five times the 2020 figure, the Federal Trade Commission found.",
+      "Common openers are fake delivery alerts, job offers, bank warnings, toll notices and the friendly wrong-number text, the classic doorway to romance-investment fraud.",
+      "People 60 and over reported $2.8 billion in crypto-scam losses, the most of any age group, per TRM Labs's read of the FBI data."
+    ],
+    "action": "Delete an unsolicited text from a stranger without replying, and report attempts to ic3.gov and reportfraud.ftc.gov."
+  },
+  "how-a-presidents-tweet-turned-libra-into-a-4-5-billion-rug-in-one-hour": {
+    "gist": "Argentina's president posted a brand-new crypto token to his millions of followers. Within about an hour it was valued at roughly $4.5 billion. Hours later it had fallen about 97%, and one estimate says insiders cashed out almost $100 million.",
+    "points": [
+      "On February 14, 2025, Javier Milei praised $LIBRA on X roughly a minute after it went live, and some 44,000 wallet addresses bought in, DL News reported.",
+      "Analysts say the token was set up with 'one-sided' liquidity, a structure that shows buy orders while hiding how easily insiders can sell into them.",
+      "Milei deleted the post and denied wrongdoing, a federal judge was assigned, and Argentina's Anti-Corruption Office was ordered to open a probe."
+    ],
+    "action": "Treat a sudden endorsement of a brand-new token by a celebrity or official as a launch tactic, not proof that it is safe."
+  },
+  "the-hawk-memecoin-rode-a-viral-catchphrase-to-490-million-then-fell-91-in-hours": {
+    "gist": "A token built around the 'Hawk Tuah girl' peaked near $490 million in value, then lost 91% within hours. On-chain analysts found one wallet took 17.5% of all the tokens seconds after launch and sold fast.",
+    "points": [
+      "$HAWK launched on December 4, 2024, around internet personality Haliey Welch, and its market value fell to about $41.7 million, according to TRM Labs.",
+      "A project-controlled address appears to have funded 'strategic investors' who were then able to sell into the peak, ahead of the public, TRM Labs notes.",
+      "Investors sued on December 19, 2024, alleging the sale of unregistered securities, and Welch was not named as a defendant."
+    ],
+    "action": "Ask who holds the tokens at launch, because a famous face is paid promotion and no guarantee the sale is fair."
+  },
+  "nearly-all-of-pump-funs-tokens-end-in-rug-pulls-a-market-surveillance-firm-found": {
+    "gist": "Solidus Labs says 98.6% of the tokens launched on pump.fun, a site for making joke coins, were rug pulls or pump-and-dumps, where creators cash out and buyers hold tokens no one will buy. The platform disputes that.",
+    "points": [
+      "Of more than 7 million tokens issued since January 2024, only about 97,000 ever held even $1,000 in liquidity, the firm found, per CoinDesk.",
+      "A creator makes a token, seeds a shallow pool of money, promotes it just long enough to draw buyers, then pulls the money out.",
+      "Most cases are tiny: roughly 361,000 pools showed soft rug-pull traits, with a median value near $2,800, so the danger is how common they are."
+    ],
+    "action": "Treat every brand-new token on an open launch site as a likely rug pull until proven otherwise."
+  },
+  "safemoon-promised-its-liquidity-was-locked-prosecutors-say-more-than-200-million": {
+    "gist": "SafeMoon's team told buyers the token's pool of money was locked, so insiders could not run off with it. US prosecutors say much of it was never locked, and more than $200 million was withdrawn.",
+    "points": [
+      "On November 1, 2023, the Justice Department unsealed fraud and money-laundering conspiracy charges against three men behind SafeMoon, and the SEC filed a civil suit.",
+      "Prosecutors say insiders kept access and used it to divert tokens, and TRM Labs traced roughly $860,000 allegedly spent on a custom Porsche 911 and an NFT.",
+      "A safety promise in a brand name is not a safety promise in the code, so 'trust us, it's locked' has to be checked."
+    ],
+    "action": "Verify a 'locked' claim on the blockchain itself, and check who holds the keys, before you buy."
+  },
+  "back-up-your-seed-phrase-in-metal-never-in-a-photo": {
+    "gist": "Your recovery phrase, the 12 or 24 words a wallet shows at setup, unlocks every coin in it. Malware has been caught reading phone photos to find those words, so keep them on metal, never in a picture.",
+    "points": [
+      "Kaspersky reported a stealer it named SparkCat, hidden in apps on Google Play and Apple's App Store, that scanned gallery pictures for recovery-phrase keywords.",
+      "The tainted Google Play apps alone were downloaded more than 242,000 times, and any matching pictures were uploaded to the operators.",
+      "Anyone who reads the words can rebuild your wallet on their own device and move the funds, and those transfers do not reverse."
+    ],
+    "action": "Write the phrase by hand, stamp it into metal, keep two copies in separate places, and never photograph it or put it in cloud storage."
+  },
+  "buy-your-hardware-wallet-direct-and-distrust-any-device-you-did-not-order": {
+    "gist": "Thieves have mailed doctored hardware wallets to people's homes and sold convincing fakes online. Both tricks end the same way, with the thief holding the recovery phrase that unlocks your coins.",
+    "points": [
+      "In June 2021 criminals mailed altered Ledger devices, with a fake letter calling them mandatory replacements, to people whose addresses were exposed in Ledger's 2020 breach.",
+      "Kaspersky documented a fake Trezor from a classifieds site that gave its user one of just 20 ready-made recovery phrases the attackers already held.",
+      "A genuine setup never asks you to type an existing recovery phrase into software to activate a new device."
+    ],
+    "action": "Buy only from the maker's own store or a reseller it lists as authorized, and refuse any wallet you did not order."
+  },
+  "the-passphrase-or-25th-word-is-the-strongest-lock-you-can-add-and-the-least-forg": {
+    "gist": "A passphrase is an extra secret you add on top of a wallet's recovery words. It opens a hidden wallet that a thief holding those words cannot reach. Forget it and the funds are gone for good.",
+    "points": [
+      "Per Trezor, the passphrase creates a completely new wallet linked to your backup, and the device does not store it, so you type it each time.",
+      "Every passphrase opens a different wallet, so even a typo opens a new and most likely empty one, with no warning that you slipped.",
+      "Under coercion you can open the standard wallet holding a modest balance while the bulk of your holdings stays hidden, Ledger notes."
+    ],
+    "action": "Record the passphrase exactly, store it apart from your recovery phrase, and test recovery with a small balance first."
+  },
+  "verify-every-receive-address-on-the-device-screen-not-on-the-computer": {
+    "gist": "Some malware waits for you to copy a crypto address, then swaps in a thief's lookalike. The infected computer shows the lie, so the address to trust is the one on your hardware wallet's own screen.",
+    "points": [
+      "In November 2022 researchers detailed Laplas Clipper, which watches a Windows clipboard and replaces a copied address with one the attacker controls, per BleepingComputer.",
+      "The fake is crafted to match the real address's first and last characters, the parts most people glance at before pasting.",
+      "Per Ledger, malware on the connected computer cannot alter what the device's secure screen shows, so a mismatch means the computer is likely infected."
+    ],
+    "action": "Confirm every address on the hardware wallet's own screen, and send a small test amount first when the transfer is large."
+  },
+  "how-address-poisoning-turns-your-own-transaction-history-into-bait": {
+    "gist": "Scammers plant a lookalike address in your own payment history and wait for you to copy it by mistake. One campaign tracked by Chainalysis used 82,031 fakes and stole roughly $1.49 million.",
+    "points": [
+      "Attackers send a tiny or zero-value transfer from an address whose first and last characters match one you use often.",
+      "Most wallet apps show only the start and end of an address, so the fake looks identical at a glance.",
+      "It never touches your keys. It needs one hurried copy and paste, and the wallets Chainalysis saw targeted held an average of $338,900."
+    ],
+    "action": "Check the whole address, not just the ends, and never copy a payment address out of your transaction history."
+  },
+  "clipper-malware-rewrites-the-wallet-address-between-your-copy-and-paste": {
+    "gist": "Clipper malware sits quietly on your computer, sometimes for months, and swaps a copied wallet address for the thief's the moment you paste. One campaign on GitHub took five Bitcoin, Kaspersky says.",
+    "points": [
+      "Kaspersky found hundreds of booby-trapped GitHub projects, a campaign it called GitVenom, that stole five Bitcoin, worth about $485,000 at the time.",
+      "The swapped address looks valid, and many strains change only part of it, so the start and end still look right.",
+      "It needs no password and no recovery phrase, and shows no symptoms until your payment lands in a stranger's wallet."
+    ],
+    "action": "Compare the full pasted address with the original, character by character, and download wallets and tools only from official sources."
+  },
+  "a-fake-id-an-at-t-counter-and-a-hijacked-number-anatomy-of-a-sim-swap": {
+    "gist": "A man with a fake ID walked out of an AT&T store with a stranger's phone number. The login codes it received let his group hijack the SEC's X account. He got 14 months.",
+    "points": [
+      "On January 9, 2024, the US markets regulator's X account falsely said Bitcoin funds (ETFs) were approved. Bitcoin jumped more than $1,000, then fell over $2,000.",
+      "Prosecutors said Eric Council Jr. posed as the number's owner in a phone store, left with a new SIM card, and received the account's login codes.",
+      "The same trick works on anyone, because a phone number often unlocks email, and email unlocks everything else."
+    ],
+    "action": "Replace text-message login codes with an authenticator app or a hardware security key, and set a PIN with your mobile carrier."
+  },
+  "forty-fake-wallet-extensions-flooded-firefoxs-store-phishing-seed-phrases": {
+    "gist": "More than 40 fake wallet add-ons sat in Firefox's official store, dressed as MetaMask, Coinbase and Trust Wallet. They worked normally while quietly sending users' wallet keys to a remote server, Koi Security found.",
+    "points": [
+      "The campaign, named FoxyWallet, copied at least a dozen well-known wallets and had run since at least April 2025, The Hacker News reported.",
+      "The attackers cloned the wallets' real code, added code that steals, and padded each listing with hundreds of fake five-star reviews.",
+      "An official store is not an endorsement. Whoever gets your seed phrase (the words that unlock a wallet) controls your funds."
+    ],
+    "action": "Install a wallet add-on only from the link on the wallet's own website, and never type an existing seed phrase into a fresh install."
+  },
+  "how-binances-4-3-billion-guilty-plea-became-cryptos-largest-compliance-reckoning": {
+    "gist": "Binance, the world's largest crypto exchange, admitted in November 2023 to years of failing to stop dirty money and agreed to pay more than $4.3 billion. Its founder's later pardon did not undo that.",
+    "points": [
+      "The company pleaded guilty to three federal charges, including running an unlicensed money-moving business and willfully breaking US sanctions law.",
+      "The Justice Department said Binance enabled close to $1 billion in illegal payments, and prosecutors said it failed to report large numbers of suspicious transactions.",
+      "Founder Changpeng Zhao was sentenced to four months in prison and pardoned in October 2025, but the company's guilty plea and penalties still stand."
+    ],
+    "action": "Remember that size is not safety, and check that an exchange is licensed to serve your country."
+  },
+  "a-tornado-cash-coder-was-convicted-while-its-sanctions-were-being-lifted": {
+    "gist": "A jury found Tornado Cash co-founder Roman Storm guilty of conspiring to run an unlicensed money-moving business. Months earlier, the US Treasury had lifted its sanctions on the very software he helped write.",
+    "points": [
+      "Tornado Cash pooled and shuffled deposits so nobody could link sender to receiver. Prosecutors said it moved more than $1 billion in criminal proceeds.",
+      "The jury deadlocked on the graver money laundering and sanctions charges, and prosecutors told the court they intend to retry both around October 2026.",
+      "A court ruled the code itself beyond the reach of sanctions, yet a person who wrote and maintained it was still prosecuted."
+    ],
+    "action": "Remember that coins sent through a mixing service can still be traced, frozen or rejected by exchanges long afterward."
+  },
+  "samourai-wallets-founders-moved-2-billion-in-bitcoin-theyre-going-to-prison": {
+    "gist": "The two founders of Samourai Wallet, a service that scrambled the trail of bitcoin payments, got five and four years in prison. They admitted knowingly moving criminal money for a fee.",
+    "points": [
+      "Samourai processed more than 80,000 bitcoin, worth over $2 billion at the time, and facilitated over $237 million in illegal transactions, per IRS Criminal Investigation.",
+      "Prosecutors said the money came from drug trafficking, online fraud and a child-abuse website, and that the founders knew what they were moving.",
+      "The case was not that privacy is illegal. It was that the two men took a cut of transactions they knew were criminal."
+    ],
+    "action": "Treat a 'privacy wallet' that advertises defeating law-enforcement tracing as describing a laundering feature, not a safety feature."
+  },
+  "in-2025-the-sec-dropped-its-biggest-crypto-cases-what-that-means-for-you": {
+    "gist": "In 2025 the SEC, the US markets regulator, dropped its big lawsuits against Coinbase, Kraken and others with no penalties. That does not mean anyone judged those platforms safe.",
+    "points": [
+      "The SEC agreed to dismiss the Coinbase case on February 21, 2025, and filed to dismiss cases against Kraken, Consensys and Cumberland DRW on March 27.",
+      "The SEC said the dismissals did not reflect the merits of its claims, only an effort to rethink its approach to digital assets.",
+      "With fewer federal lawsuits, more of the checking falls on you, and questions like which platforms must register are left to future rulemaking."
+    ],
+    "action": "Read a platform's disclosures yourself, and be wary of marketing that recasts a dropped case as an endorsement."
+  },
+  "how-a-deepfake-video-call-cost-engineering-firm-arup-25-million": {
+    "gist": "A finance worker at the engineering firm Arup joined a video call with the company's finance chief and colleagues. Every face but his was an AI fake, and he sent the fraudsters about US$25 million.",
+    "points": [
+      "Over roughly a week in January 2024, he made 15 transfers totalling HK$200 million to five Hong Kong bank accounts, police said.",
+      "The fakes copied the look and voice of real Arup staff, and the familiar faces overcame the worker's early unease.",
+      "Seeing and hearing someone is no longer proof of who they are. As of the reporting, none of the money had been recovered."
+    ],
+    "action": "Verify any unusual or urgent payment request by calling back on a number you already have, never one supplied in the request."
+  },
+  "the-fake-job-that-pays-you-to-lose-money-inside-task-scams": {
+    "gist": "A stranger texts you a job doing simple online tasks, and a dashboard shows your pay piling up. To cash out you are told to deposit your own money, usually in crypto, and it vanishes.",
+    "points": [
+      "The FTC says reports of these task scams rose from zero in 2020 to roughly 20,000 in the first half of 2024.",
+      "Early on, the platform may let you withdraw a small amount, which makes the fake balance look real.",
+      "Job-scam losses topped $220 million in the first six months of 2024, the FTC said, and most victims never report."
+    ],
+    "action": "Walk away from any job that asks you to pay money in order to get paid, because a real job pays you."
+  },
+  "a-fake-tweet-a-real-sim-swap-how-one-hacker-moved-the-bitcoin-price": {
+    "gist": "A fake post on the X account of the SEC, the US markets regulator, sent Bitcoin up more than $1,000 within minutes. The way in was a phone number hijacked at an AT&T store counter.",
+    "points": [
+      "On January 9, 2024, the hijacked @SECGov account announced a Bitcoin fund approval that had not happened. The real decision came a day later.",
+      "The Justice Department says Eric Council Jr. used a fake driver's license at an AT&T store to move the account's phone number onto his own device.",
+      "He was sentenced to 14 months in prison. Once an attacker controls your number, text-message codes and password resets flow straight to them."
+    ],
+    "action": "Treat any single account's market-moving claim, even a regulator's, as unconfirmed until you see it corroborated elsewhere."
+  },
+  "the-voice-on-the-phone-is-your-grandson-its-a-clone": {
+    "gist": "Scammers can copy a loved one's voice from a short audio clip, then phone you in a panic asking for money. The FBI and FTC say a familiar voice no longer proves who is calling.",
+    "points": [
+      "The call claims an emergency, such as a car wreck or an arrest abroad, and asks you to keep it quiet.",
+      "Victims are told to pay by wire transfer, cryptocurrency or gift cards, which move fast and are hard to reverse, the FTC says.",
+      "The FBI says criminals have also used AI voice messages to pose as senior US officials and get into people's online accounts."
+    ],
+    "action": "Hang up and call the person back on a number you already know, and agree a family safe word now."
+  },
+  "a-text-says-your-keystone-was-accessed-remotely-it-is-a-scam-built-on-octobers-b": {
+    "gist": "A text greets Keystone wallet owners by name and says their device was 'accessed remotely'. Call the number and a calm voice steers you to a fake site that wants the words that unlock your coins.",
+    "points": [
+      "The scammers know your name because a breach of Keystone's website in October exposed names, addresses and order details from 25,964 orders.",
+      "The caller's offer to take only the first four letters of each word is worthless, because four letters identify every word.",
+      "The breach took no keys or recovery phrases, so the only way thieves reach your coins is if you hand them over."
+    ],
+    "action": "Type your recovery phrase only into your own hardware wallet, never a website, call or chat, and reach Keystone only at keyst.one."
+  },
+  "nearly-9-billion-stolen-2026-is-the-worst-year-for-crypto-theft-on-record": {
+    "gist": "Thieves took nearly $9 billion in crypto in 2026, the worst year on record by TRM Labs' count. One raid on Binance made up about 70% of it.",
+    "points": [
+      "TRM attributes $7.41 billion of the losses, 83% of the total, to North Korea, up from $1.82 billion in 2025.",
+      "Smaller attacks multiplied too. Take out each year's five largest hacks and thieves still took $1.37 billion, 58% more than in all of 2025.",
+      "Most stolen value came from exchanges and bridges (services that move coins between networks) holding large pooled balances, not from individuals' own wallets."
+    ],
+    "action": "Remember that coins left on an exchange are a claim on that exchange, and treat any message about a breach as hostile until checked."
+  },
+  "the-investors-flew-you-to-amsterdam-then-they-asked-for-10-in-crypto": {
+    "gist": "Fake European investors court US startup founders for months, invite them to Amsterdam or Barcelona to sign, then ask for crypto worth at least 10% of the deal as 'collateral'. Once the money moves, contact stops, the FBI warns.",
+    "points": [
+      "The FBI's 1 December alert says the criminals find startups through public investment websites and conferences, then send unsolicited offers to invest.",
+      "Months of contracts and letters of intent make the deal feel real before founders are asked to send crypto or connect a wallet to a malicious site.",
+      "It is an old trick in new clothes: the victim pays a small sum to unlock a large one that never arrives."
+    ],
+    "action": "Verify an investor through third parties, and treat any demand to pay up front or prove your own funds as abnormal."
+  },
+  "more-than-800-defendants-inside-the-largest-us-crackdown-on-scammers": {
+    "gist": "The US Justice Department says its largest-ever crackdown on scammers brought more than 400 cases against more than 800 defendants. Frozen money is not returned money, though, and getting it back can take years.",
+    "points": [
+      "A Washington strike force says it has restrained $1.08 billion in cryptocurrency, and the FBI says it restrained nearly $17 billion in illicit funds.",
+      "Much of the work targets Southeast Asian scam compounds, where trafficked workers are forced to run romance and investment cons.",
+      "Charges are allegations, and a freeze only holds assets while a case proceeds. Getting money back needs a claims process that can take years."
+    ],
+    "action": "Report a loss at ic3.gov as soon as you can, and ignore anyone offering to recover your money for a fee."
+  },
+  "the-largest-theft-in-crypto-history-how-6-3-billion-left-binance-in-an-evening": {
+    "gist": "On the evening of 29 October, attackers pulled roughly $6.3 billion out of Binance, the world's largest crypto exchange. It is the biggest crypto theft ever, and Binance says it will absorb the loss itself.",
+    "points": [
+      "TRM Labs attributes the theft, with high confidence, to TraderTraitor, a North Korean state hacking group. North Korea has denied involvement.",
+      "Binance first blamed one engineer's compromised laptop. Accounts of its later post-mortem describe malware and a fake job interview that infected engineers' machines from June.",
+      "Binance says it is replacing the missing assets with its own money, which does not mean the stolen funds were recovered."
+    ],
+    "action": "Ignore links in any message about the hack, because you do not need to claim, register or verify anything to be covered."
+  },
+  "bitgets-wallets-signed-away-387-million-and-no-key-was-stolen": {
+    "gist": "Bitget, a crypto exchange, lost $387.5 million in under three hours on 24 September. It says no key was stolen: an attacker fed its wallets forged instructions, and the wallets approved them.",
+    "points": [
+      "Chief executive Gracy Chen said the attacker compromised a backend system and used it to fake transaction data, so withdrawals passed the exchange's own checks.",
+      "The security firm Hypernative found two tiny test transfers, then two rapid waves, including a single transfer of about $140 million in XRP.",
+      "Bitget said its protection fund would cover customers. That is a company promise that worked because the loss was smaller than the fund, not deposit insurance."
+    ],
+    "action": "Wait for the exchange's own announcements after a breach, and ignore messages offering compensation, a refund form or a 'safe wallet'."
+  },
+  "they-took-4-000-bitcoin-from-liquid-gave-back-3-400-and-called-themselves-white-": {
+    "gist": "Someone used a software bug to withdraw just under 4,000 bitcoin, about $320 million, from the Liquid Network. They returned 3,400 a day later, kept roughly 598, and call themselves white hats.",
+    "points": [
+      "Liquid is a side network for Bitcoin whose tokens are meant to be backed one-for-one by bitcoin in a wallet run by a group of companies.",
+      "The two sides negotiated in public through messages embedded in Bitcoin transactions, and a single transaction then returned exactly 3,400 bitcoin.",
+      "White hats are hackers who exploit a flaw to expose it. Taking the money first and setting your own fee afterwards is not responsible disclosure."
+    ],
+    "action": "Hold off sending bitcoin to Liquid until the network confirms a restart, and ignore anyone telling you to migrate, claim or re-verify coins."
+  },
+  "your-seed-phrase-will-survive-quantum-computers-your-addresses-may-not": {
+    "gist": "A powerful enough quantum computer could break the signatures that prove you own your coins, but not the recovery words behind them. Your phrase stays good. Scammers will tell you otherwise.",
+    "points": [
+      "No quantum computer capable of this exists today, and the same recovery phrase can generate new, quantum-safe keys when wallets update.",
+      "The first coins at risk are those whose public key is already visible, such as very old coins and reused addresses.",
+      "Expect fake 'quantum-safe upgrade' or 'migration portal' sites that ask for your recovery phrase. A real migration will never need it typed into a website."
+    ],
+    "action": "Stop reusing addresses, and never type your recovery phrase into anything that offers to upgrade, convert or register it."
+  },
+  "bitwill-wants-your-bitcoin-to-reach-your-heirs-without-ever-holding-your-keys": {
+    "gist": "Bitwill says it can pass your bitcoin to your heirs without ever holding your keys, using payments you sign in advance. Several of its claims come without supporting detail.",
+    "points": [
+      "You sign transactions to your heirs ahead of time, and they are released if you stop checking in on a schedule you set.",
+      "The site gives no source for its claim of $4 billion protected, no link to its code, no named team and no published price.",
+      "A plan built to sit for decades must also survive quantum computers, and Bitwill's pages do not say which encryption protects stored plans."
+    ],
+    "action": "Ask any inheritance service whether it ever sees your recovery phrase or keys, and whether your heirs could finish the plan if the company disappeared."
+  },
+  "keepcrypt-hides-your-seed-phrase-in-a-door-hinge-a-bolt-and-a-fake-aaa-battery": {
+    "gist": "Keepcrypt hides the words that unlock a crypto wallet inside a working door hinge, a bolt or a fake AAA battery. The idea is that nobody steals a backup that looks like ordinary hardware.",
+    "points": [
+      "The first four letters of each word are engraved on titanium inserts, split across several objects so a single screw holds only two words.",
+      "The IP67 sealing claim has no test report. BTCSCAM, whose store sells a Keepcrypt-branded book safe, found no third-party testing or named team.",
+      "Hiding has its own risk: doors get rehung, dead batteries get thrown away, and a backup nobody can find includes you and your heirs."
+    ],
+    "action": "Write down where each piece is hidden, keep that record apart from the objects, and plan for your heirs."
+  },
+  "how-gitcafe-closed-a-repository-hijack-exploit-with-gitvault-end-to-end-encrypti": {
+    "gist": "GitCafe, a code-hosting platform, launched GitVault, which scrambles code on the developer's own machine before upload. The aim is that even a hacked GitCafe server cannot read a project or quietly rewrite it.",
+    "points": [
+      "GitCafe shipped GitVault in November 2025, introducing it at a Las Vegas meetup and then demonstrating it at SKINOX and across the DEFCON villages.",
+      "The server stores only scrambled data and never holds the keys, so tampering fails a check on the developer's machine instead of spreading silently.",
+      "The catch is that safety now rests on how well you manage your own keys, and a lost key with no recovery path is its own outage."
+    ],
+    "action": "Confirm where keys are generated and stored, and read the design before trusting any claim of 'unbreakable' or 'zero-knowledge'."
+  }
+}

@@ -46,6 +46,19 @@ const authentic = JSON.parse(
   readFileSync(join(__dirname, "authentic-data.json"), "utf8"),
 ) as AuthenticData;
 
+// Each story's own illustrated cover, keyed by slug (drawn by scripts/build-covers.mjs).
+const COVERS = JSON.parse(readFileSync(join(__dirname, "covers.json"), "utf8")) as Record<string, string>;
+
+// Plain-language TL;DR for each story, keyed by its slug. Stored on the article as text.
+const TLDR = JSON.parse(readFileSync(join(__dirname, "tldr.json"), "utf8")) as Record<
+  string,
+  { gist: string; points: string[]; action?: string }
+>;
+const tldrFor = (articleSlug: string) => {
+  const t = TLDR[articleSlug];
+  return t ? [t.gist, ...t.points.map((p) => `- ${p}`), ...(t.action ? [`> ${t.action}`] : [])].join("\n") : null;
+};
+
 // Public-record OFAC-sanctioned on-chain addresses, keyed by scam slug. These are
 // published on the U.S. Treasury SDN list for the named, documented sanctioned actor
 // (DPRK / Lazarus Group) — the only case where seeding real addresses is appropriate.
@@ -226,14 +239,17 @@ async function main() {
     // Prefer the article's own art direction (bulk archive set); else the curated
     // ART map; else a safe fallback.
     const author = (a.author && userByKey[a.author]) || meta?.author || fallbackArt.author;
-    const coverImageUrl = a.cover ?? meta?.img ?? fallbackArt.img;
-    const coverLabel = a.coverLabel ?? meta?.cover ?? fallbackArt.cover;
+    // The story's own drawn cover if it has one; else whatever art direction it carries.
+    const drawn = COVERS[slug(a.title)];
+    const coverImageUrl = drawn ?? a.cover ?? meta?.img ?? fallbackArt.img;
+    const coverLabel = drawn ? "Illustration: BTCSCAM" : (a.coverLabel ?? meta?.cover ?? fallbackArt.cover);
     const date = a.date ?? meta?.date ?? fallbackArt.date;
     await prisma.article.create({
       data: {
         slug: slug(a.title),
         title: a.title,
         dek: a.dek,
+        tldr: tldrFor(slug(a.title)),
         kicker: a.kicker,
         category: a.category,
         severity: a.severity,
@@ -261,6 +277,7 @@ async function main() {
     data: {
       slug: slug("How GitCafe closed a repository-hijack exploit with GitVault end-to-end encryption"),
       title: "How GitCafe closed a repository-hijack exploit with GitVault end-to-end encryption",
+      tldr: tldrFor(slug("How GitCafe closed a repository-hijack exploit with GitVault end-to-end encryption")),
       dek: "GitVault encrypts every commit, branch and blob on the client before it touches a server — neutralising a whole class of repository-takeover attacks. GitCafe unveiled it at a Las Vegas meetup, then demonstrated it at SKINOX and across the DEFCON villages.",
       kicker: "Security Dispatch",
       category: "threat-intel",

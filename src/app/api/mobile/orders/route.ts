@@ -21,6 +21,8 @@ export async function GET(request: NextRequest) {
     ...(after && !Number.isNaN(after.getTime()) ? { createdAt: { gt: after } } : {}),
   };
 
+  // Taken before the query, so an order placed while it runs is not skipped next time.
+  const serverTime = new Date().toISOString();
   const [orders, counts] = await Promise.all([
     prisma.order.findMany({
       where,
@@ -33,8 +35,8 @@ export async function GET(request: NextRequest) {
 
   return json({
     ok: true,
-    // The app keeps this and sends it back as `after` on its next check.
-    serverTime: new Date().toISOString(),
+    // With no orders yet, the app sends this back as `after` on its next check.
+    serverTime,
     counts: Object.fromEntries(counts.map((c) => [c.status, c._count._all])),
     orders: orders.map((o) => ({
       id: o.id,

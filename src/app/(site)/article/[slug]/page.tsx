@@ -13,6 +13,8 @@ import {
 } from "@/components/ui";
 import { ArticleCard, categoryMeta } from "@/components/content/cards";
 import { SaveButton } from "@/components/content/SaveButton";
+import { TldrPanel } from "@/components/content/TldrPanel";
+import { parseTldr } from "@/lib/tldr";
 import { NewsletterSignup } from "@/components/content/NewsletterSignup";
 import { inlineMd } from "@/components/content/inline-md";
 import { CopyLinkButton } from "./_components/CopyLinkButton";
@@ -254,6 +256,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
   const meta = categoryMeta(article.category);
   const kickerLabel = article.kicker || meta.label;
   const blocks = parseBody(article.body);
+  const tldr = parseTldr(article.tldr);
   const authorName = article.author?.displayName ?? "The Watchdesk";
 
   const coverCredit = article.coverImageUrl
@@ -323,6 +326,8 @@ export default async function ArticlePage({ params }: { params: Params }) {
               {article.dek}
             </p>
           )}
+
+          {tldr && <TldrPanel tldr={tldr} minutes={article.readMinutes} />}
 
           {/* Byline row between hairlines */}
           <div className="mt-7 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-y border-rule py-4">

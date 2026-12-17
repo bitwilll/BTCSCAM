@@ -12,8 +12,10 @@
    (the header's Report button and the one action on a dark band). Orange always carries
    dark text. Everyday buttons stay ink; links use the darker --accent-link.
 ──────────────────────────────────────────────────────────────────────────── */
-/* The light values are also re-declared on every area whose colours are fixed in both
-   themes, so those areas look exactly the same in dark mode as they do in light:
+/* Two themes. Dark charcoal is the site's default; light is a neutral white and grey (no
+   cream) for a visitor who switches to it. The light values come first because they are
+   also re-declared on every area whose colours are fixed in both themes, so those areas
+   look exactly the same in dark mode as they do in light:
      .bg-dark   near-black panels: the ticker, the footer, stat and newsletter blocks
      .on-dark   light text laid over a photo, or over a dark panel from outside it
      .bg-brand  orange fills, which carry dark text
@@ -23,19 +25,19 @@
 .on-dark,
 .bg-brand,
 .bg-btc {
-  --paper: #fcfbf9;
+  --paper: #ffffff;
   --ink: #101010;
-  --rule: #e4e1db;
-  --surface-alt: #f1ede2;
-  --surface-dim: #f6f3ec;
-  --masthead: #fef3e2;
-  --text-meta: #6e6a60;
-  --text-body-2: #54504a;
-  --text-faint: #716d63; /* quietest text grey: still 4.5:1 on paper, card and surface-dim */
-  --line-strong: #b8b4aa; /* dashed and emphasised borders, never text */
+  --rule: #e4e4e2;
+  --surface-alt: #ededeb;
+  --surface-dim: #f5f5f4;
+  --masthead: #f5f5f4;
+  --text-meta: #666663;
+  --text-body-2: #4d4d4a;
+  --text-faint: #6b6b68; /* quietest text grey: still 4.5:1 on paper, card and surface-dim */
+  --line-strong: #b5b5b2; /* dashed and emphasised borders, never text */
   --accent-link: #9c5a06;
   --brand: #f7931a;
-  --action-hover: #3a3833;
+  --action-hover: #3a3a38;
   --danger: #d2322e;
   --danger-soft-bg: #f3d9d8;
   --danger-soft-fg: #8c1f1b;
@@ -54,8 +56,8 @@
 
   /* Tokens that only differ between the two themes. */
   --card: #ffffff; /* raised surface: cards, inputs, popovers */
-  --ink-900: #1c1c16;
-  --ink-700: #3e3b35;
+  --ink-900: #1c1c1c;
+  --ink-700: #3b3b3a;
   --danger-fill: #d2322e; /* solid fills that carry white text */
   --danger-deep: #a02320;
   --safe-fill: #1e7f4f;
@@ -72,8 +74,8 @@
 }
 
 /* ── Dark theme ─────────────────────────────────────────────────────────
-   Set on <html data-theme="dark"> by the inline script in app/layout.tsx, only for
-   a visitor who chose dark with the switch; light is the default. Ink and paper swap, so
+   The default: app/layout.tsx renders <html data-theme="dark">, and the inline script
+   there changes it to "light" only for a visitor who chose light with the switch. Ink and paper swap, so
    `bg-ink text-paper` buttons become light buttons on a dark page. Every text
    pair below was checked at 4.5:1 or better against the surfaces it sits on.
    Text colours (danger, safe) are lighter here than their fills, which keep

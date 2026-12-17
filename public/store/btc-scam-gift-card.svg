@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
 <defs>
-<radialGradient id="bg" cx="400" cy="250" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FBF6EC"/><stop offset="1" stop-color="#E4D9C6"/></radialGradient>
-<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9CCB6" stop-opacity=".3"/><stop offset="1" stop-color="#D9CCB6" stop-opacity="0"/></linearGradient>
+<radialGradient id="bg" cx="400" cy="250" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F6F6F5"/><stop offset="1" stop-color="#E0E0DD"/></radialGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CECECA" stop-opacity=".3"/><stop offset="1" stop-color="#CECECA" stop-opacity="0"/></linearGradient>
 <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B2724"/><stop offset=".5" stop-color="#1D1A18"/><stop offset="1" stop-color="#100E0D"/></linearGradient>
 <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF1F4"/><stop offset=".45" stop-color="#B9C0C8"/><stop offset=".55" stop-color="#D5DAE0"/><stop offset="1" stop-color="#8F98A3"/></linearGradient>
 <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B1815"/><stop offset=".55" stop-color="#5A2A1A"/><stop offset="1" stop-color="#E8552D"/></linearGradient>

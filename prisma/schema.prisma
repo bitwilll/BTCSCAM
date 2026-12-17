@@ -81,6 +81,7 @@ model Article {
   slug         String    @unique
   title        String
   dek          String? // standfirst / summary
+  tldr         String? // plain-language short version: gist, "- " points, "> " advice (see src/lib/tldr.ts)
   body         String // markdown
   kicker       String? // e.g. INVESTIGATION, FIELD GUIDE
   category     String    @default("news") // news|threat-intel|field-guide|data|community-win|exchange-watch|magazine|scamcast|rug-report
