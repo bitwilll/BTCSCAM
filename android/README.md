@@ -19,8 +19,16 @@ Needs the Android SDK (`local.properties` → `sdk.dir=…`) and a JDK 17 in `JA
 The APKs land in `<module>/build/outputs/apk/debug/`.
 
 A **debug** build talks to `http://10.0.2.2:3311`, which is the dev server on the computer
-running the emulator. A **release** build talks to `https://btcscam.com` and must be signed
-with your own key before it can be installed or uploaded to Play; never commit the keystore.
+running the emulator. A **release** build (`./gradlew assembleRelease`) talks to
+`https://btcscam.com` and is signed with the key named in `android/keystore.properties`:
+
+    storeFile=btcscam-release.jks
+    storePassword=…
+    keyAlias=btcscam
+    keyPassword=…
+
+That file and the keystore are kept out of git. Without them the release build is left
+unsigned. Every update must be signed with the same key, so keep a backup of both.
 
 ## New-order notifications
 

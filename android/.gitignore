@@ -5,3 +5,5 @@ local.properties
 *.keystore
 .idea/
 .kotlin/
+keystore.properties
+release/
