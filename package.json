@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:vercel": "prisma generate && tsx scripts/sync-schema.ts && tsx scripts/lock-seed-passwords.ts && tsx scripts/sync-articles.ts && tsx scripts/sync-article-extras.ts && tsx scripts/sync-wallets.ts && tsx scripts/sync-roles.ts && node scripts/darken-explainers.mjs && next build",
     "start": "next start",
     "lint": "eslint",
     "db:push": "prisma db push",

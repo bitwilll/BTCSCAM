@@ -83,7 +83,8 @@ pnpm dev                  # http://localhost:3000
 ## Content that reaches production at build time
 
 The production database is never reseeded. Changes to stories already published go through small
-scripts chained in `vercel.json`, each written to be safe to run again:
+scripts chained in the `build:vercel` script in `package.json` (the build command `vercel.json`
+runs), each written to be safe to run again:
 
 - `scripts/sync-schema.ts` — additive schema changes (new tables and columns).
 - `scripts/sync-articles.ts` — the stories in `prisma/authentic-data.json` marked `batch`.
