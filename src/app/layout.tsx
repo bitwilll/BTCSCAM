@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Geist, IBM_Plex_Mono } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { THEME_SCRIPT } from "@/lib/theme";
@@ -43,6 +43,11 @@ export const metadata: Metadata = {
     type: "website",
   },
   robots: { index: true, follow: true },
+};
+
+// The colour a phone gives the browser bar around the page: the site's charcoal.
+export const viewport: Viewport = {
+  themeColor: "#131210",
 };
 
 export default function RootLayout({

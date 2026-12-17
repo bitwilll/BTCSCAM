@@ -50,6 +50,9 @@ Tokens and helpers live in `src/app/globals.css`; shared pieces in `src/componen
   the rule under section titles, page-label markers, and the `brand` button (header Report button,
   the one action on a dark band). Everyday buttons are ink. Red is for severity; green is for verified.
 - Navigation for the header, phone menu and footer comes from `src/lib/nav.ts`.
+- The site icon (an orange shield carrying the Bitcoin B, on charcoal) is drawn by
+  `node scripts/build-icons.mjs`, which writes `src/app/icon.svg`, `favicon.ico`, `apple-icon.png` and
+  the home-screen icons in `public/icons/`.
 
 ## Local development
 
