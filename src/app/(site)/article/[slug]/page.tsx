@@ -219,7 +219,8 @@ export default async function ArticlePage({ params }: { params: Params }) {
     include: { author: true },
   });
 
-  if (!article) notFound();
+  // A post staff have hidden is off the site: only staff can still open it.
+  if (!article || (article.status === "hidden" && !user?.privileges.includes("staff.access"))) notFound();
 
   const isPublic = PUBLIC_STATUSES.includes(article.status);
   if (!isPublic && !isStaffUser(user)) notFound();
