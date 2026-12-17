@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BTCSCAM</string>
+    <string name="widget_price">Bitcoin price</string>
+    <string name="widget_price_desc">Bitcoin\'s price in your currency.</string>
+    <string name="widget_alerts">Scam alerts</string>
+    <string name="widget_alerts_desc">The latest scam alerts from BTCSCAM.</string>
+    <string name="widget_scamcast">ScamCast</string>
+    <string name="widget_scamcast_desc">The newest ScamCast episode.</string>
+</resources>

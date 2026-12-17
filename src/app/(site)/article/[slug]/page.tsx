@@ -20,9 +20,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params;
   const article = await prisma.article.findUnique({
     where: { slug },
-    select: { title: true, dek: true },
+    select: { title: true, dek: true, status: true },
   });
-  if (!article) return { title: "Article not found" };
+  if (!article || article.status === "hidden") return { title: "Article not found" };
   return {
     title: article.title,
     description: article.dek ?? SITE.tagline,
@@ -197,7 +197,8 @@ export default async function ArticlePage({ params }: { params: Params }) {
     include: { author: true },
   });
 
-  if (!article) notFound();
+  // A post staff have hidden is off the site: only staff can still open it.
+  if (!article || (article.status === "hidden" && !user?.privileges.includes("staff.access"))) notFound();
 
   const [related, suggestedRaw, savedRows, dbAgg, dbCount] = await Promise.all([
     prisma.article.findMany({

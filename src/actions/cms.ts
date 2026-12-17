@@ -24,7 +24,7 @@ const schema = z.object({
   sourceUrl: z.string().url().optional().or(z.literal("")),
   readMinutes: z.coerce.number().int().min(1).max(120).default(5),
   tags: z.string().max(200).optional(),
-  status: z.enum(["draft", "review", "published", "archived"]).default("draft"),
+  status: z.enum(["draft", "review", "published", "archived", "hidden"]).default("draft"),
 });
 
 function parseForm(formData: FormData) {
@@ -47,9 +47,14 @@ function parseForm(formData: FormData) {
   });
 }
 
-function toData(d: z.infer<typeof schema>, formData: FormData, canPublish: boolean) {
-  // Non-publishers can't set status=published; clamp to review.
-  const status = d.status === "published" && !canPublish ? "review" : d.status;
+function toData(d: z.infer<typeof schema>, formData: FormData, canPublish: boolean, current?: string) {
+  // Non-publishers can't set status=published; clamp to review. Nor can they hide a
+  // post or bring a hidden one back: a hidden post stays hidden whatever they pick.
+  let status: string = d.status === "published" && !canPublish ? "review" : d.status;
+  if (!canPublish) {
+    if (current === "hidden") status = "hidden";
+    else if (status === "hidden") status = current ?? "draft";
+  }
   const tags = (d.tags ?? "")
     .split(/[,\n]/)
     .map((t) => t.trim())
@@ -111,7 +116,7 @@ export async function updateArticle(id: string, _prev: CmsState, formData: FormD
   if (!parsed.success) return { error: parsed.error.issues[0].message };
 
   const canPublish = can(user, PRIVILEGES.ARTICLE_PUBLISH);
-  const data = toData(parsed.data, formData, canPublish);
+  const data = toData(parsed.data, formData, canPublish, existing.status);
   // Preserve original publishedAt if it was already published and stays published.
   if (data.status === "published" && existing.publishedAt) data.publishedAt = existing.publishedAt;
 

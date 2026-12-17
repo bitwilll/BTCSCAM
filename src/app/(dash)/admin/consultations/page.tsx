@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description: "Handle victim-support and security consultation requests.",
 };
 
-const STAFF_ROLES = ["copywriter", "editor", "manager", "admin", "superadmin"];
+const STAFF_ROLES = ["copywriter", "editor", "manager", "subadmin", "admin", "superadmin"];
 
 const STATUS_TONE: Record<string, "paper" | "warn" | "black" | "green"> = {
   new: "paper",

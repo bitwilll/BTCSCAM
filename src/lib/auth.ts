@@ -1,5 +1,5 @@
 import "server-only";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { createHmac } from "node:crypto";
 import { cache } from "react";
 import { SignJWT, jwtVerify } from "jose";
@@ -116,10 +116,18 @@ export async function destroySession(): Promise<void> {
   jar.delete(COOKIE);
 }
 
+function bearerToken(header: string | null): string | undefined {
+  const m = /^Bearer\s+(\S+)$/i.exec(header ?? "");
+  return m?.[1];
+}
+
 /** Load the current user fresh from the DB (so role/privilege/ban changes apply immediately). */
 export const getSession = cache(async (): Promise<SessionUser | null> => {
   const jar = await cookies();
-  const token = jar.get(COOKIE)?.value;
+  // The Android admin app has no cookie jar: it sends the same session token in an
+  // Authorization header (see src/app/api/mobile). A browser never adds that header to
+  // a request by itself, so it opens no cross-site hole.
+  const token = jar.get(COOKIE)?.value ?? bearerToken((await headers()).get("authorization"));
   if (!token) return null;
   const session = await readToken(token);
   if (!session) return null;
