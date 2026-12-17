@@ -9,8 +9,10 @@ import { ThemeToggle } from "./ThemeToggle";
 import { Wordmark } from "./Wordmark";
 
 // The site header: one sticky row. Wordmark, the five menus, then the account tools and
-// the one call to action. Below 1180px, where the seven items no longer fit beside the
-// tools, the menus fold into a sheet behind the menu button.
+// the one call to action. The row sits inside the 1200px page width, so there are only
+// about 1136px to share: the menus, the tools and the gaps are sized to fit that with a
+// little to spare, and nothing in the row may shrink or wrap. Below 1240px, where they
+// no longer fit, the menus fold into a sheet behind the menu button.
 
 type NavUser = { displayName: string; isStaff: boolean } | null;
 
@@ -39,7 +41,7 @@ const ICON = {
 };
 
 const TOP_LINK =
-  "inline-flex h-10 items-center gap-1 px-2.5 xl:px-3 text-[15px] font-medium whitespace-nowrap cursor-pointer bg-transparent border-0 hover:text-ink hover:no-underline";
+  "inline-flex h-10 items-center gap-1 px-2.5 text-[15px] font-medium whitespace-nowrap cursor-pointer bg-transparent border-0 hover:text-ink hover:no-underline";
 
 const MENU_PANEL =
   "absolute top-full z-50 pt-2 fade-up-fast";
@@ -74,11 +76,11 @@ export function SiteHeader({ user, cartCount = 0 }: { user: NavUser; cartCount?:
 
   return (
     <header ref={rootRef} className="site-header sticky top-0 z-40 border-b border-rule">
-      <div className="page flex h-16 items-center gap-3 min-[1180px]:gap-5">
+      <div className="page flex h-16 items-center gap-3 min-[1240px]:gap-4">
         <Wordmark size="md" />
 
         {/* ── menus (desktop) ── */}
-        <nav aria-label="Primary" className="hidden min-[1180px]:flex items-center ml-2 xl:ml-4">
+        <nav aria-label="Primary" className="hidden min-[1240px]:flex flex-none items-center ml-2">
           {PRIMARY_NAV.map((g) => {
             const active = groupActive(pathname, g);
             const isOpen = open === g.label;
@@ -139,7 +141,7 @@ export function SiteHeader({ user, cartCount = 0 }: { user: NavUser; cartCount?:
         <div className="flex-1" />
 
         {/* ── tools ── */}
-        <div className="flex items-center gap-0.5 sm:gap-1">
+        <div className="flex flex-none items-center gap-0.5 sm:gap-1">
           <ThemeToggle className="max-[419px]:hidden" />
           <Link
             href="/cart"
@@ -174,7 +176,6 @@ export function SiteHeader({ user, cartCount = 0 }: { user: NavUser; cartCount?:
                 <span className="grid h-7 w-7 place-items-center rounded-full bg-surface-alt text-[12px] font-bold text-ink">
                   {user.displayName.trim().charAt(0).toUpperCase() || "?"}
                 </span>
-                <span className="hidden min-[1440px]:inline max-w-[120px] truncate">{user.displayName}</span>
               </button>
               {open === "account" && (
                 <div className={`${MENU_PANEL} right-0 w-[230px]`}>
@@ -205,7 +206,7 @@ export function SiteHeader({ user, cartCount = 0 }: { user: NavUser; cartCount?:
           ) : (
             <Link
               href="/login"
-              className="hidden sm:inline-flex h-11 items-center px-2.5 text-[15px] font-medium text-body-2 hover:text-ink hover:no-underline"
+              className="hidden sm:inline-flex h-11 items-center px-2.5 text-[15px] font-medium whitespace-nowrap text-body-2 hover:text-ink hover:no-underline"
             >
               Log in
             </Link>
@@ -220,7 +221,7 @@ export function SiteHeader({ user, cartCount = 0 }: { user: NavUser; cartCount?:
 
           <button
             type="button"
-            className="min-[1180px]:hidden inline-grid h-11 w-10 place-items-center bg-transparent border-0 cursor-pointer text-ink"
+            className="min-[1240px]:hidden inline-grid h-11 w-10 place-items-center bg-transparent border-0 cursor-pointer text-ink"
             aria-expanded={sheet}
             aria-controls="site-menu"
             aria-label={sheet ? "Close menu" : "Open menu"}
@@ -237,7 +238,7 @@ export function SiteHeader({ user, cartCount = 0 }: { user: NavUser; cartCount?:
       {sheet && (
         <div
           id="site-menu"
-          className="min-[1180px]:hidden border-t border-rule bg-paper max-h-[calc(100dvh-64px)] overflow-y-auto fade-up-fast"
+          className="min-[1240px]:hidden border-t border-rule bg-paper max-h-[calc(100dvh-64px)] overflow-y-auto fade-up-fast"
           // Following any link in the sheet closes it.
           onClick={(e) => {
             if ((e.target as HTMLElement).closest("a")) setSheet(false);
