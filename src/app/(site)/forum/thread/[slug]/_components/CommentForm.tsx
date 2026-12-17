@@ -35,9 +35,8 @@ export function CommentForm({
 
   const isReply = Boolean(parentId);
 
-  // v4 comment composer: white card, shadow-card, paper textarea, posting-as line.
   return (
-    <form action={action} className={`bg-card shadow-card ${compact ? "p-3.5" : "p-4"}`}>
+    <form action={action} className={`border border-rule bg-card ${compact ? "p-4" : "p-5"}`}>
       <input type="hidden" name="threadId" value={threadId} />
       {parentId && <input type="hidden" name="parentId" value={parentId} />}
       <textarea
@@ -46,25 +45,34 @@ export function CommentForm({
         required
         rows={3}
         autoFocus={autoFocus}
-        placeholder="Sourced claims only — speculation gets labeled."
-        className="w-full border border-rule bg-paper px-3.5 py-3 text-[16px] leading-[1.5] text-ink placeholder:text-faint resize-y focus:outline-none focus:border-ink"
+        aria-label={isReply ? "Your reply" : "Your reply to the thread"}
+        placeholder="Sourced claims only. Speculation gets labelled."
+        className="w-full px-3.5 py-3 border border-line-strong bg-card text-[16px] leading-[1.55] text-ink placeholder:text-faint outline-none focus:border-ink resize-y"
       />
-      {state?.error && <p className="mt-2 text-[14px] text-danger">{state.error}</p>}
-      <div className="mt-2.5 flex justify-between items-center gap-2.5 flex-wrap">
-        <span className="text-[14px] text-meta uppercase tracking-[.02em]">
+      {state?.error && (
+        <p role="alert" className="mt-2 text-[14px] text-danger">
+          {state.error}
+        </p>
+      )}
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+        <span className="text-[13px] text-meta">
           {isReply ? "Replying as" : "Posting as"}{" "}
           {posterName ? (
             <>
-              {posterName}
+              <span className="font-semibold text-body-2">{posterName}</span>
               {typeof posterTs === "number" && <> · TS {posterTs}</>}
             </>
           ) : (
             "the watch"
           )}
         </span>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           {isReply && onSubmitted && (
-            <button type="button" onClick={onSubmitted} className="kicker text-meta hover:text-ink">
+            <button
+              type="button"
+              onClick={onSubmitted}
+              className="inline-flex min-h-9 items-center px-3.5 py-1.5 text-[14px] font-semibold text-body-2 hover:bg-surface-alt hover:text-ink cursor-pointer"
+            >
               Cancel
             </button>
           )}

@@ -5,9 +5,10 @@ import { prisma } from "@/lib/db";
 import { getSession } from "@/lib/auth";
 import { can } from "@/lib/rbac";
 import { PRIVILEGES } from "@/lib/constants";
-import { Tag } from "@/components/ui";
+import { Avatar, PageHeader, SectionHeader, Tag } from "@/components/ui";
 import { timeAgo, toStrArray } from "@/lib/format";
 import { trustScore, trustTier, TRUST_TITLE } from "../../_components/trust";
+import { HouseRules } from "../../_components/ForumSidebar";
 import { VoteButtons } from "./_components/VoteButtons";
 import { CommentForm } from "./_components/CommentForm";
 import { CommentReply } from "./_components/CommentReply";
@@ -40,10 +41,6 @@ type CommentRecord = {
 };
 
 type CommentNode = CommentRecord & { children: CommentNode[] };
-
-function initials(name: string) {
-  return name.trim().slice(0, 2).toUpperCase();
-}
 
 export default async function ThreadPage({ params }: PageProps) {
   const { slug } = await params;
@@ -98,35 +95,32 @@ export default async function ThreadPage({ params }: PageProps) {
     const ts = trustScore(node.author?.reputation);
     return (
       <div key={node.id}>
-        {/* v4 reply row */}
-        <div className="flex gap-3.5 py-5 px-1 border-b border-rule">
-          <div className="flex-none w-[42px] h-[42px] bg-surface-alt text-ink flex items-center justify-center font-sans font-bold text-[16px]">
-            {initials(node.isDeleted ? "??" : node.author?.displayName ?? "??")}
-          </div>
+        <div className="flex gap-3.5 border-b border-rule py-5">
+          <Avatar name={node.isDeleted ? "?" : node.author?.displayName ?? "?"} size={36} />
           <div className="min-w-0 flex-1">
-            <div className="flex gap-2.5 items-baseline flex-wrap">
-              <span className="font-sans font-bold text-[16px] text-ink">
+            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+              <span className="text-[15px] font-semibold text-ink">
                 {node.isDeleted ? "[removed]" : node.author?.displayName ?? "[deleted]"}
               </span>
               {!node.isDeleted && node.author && (
-                <span className="font-sans font-bold text-[14px] text-safe" title={TRUST_TITLE}>
+                <span className="text-[13px] text-meta" title={TRUST_TITLE}>
                   TS {ts} · {trustTier(ts)}
                 </span>
               )}
               {!node.isDeleted && node.author?.title && (
-                <span className="text-[14px] text-meta">{node.author.title}</span>
+                <span className="text-[13px] text-meta">{node.author.title}</span>
               )}
-              <span className="text-[14px] text-meta">{timeAgo(node.createdAt)}</span>
+              <span className="text-[13px] text-meta">{timeAgo(node.createdAt)}</span>
             </div>
             <p
-              className={`mt-2 text-[16px] leading-[1.7] max-w-[64ch] ${
+              className={`mt-2 max-w-[68ch] text-[16px] leading-[1.65] ${
                 node.isDeleted ? "text-faint italic" : "text-ink"
               }`}
             >
               {node.isDeleted ? "This comment was removed." : node.body}
             </p>
             {!node.isDeleted && (
-              <div className="mt-2.5 flex items-center gap-2 flex-wrap">
+              <div className="mt-2.5 flex flex-wrap items-center gap-2">
                 <VoteButtons
                   targetType="comment"
                   targetId={node.id}
@@ -145,9 +139,9 @@ export default async function ThreadPage({ params }: PageProps) {
             )}
           </div>
         </div>
-        {/* nested children: 1px rule + left indent (v4) */}
+        {/* Nested replies: hairline and indent, up to six levels. */}
         {node.children.length > 0 && (
-          <div className={depth < 6 ? "ml-[21px] border-l border-rule pl-[18px]" : ""}>
+          <div className={depth < 6 ? "ml-[18px] border-l border-rule pl-4 sm:pl-5" : ""}>
             {node.children.map((child) => renderNode(child, depth + 1))}
           </div>
         )}
@@ -155,65 +149,51 @@ export default async function ThreadPage({ params }: PageProps) {
     );
   }
 
-  return (
-    <div className="max-w-[980px] mx-auto px-6 pt-8 pb-16 fade-up">
-      {/* ── breadcrumb (v4) ── */}
-      <div className="text-[14px] text-meta tracking-[.05em]">
-        <Link href="/forum" className="text-ink font-bold hover:underline underline-offset-4">
-          ← ALL THREADS
-        </Link>{" "}
-        /{" "}
-        {thread.category ? (
-          <Link
-            href={`/forum/${thread.category.slug}`}
-            className="hover:underline underline-offset-4"
-          >
-            {thread.category.name}
-          </Link>
-        ) : (
-          "Forum"
-        )}
-      </div>
+  const replyCount = `${comments.length} ${comments.length === 1 ? "reply" : "replies"}`;
+  const notice = "border border-rule bg-surface-dim px-4 py-3.5 text-[15px] text-body-2";
 
-      {/* ── thread card (v4) ── */}
-      <div className="mt-4 bg-card shadow-card">
-        <div className="px-6 py-[22px]">
-          <div className="flex gap-2 items-center flex-wrap">
-            {thread.isPinned && <Tag tone="black">Pinned</Tag>}
-            {thread.isLocked && <Tag tone="red">Locked</Tag>}
-            {thread.category && (
-              <span className="kicker text-meta">{thread.category.name}</span>
-            )}
-          </div>
-          <h1
-            className="font-display text-ink mt-2.5"
-            style={{ fontSize: "clamp(32px,4.5vw,52px)", lineHeight: 1.2, textWrap: "balance" }}
-          >
-            {thread.title}
-          </h1>
-          <div className="flex gap-3 items-center mt-4 flex-wrap">
-            <div className="flex-none w-[42px] h-[42px] bg-ink text-paper flex items-center justify-center font-sans font-bold text-[16px]">
-              {initials(thread.author?.displayName ?? "??")}
+  return (
+    <div className="page py-10 lg:py-14 fade-up">
+      <PageHeader
+        crumbs={[
+          { label: "Forum", href: "/forum" },
+          ...(thread.category
+            ? [{ label: thread.category.name, href: `/forum/${thread.category.slug}` }]
+            : []),
+          { label: thread.title },
+        ]}
+        kicker={thread.category?.name}
+        title={thread.title}
+      >
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <Avatar name={thread.author?.displayName ?? "?"} size={40} />
+          <div className="min-w-0">
+            <div className="text-[15px] font-semibold text-ink">
+              {thread.author ? thread.author.displayName : "[deleted]"}
             </div>
-            <div>
-              <span className="font-sans font-bold text-[16px] text-ink">
-                {thread.author ? thread.author.displayName : "[deleted]"}
-              </span>
+            <div className="flex flex-wrap gap-x-2.5 text-[13px] text-meta">
               {thread.author && (
-                <span className="ml-2.5 font-sans font-bold text-[14px] text-safe" title={TRUST_TITLE}>
+                <span title={TRUST_TITLE}>
                   TS {authorTs} · {trustTier(authorTs)}
                 </span>
               )}
-              {thread.author?.title && (
-                <span className="ml-2.5 text-[14px] text-meta">{thread.author.title}</span>
-              )}
+              {thread.author?.title && <span>{thread.author.title}</span>}
+              <span>Active {timeAgo(thread.updatedAt)}</span>
             </div>
-            <span className="ml-auto text-[14px] text-meta">
-              Active {timeAgo(thread.updatedAt)}
-            </span>
           </div>
+          {(thread.isPinned || thread.isLocked) && (
+            <div className="flex items-center gap-2 sm:ml-auto">
+              {thread.isPinned && <Tag tone="black">Pinned</Tag>}
+              {thread.isLocked && <Tag tone="neutral">Locked</Tag>}
+            </div>
+          )}
+        </div>
+      </PageHeader>
 
-          <div className="prose-bs mt-5">
+      <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_280px]">
+        <div className="min-w-0">
+          {/* ── The post ── */}
+          <div className="prose-bs">
             {bodyParagraphs.length ? (
               bodyParagraphs.map((p, i) => <p key={i}>{p}</p>)
             ) : (
@@ -222,7 +202,7 @@ export default async function ThreadPage({ params }: PageProps) {
           </div>
 
           {tags.length > 0 && (
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div className="mt-6 flex flex-wrap gap-2">
               {tags.map((t) => (
                 <Tag key={t} tone="paper">
                   #{t}
@@ -231,7 +211,7 @@ export default async function ThreadPage({ params }: PageProps) {
             </div>
           )}
 
-          <div className="mt-4">
+          <div className="mt-6">
             <VoteButtons
               targetType="thread"
               targetId={thread.id}
@@ -239,44 +219,69 @@ export default async function ThreadPage({ params }: PageProps) {
               initialVote={voteFor("thread", thread.id)}
             />
           </div>
-        </div>
-        <div className="bg-surface-dim border-t border-rule px-6 py-2.5 text-[14px] text-meta uppercase tracking-[.02em]">
-          {comments.length} {comments.length === 1 ? "reply" : "replies"}
-        </div>
-      </div>
 
-      {/* ── replies (v4 nested rows) ── */}
-      {roots.length ? (
-        <div>{roots.map((r) => renderNode(r, 0))}</div>
-      ) : (
-        <p className="py-6 text-[16px] text-meta">No replies yet — start the discussion.</p>
-      )}
-
-      {/* ── composer (v4 card) ── */}
-      <div className="mt-[22px]">
-        {thread.isLocked ? (
-          <div className="bg-surface-dim border border-rule px-4 py-3.5 text-[14px] text-meta uppercase tracking-[.02em]">
-            This thread is locked. New replies are disabled.
-          </div>
-        ) : user ? (
-          canComment && poster ? (
-            <CommentForm threadId={thread.id} posterName={poster.name} posterTs={poster.ts} />
+          {/* ── Replies ── */}
+          <SectionHeader title={replyCount} className="mt-14 !mb-0" />
+          {roots.length ? (
+            <div>{roots.map((r) => renderNode(r, 0))}</div>
           ) : (
-            <div className="bg-surface-dim border border-rule px-4 py-3.5 text-[14px] text-meta uppercase tracking-[.02em]">
-              Your account can&apos;t reply on the forum.
-            </div>
-          )
-        ) : (
-          <div className="bg-surface-dim border border-rule px-4 py-3.5 text-[16px] text-body-2">
-            <Link
-              href={`/login?next=/forum/thread/${thread.slug}`}
-              className="text-accent font-bold hover:underline underline-offset-4"
-            >
-              Log in
-            </Link>{" "}
-            to join the thread.
+            <p className="py-6 text-[16px] text-meta">No replies yet. Start the discussion.</p>
+          )}
+
+          {/* ── Composer ── */}
+          <div className="mt-8">
+            {thread.isLocked ? (
+              <div className={notice}>This thread is locked. New replies are disabled.</div>
+            ) : user ? (
+              canComment && poster ? (
+                <CommentForm threadId={thread.id} posterName={poster.name} posterTs={poster.ts} />
+              ) : (
+                <div className={notice}>Your account can&apos;t reply on the forum.</div>
+              )
+            ) : (
+              <div className={notice}>
+                <Link href={`/login?next=/forum/thread/${thread.slug}`} className="link font-semibold">
+                  Log in
+                </Link>{" "}
+                to join the thread.
+              </div>
+            )}
           </div>
-        )}
+        </div>
+
+        <aside className="flex flex-col gap-6">
+          <div className="border border-rule bg-card p-5">
+            <div className="kicker text-meta">About this thread</div>
+            <dl className="mt-3 flex flex-col gap-2.5 text-[14px]">
+              <div className="flex justify-between gap-4">
+                <dt className="text-meta">Started</dt>
+                <dd className="text-ink">{timeAgo(thread.createdAt)}</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-meta">Last active</dt>
+                <dd className="text-ink">{timeAgo(thread.updatedAt)}</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-meta">Replies</dt>
+                <dd className="text-ink">{comments.length}</dd>
+              </div>
+              {thread.category && (
+                <div className="flex justify-between gap-4">
+                  <dt className="text-meta">Category</dt>
+                  <dd className="min-w-0 text-right">
+                    <Link
+                      href={`/forum/${thread.category.slug}`}
+                      className="font-semibold text-accent hover:underline underline-offset-4"
+                    >
+                      {thread.category.name}
+                    </Link>
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </div>
+          <HouseRules />
+        </aside>
       </div>
     </div>
   );

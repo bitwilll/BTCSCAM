@@ -6,6 +6,9 @@ export const ROLES = [
   "copywriter",
   "editor",
   "manager",
+  // Between the managers and the administrators: looks after accounts (suspend,
+  // deactivate, reset links) but cannot hand out roles or privileges or change settings.
+  "subadmin",
   "admin",
   // Above the administrators: an administrator cannot change, suspend or create one.
   "superadmin",
@@ -18,6 +21,7 @@ export const ROLE_LABELS: Record<Role, string> = {
   copywriter: "Copywriter",
   editor: "Editor",
   manager: "Manager",
+  subadmin: "Sub Admin",
   admin: "Administrator",
   superadmin: "Super Admin",
 };
@@ -110,6 +114,14 @@ const MANAGER_PRIVS: Privilege[] = [
   P.COMMUNITY_MANAGE,
 ];
 
+const SUBADMIN_PRIVS: Privilege[] = [
+  ...MANAGER_PRIVS,
+  P.USER_MANAGE,
+  P.USER_BAN,
+  P.AUDIT_VIEW,
+  P.ADMIN_ACCESS,
+];
+
 const ADMIN_PRIVS: Privilege[] = [...ALL_PRIVILEGES];
 
 export const ROLE_PRIVILEGES: Record<Role, Privilege[]> = {
@@ -118,6 +130,7 @@ export const ROLE_PRIVILEGES: Record<Role, Privilege[]> = {
   copywriter: COPYWRITER_PRIVS,
   editor: EDITOR_PRIVS,
   manager: MANAGER_PRIVS,
+  subadmin: SUBADMIN_PRIVS,
   admin: ADMIN_PRIVS,
   // Same privileges as an administrator. What sets the tier apart is who may manage
   // it: see canManageRole / canAssignRole in rbac.ts.
@@ -245,7 +258,7 @@ export const isPlaceholderAddress = (address: string | null | undefined) =>
 
 export const SITE = {
   name: "BTCSCAM.COM",
-  tagline: "COMMUNITY-VERIFIED SCAM INTELLIGENCE",
-  mission: "EXPOSE SCAMS · VERIFY REPORTS · PROTECT THE COMMUNITY",
-  disclaimer: "NOT FINANCIAL ADVICE · VERIFY EVERYTHING",
+  tagline: "Community-verified scam intelligence",
+  mission: "Expose scams · Verify reports · Protect the community",
+  disclaimer: "Not financial advice · Verify everything",
 } as const;

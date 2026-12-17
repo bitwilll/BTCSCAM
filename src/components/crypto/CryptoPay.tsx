@@ -35,7 +35,7 @@ export async function CryptoPay({ methods }: { methods?: string[] }) {
 
   if (!views.length)
     return (
-      <div className="border border-dashed border-line-strong p-6 mono text-sm text-ink-500">
+      <div className="border border-dashed border-line-strong bg-surface-dim p-6 text-[15px] text-meta">
         No crypto wallets are configured yet.
       </div>
     );

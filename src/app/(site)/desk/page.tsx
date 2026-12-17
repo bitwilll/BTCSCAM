@@ -4,10 +4,10 @@ import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/guards";
 import { canAny } from "@/lib/rbac";
 import { PRIVILEGES, ROLE_LABELS } from "@/lib/constants";
-import { Container, Tag, Avatar, Button, ButtonLink, EmptyState } from "@/components/ui";
+import { PageHeader, SectionHeader, Tag, Avatar, Button, ButtonLink, EmptyState } from "@/components/ui";
 import { logoutAction } from "@/actions/auth";
 import { ArticleRow } from "@/components/content/cards";
-import { byline, compactUsd, dateline, num, usd } from "@/lib/format";
+import { compactUsd, num, usd } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -53,6 +53,15 @@ function pretty(s: string) {
   return s.replace(/_/g, " ").replace(/-/g, " ");
 }
 
+// "Dec 16, 2026": same day and month as before, in sentence case.
+const shortDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
+const day = (d: Date) => shortDate.format(d);
+
+const CARD = "border border-rule bg-card p-5 sm:p-6 scroll-mt-24";
+const ROW = "border-b border-rule py-4 last:border-b-0 last:pb-0";
+const ROW_TITLE = "font-display text-[18px] leading-[1.3] text-ink";
+const ROW_META = "mt-1.5 text-[13px] leading-[1.5] text-meta";
+
 // ─── Reputation tiers: RECRUIT → WATCHMAN → GUARDIAN → SENTINEL ───
 const TIERS = [
   { name: "Recruit", min: 0 },
@@ -76,14 +85,6 @@ function tierInfo(rep: number) {
     : 100;
   return { current, next, pct };
 }
-
-const SECTIONS = [
-  { id: "saved", label: "Saved" },
-  { id: "reports", label: "Reports" },
-  { id: "orders", label: "Orders" },
-  { id: "threads", label: "Threads" },
-  { id: "consultations", label: "Consultations" },
-] as const;
 
 export default async function DeskPage() {
   const user = await requireUser("/desk");
@@ -118,108 +119,115 @@ export default async function DeskPage() {
 
   const { current, next, pct } = tierInfo(user.reputation);
 
-  const stats = [
-    { l: "Reports filed", v: num(reports.length) },
-    { l: "Saved stories", v: num(saved.length) },
-    { l: "Orders", v: num(orders.length) },
-    { l: "Threads", v: num(threads.length) },
+  // The five lists on this page: each tile shows its count and jumps to its section.
+  const sections = [
+    { id: "saved", label: "Saved stories", count: saved.length },
+    { id: "reports", label: "Reports filed", count: reports.length },
+    { id: "orders", label: "Orders", count: orders.length },
+    { id: "threads", label: "Threads", count: threads.length },
+    { id: "consultations", label: "Consultations", count: consults.length },
   ];
 
   return (
-    <Container className="pt-8 pb-10 fade-up">
-      {/* ── Identity card: avatar + name + TS + tier bar | stat grid (v4) ── */}
-      <header className="border border-ink bg-card flex flex-wrap">
-        <div className="min-w-0 p-[26px] flex gap-[18px] items-center" style={{ flex: "1.6 1 380px" }}>
-          <Avatar name={user.displayName} size={76} />
-          <div className="min-w-0">
-            <h1 className="font-display text-[32px] leading-[1.15] text-ink">{user.displayName}</h1>
-            <div className="mt-1 text-[16px] text-meta">
-              {ROLE_LABELS[user.role]} · @{user.username}
-              {record?.createdAt ? ` · Member since ${dateline(record.createdAt)}` : ""}
-            </div>
-            <div className="mt-2.5 flex gap-2.5 items-center flex-wrap">
-              <span className="bg-safe text-white px-2.5 py-[3px] mono font-bold text-[16px]">
-                TS {num(user.reputation)}
-              </span>
-              <span className="text-[14px] font-bold uppercase tracking-[.05em]">
-                {TIERS.map((t, i) => (
-                  <span key={t.name}>
-                    {i > 0 && <span className="text-faint font-normal"> → </span>}
-                    <span className={t.name === current.name ? "text-ink" : "text-faint"}>
-                      {t.name}
-                    </span>
-                  </span>
-                ))}
-              </span>
-            </div>
-            <div
-              aria-hidden="true"
-              className="mt-2.5 h-2 bg-surface-alt border border-ink"
-              style={{ width: "min(280px,100%)" }}
-            >
-              <div className="h-full bg-ink" style={{ width: `${pct}%` }} />
-            </div>
-            <div className="mt-1.5 text-[14px] text-meta uppercase tracking-[.02em]">
-              {next
-                ? `${num(next.min - user.reputation)} points to ${next.name} — verify reports to climb`
-                : "Top tier — the Watch salutes you"}
-            </div>
-            <div className="mt-3.5 flex gap-2 flex-wrap">
-              <ButtonLink href="/desk/profile" variant="ghost" size="sm">
-                Edit profile
+    <div className="page py-10 lg:py-14 fade-up">
+      <PageHeader
+        title="My Desk"
+        lede={`Welcome back, ${user.displayName}. Your saved stories, reports, orders, threads and consultation requests are all here.`}
+        aside={
+          <div className="flex flex-wrap items-center gap-2">
+            <ButtonLink href="/desk/profile" variant="ghost" size="md">
+              Edit profile
+            </ButtonLink>
+            {isStaff && (
+              <ButtonLink href="/staff" variant="ghost" size="md">
+                Staff console
               </ButtonLink>
-              {isStaff && (
-                <ButtonLink href="/staff" variant="primary" size="sm">
-                  Staff console
-                </ButtonLink>
-              )}
-              <form action={logoutAction}>
-                <Button type="submit" variant="quiet" size="sm">
-                  Log out
-                </Button>
-              </form>
-            </div>
+            )}
+            <form action={logoutAction}>
+              <Button type="submit" variant="quiet" size="md">
+                Log out
+              </Button>
+            </form>
           </div>
-        </div>
-        <div className="border-l border-rule grid grid-cols-2" style={{ flex: "1 1 320px" }}>
-          {stats.map((s) => (
-            <div key={s.l} className="px-5 py-[18px] border-b border-l border-rule">
-              <div className="text-[16px] text-meta">{s.l}</div>
-              <div className="mt-0.5 font-black text-[40px] leading-none text-ink">{s.v}</div>
-            </div>
-          ))}
-        </div>
-      </header>
+        }
+      />
 
-      {/* ── Section tabs: chip row of anchor links (v4 tabs) ── */}
-      <nav className="mt-6 flex gap-1.5 flex-wrap" aria-label="Desk sections">
-        {SECTIONS.map((s) => (
+      {/* ── Who you are, and where you stand ── */}
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <section className="flex items-center gap-5 border border-rule bg-card p-5 sm:p-6" aria-label="Your account">
+          <Avatar name={user.displayName} size={64} />
+          <div className="min-w-0">
+            <div className="font-display text-[24px] leading-[1.2] text-ink [overflow-wrap:anywhere]">
+              {user.displayName}
+            </div>
+            <div className="mt-1 text-[15px] text-body-2">
+              {ROLE_LABELS[user.role]} · @{user.username}
+            </div>
+            {record?.createdAt && (
+              <div className="mt-0.5 text-[14px] text-meta">Member since {day(record.createdAt)}</div>
+            )}
+          </div>
+        </section>
+
+        <section className="border border-rule bg-card p-5 sm:p-6" aria-label="Trust score">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <div className="kicker text-meta">Trust score</div>
+              <div className="mt-1.5 font-display text-[36px] leading-none text-ink">{num(user.reputation)}</div>
+            </div>
+            <Tag tone="outline">{current.name}</Tag>
+          </div>
+          <div aria-hidden="true" className="mt-4 h-1.5 bg-surface-alt">
+            <div className="h-full bg-ink" style={{ width: `${pct}%` }} />
+          </div>
+          <div className="mt-2.5 text-[13px] text-meta">
+            {TIERS.map((t, i) => (
+              <span key={t.name}>
+                {i > 0 && <span className="text-faint"> → </span>}
+                <span className={t.name === current.name ? "font-semibold text-ink" : ""}>{t.name}</span>
+              </span>
+            ))}
+          </div>
+          <p className="mt-1.5 text-[14px] leading-[1.5] text-body-2">
+            {next
+              ? `${num(next.min - user.reputation)} points to ${next.name}. Verify reports to climb.`
+              : "Top tier. The Watch salutes you."}
+          </p>
+        </section>
+      </div>
+
+      {/* ── Counts, each a jump to its section ── */}
+      <nav
+        className="mt-6 grid grid-cols-2 gap-px border border-rule bg-rule sm:grid-cols-5"
+        aria-label="Desk sections"
+      >
+        {sections.map((s) => (
           <a
             key={s.id}
             href={`#${s.id}`}
-            className="px-4 py-2.5 text-[14px] font-bold uppercase tracking-[.05em] border border-ink text-ink hover:bg-ink hover:text-paper hover:no-underline"
+            className="group bg-card p-4 last:col-span-2 hover:bg-surface-dim hover:no-underline sm:p-5 sm:last:col-span-1"
           >
-            {s.label}
+            <div className="font-display text-[28px] leading-none text-ink">{num(s.count)}</div>
+            <div className="mt-2 text-[14px] text-meta group-hover:text-ink">{s.label}</div>
           </a>
         ))}
       </nav>
 
-      {/* ── Saved articles ── */}
-      <section id="saved" className="mt-6 border-t border-ink pt-5 scroll-mt-24">
-        <div className="flex items-baseline justify-between gap-3 flex-wrap">
-          <h2 className="kicker text-meta">Saved articles · {num(saved.length)}</h2>
-          <Link href="/" className="kicker text-accent hover:underline underline-offset-4">
-            Browse the wire →
-          </Link>
-        </div>
-        {saved.length > 0 ? (
-          <div className="mt-1">
-            {saved.map((row) => (
-              <ArticleRow key={row.id} article={row.article} showDek={false} />
-            ))}
-          </div>
-        ) : (
-          <div className="mt-4">
+      <div className="mt-14 grid gap-6 lg:grid-cols-2 lg:items-start">
+        {/* ── Saved stories ── */}
+        <section id="saved" className={`${CARD} lg:col-span-2`}>
+          <SectionHeader
+            title="Saved stories"
+            action={{ label: "Front page", href: "/" }}
+            className={saved.length > 0 ? "!mb-0" : ""}
+          />
+          {saved.length > 0 ? (
+            <div className="[&>a:last-child]:border-b-0 [&>a:last-child]:pb-0">
+              {saved.map((row) => (
+                <ArticleRow key={row.id} article={row.article} showDek={false} />
+              ))}
+            </div>
+          ) : (
             <EmptyState
               title="Nothing saved yet"
               hint="Hit Save on any story to keep it on your desk."
@@ -229,51 +237,45 @@ export default async function DeskPage() {
                 </ButtonLink>
               }
             />
-          </div>
-        )}
-      </section>
+          )}
+        </section>
 
-      {/* ── My reports ── */}
-      <section id="reports" className="mt-10 border-t border-ink pt-5 scroll-mt-24">
-        <div className="flex items-baseline justify-between gap-3 flex-wrap">
-          <h2 className="kicker text-meta">My reports · {num(reports.length)}</h2>
-          <Link href="/report" className="kicker text-accent hover:underline underline-offset-4">
-            File a report →
-          </Link>
-        </div>
-        {reports.length > 0 ? (
-          <>
-            <div className="mt-1">
-              {reports.map((r) => (
-                <div
-                  key={r.id}
-                  className="flex gap-x-[18px] gap-y-1.5 items-baseline py-4 px-2.5 border-b border-rule flex-wrap"
-                >
-                  <span className="flex-none text-[14px] font-bold uppercase tracking-[.05em] text-accent">
-                    {pretty(r.category)}
-                  </span>
-                  <span className="font-display text-[18px] leading-[1.4] text-ink min-w-0 flex-1">
-                    {r.scamName}
-                  </span>
-                  <Tag tone={REPORT_TONE[r.status] ?? "outline"}>{pretty(r.status)}</Tag>
-                  <span className="flex-none text-[14px] text-meta uppercase tracking-[.02em]">
-                    Filed {byline(r.createdAt)}
-                    {r.chain ? ` · ${r.chain}` : ""}
-                    {r.amountLostUsd != null
-                      ? ` · ${compactUsd(Number(r.amountLostUsd))} lost`
-                      : ""}
-                  </span>
-                </div>
-              ))}
-            </div>
-            <div className="mt-[18px]">
-              <ButtonLink href="/report" variant="primary" size="md">
-                + File a new report
-              </ButtonLink>
-            </div>
-          </>
-        ) : (
-          <div className="mt-4">
+        {/* ── My reports ── */}
+        <section id="reports" className={CARD}>
+          <SectionHeader
+            title="My reports"
+            action={{ label: "File a report", href: "/report" }}
+            className={reports.length > 0 ? "!mb-1" : ""}
+          />
+          {reports.length > 0 ? (
+            <>
+              <ul>
+                {reports.map((r) => (
+                  <li key={r.id} className={ROW}>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <div className="kicker text-accent">{pretty(r.category)}</div>
+                        <div className={`mt-1 ${ROW_TITLE} [overflow-wrap:anywhere]`}>{r.scamName}</div>
+                      </div>
+                      <Tag tone={REPORT_TONE[r.status] ?? "outline"} className="mt-0.5 flex-none">
+                        {pretty(r.status)}
+                      </Tag>
+                    </div>
+                    <div className={ROW_META}>
+                      Filed {day(r.createdAt)}
+                      {r.chain ? ` · ${r.chain}` : ""}
+                      {r.amountLostUsd != null ? ` · ${compactUsd(Number(r.amountLostUsd))} lost` : ""}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-5">
+                <ButtonLink href="/report" variant="primary" size="md">
+                  File a new report
+                </ButtonLink>
+              </div>
+            </>
+          ) : (
             <EmptyState
               title="No reports filed"
               hint="Spotted a scam? File it and the newsroom will triage the evidence."
@@ -283,42 +285,40 @@ export default async function DeskPage() {
                 </ButtonLink>
               }
             />
-          </div>
-        )}
-      </section>
+          )}
+        </section>
 
-      {/* ── My orders ── */}
-      <section id="orders" className="mt-10 border-t border-ink pt-5 scroll-mt-24">
-        <div className="flex items-baseline justify-between gap-3 flex-wrap">
-          <h2 className="kicker text-meta">My orders · {num(orders.length)}</h2>
-          <Link href="/store" className="kicker text-accent hover:underline underline-offset-4">
-            Visit the store →
-          </Link>
-        </div>
-        {orders.length > 0 ? (
-          <div className="mt-1">
-            {orders.map((o) => (
-              <Link
-                key={o.id}
-                href={`/orders/${o.orderNumber}`}
-                className="flex gap-x-[18px] gap-y-1.5 items-baseline py-4 px-2.5 border-b border-rule flex-wrap hover:bg-surface-dim hover:no-underline group"
-              >
-                <span className="flex-none mono font-bold text-[16px] text-accent group-hover:underline underline-offset-4">
-                  {o.orderNumber}
-                </span>
-                <span className="min-w-0 flex-1 text-[16px] text-body-2">
-                  {num(o._count.items)} {o._count.items === 1 ? "item" : "items"}
-                </span>
-                <span className="flex-none mono font-bold text-[16px] text-ink">{usd(o.totalUsd)}</span>
-                <Tag tone={ORDER_TONE[o.status] ?? "outline"}>{pretty(o.status)}</Tag>
-                <span className="flex-none text-[14px] text-meta uppercase tracking-[.02em]">
-                  {byline(o.createdAt)}
-                </span>
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <div className="mt-4">
+        {/* ── My orders ── */}
+        <section id="orders" className={CARD}>
+          <SectionHeader
+            title="My orders"
+            action={{ label: "Visit the store", href: "/store" }}
+            className={orders.length > 0 ? "!mb-1" : ""}
+          />
+          {orders.length > 0 ? (
+            <ul>
+              {orders.map((o) => (
+                <li key={o.id} className={ROW}>
+                  <Link href={`/orders/${o.orderNumber}`} className="group block hover:no-underline">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="mono text-[15px] font-medium text-accent group-hover:underline underline-offset-4">
+                        {o.orderNumber}
+                      </span>
+                      <Tag tone={ORDER_TONE[o.status] ?? "outline"} className="flex-none">
+                        {pretty(o.status)}
+                      </Tag>
+                    </div>
+                    <div className="mt-1.5 flex items-baseline justify-between gap-3 text-[13px] text-meta">
+                      <span>
+                        {num(o._count.items)} {o._count.items === 1 ? "item" : "items"} · {day(o.createdAt)}
+                      </span>
+                      <span className="mono text-[15px] font-medium text-ink">{usd(o.totalUsd)}</span>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
             <EmptyState
               title="No orders yet"
               hint="Merch and print funds independent investigations. Crypto checkout only."
@@ -328,83 +328,76 @@ export default async function DeskPage() {
                 </ButtonLink>
               }
             />
-          </div>
-        )}
-      </section>
+          )}
+        </section>
 
-      {/* ── My threads ── */}
-      <section id="threads" className="mt-10 border-t border-ink pt-5 scroll-mt-24">
-        <div className="flex items-baseline justify-between gap-3 flex-wrap">
-          <h2 className="kicker text-meta">My threads · {num(threads.length)}</h2>
-          <Link href="/forum" className="kicker text-accent hover:underline underline-offset-4">
-            Open the forum →
-          </Link>
-        </div>
-        {threads.length > 0 ? (
-          <div className="mt-1">
-            {threads.map((t) => (
-              <Link
-                key={t.id}
-                href={`/forum/${t.slug}`}
-                className="flex gap-x-[18px] gap-y-1.5 items-baseline py-4 px-2.5 border-b border-rule flex-wrap hover:bg-surface-dim hover:no-underline group"
-              >
-                <span className="flex-none text-[14px] font-bold uppercase tracking-[.05em] text-accent">
-                  {t.category.name}
-                </span>
-                <span className="font-display text-[18px] leading-[1.4] text-ink min-w-0 flex-1 group-hover:underline underline-offset-4 decoration-1">
-                  {t.title}
-                </span>
-                <span className="flex-none text-[14px] text-meta uppercase tracking-[.02em]">
-                  {num(t.score)} pts · {num(t._count.comments)}{" "}
-                  {t._count.comments === 1 ? "reply" : "replies"} · {byline(t.createdAt)}
-                </span>
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <div className="mt-4">
+        {/* ── My threads ── */}
+        <section id="threads" className={CARD}>
+          <SectionHeader
+            title="My threads"
+            action={{ label: "Open the forum", href: "/forum" }}
+            className={threads.length > 0 ? "!mb-1" : ""}
+          />
+          {threads.length > 0 ? (
+            <ul>
+              {threads.map((t) => (
+                <li key={t.id} className={ROW}>
+                  <Link href={`/forum/${t.slug}`} className="group block hover:no-underline">
+                    <div className="kicker text-accent">{t.category.name}</div>
+                    <div
+                      className={`mt-1 ${ROW_TITLE} [overflow-wrap:anywhere] group-hover:underline underline-offset-4 decoration-1`}
+                    >
+                      {t.title}
+                    </div>
+                    <div className={ROW_META}>
+                      {num(t.score)} pts · {num(t._count.comments)}{" "}
+                      {t._count.comments === 1 ? "reply" : "replies"} · {day(t.createdAt)}
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
             <EmptyState
               title="No threads started"
-              hint="Share a sighting or ask the community — start your first thread."
+              hint="Share a sighting or ask the community. Start your first thread."
               action={
                 <ButtonLink href="/forum" variant="ghost" size="sm">
                   Go to the forum
                 </ButtonLink>
               }
             />
-          </div>
-        )}
-      </section>
+          )}
+        </section>
 
-      {/* ── Consultations ── */}
-      <section id="consultations" className="mt-10 border-t border-ink pt-5 scroll-mt-24">
-        <div className="flex items-baseline justify-between gap-3 flex-wrap">
-          <h2 className="kicker text-meta">Consultations · {num(consults.length)}</h2>
-          <Link href="/consultation" className="kicker text-accent hover:underline underline-offset-4">
-            Request help →
-          </Link>
-        </div>
-        {consults.length > 0 ? (
-          <div className="mt-1">
-            {consults.map((c) => (
-              <div
-                key={c.id}
-                className="flex gap-x-[18px] gap-y-1.5 items-baseline py-4 px-2.5 border-b border-rule flex-wrap"
-              >
-                <span className="font-display text-[18px] leading-[1.4] text-ink capitalize min-w-0 flex-1">
-                  {pretty(c.topic)}
-                </span>
-                <Tag tone={URGENCY_TONE[c.urgency] ?? "outline"}>{c.urgency}</Tag>
-                <Tag tone={CONSULT_TONE[c.status] ?? "outline"}>{pretty(c.status)}</Tag>
-                <span className="flex-none text-[14px] text-meta uppercase tracking-[.02em]">
-                  {c.amountUsd != null ? `${compactUsd(Number(c.amountUsd))} at stake · ` : ""}
-                  {byline(c.createdAt)}
-                </span>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="mt-4">
+        {/* ── Consultations ── */}
+        <section id="consultations" className={CARD}>
+          <SectionHeader
+            title="Consultations"
+            action={{ label: "Request help", href: "/consultation" }}
+            className={consults.length > 0 ? "!mb-1" : ""}
+          />
+          {consults.length > 0 ? (
+            <ul>
+              {consults.map((c) => (
+                <li key={c.id} className={ROW}>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className={`min-w-0 ${ROW_TITLE} [overflow-wrap:anywhere] first-letter:uppercase`}>
+                      {pretty(c.topic)}
+                    </div>
+                    <div className="mt-0.5 flex flex-none flex-wrap justify-end gap-1.5">
+                      <Tag tone={URGENCY_TONE[c.urgency] ?? "outline"}>{c.urgency}</Tag>
+                      <Tag tone={CONSULT_TONE[c.status] ?? "outline"}>{pretty(c.status)}</Tag>
+                    </div>
+                  </div>
+                  <div className={ROW_META}>
+                    {c.amountUsd != null ? `${compactUsd(Number(c.amountUsd))} at stake · ` : ""}
+                    {day(c.createdAt)}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
             <EmptyState
               title="No consultation requests"
               hint="Lost funds or need guidance? Request a confidential consultation with the team."
@@ -414,13 +407,12 @@ export default async function DeskPage() {
                 </ButtonLink>
               }
             />
-          </div>
-        )}
-      </section>
-
-      <p className="mt-14 text-center text-[14px] text-meta uppercase tracking-[.02em]">
-        Consultation requests are matched to your account email · <span className="mono">{user.email}</span>
-      </p>
-    </Container>
+          )}
+          <p className="mt-5 text-[13px] leading-[1.5] text-meta [overflow-wrap:anywhere]">
+            Consultation requests are matched to your account email, {user.email}.
+          </p>
+        </section>
+      </div>
+    </div>
   );
 }

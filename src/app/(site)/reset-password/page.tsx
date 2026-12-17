@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/ui";
 import { PASSWORD_MIN } from "@/lib/passwords";
 import { ResetForm } from "./_components/ResetForm";
 
@@ -15,14 +14,14 @@ export const metadata: Metadata = {
 
 export default function ResetPasswordPage() {
   return (
-    <Container className="py-16 max-w-md fade-up">
-      <div className="border border-ink bg-paper p-8">
-        <div className="kicker text-meta">Account recovery</div>
-        <h1 className="mt-2 font-display text-[32px] leading-[1.15] text-ink">
-          Choose a new password
-        </h1>
-        <ResetForm minLength={PASSWORD_MIN} />
+    <div className="page py-14 lg:py-20 fade-up">
+      <div className="mx-auto max-w-[440px]">
+        <div className="border border-rule bg-card p-7 sm:p-9">
+          <div className="kicker text-accent">Account recovery</div>
+          <h1 className="mt-2 font-display text-[30px] text-ink">Choose a new password</h1>
+          <ResetForm minLength={PASSWORD_MIN} />
+        </div>
       </div>
-    </Container>
+    </div>
   );
 }

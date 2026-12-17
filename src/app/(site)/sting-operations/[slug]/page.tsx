@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
-import { ButtonLink, Kicker } from "@/components/ui";
+import { ButtonLink, Kicker, PageHeader } from "@/components/ui";
 import { byline } from "@/lib/format";
 import { StatusTag } from "../_components/StatusTag";
 import { Prose } from "../_components/Prose";
@@ -27,61 +27,57 @@ export default async function StingOperationDetail({ params }: Params) {
   if (!op) notFound();
 
   return (
-    <div className="max-w-[760px] mx-auto px-6 pt-10 pb-16 fade-up">
-      <Link href="/sting-operations" className="kicker text-accent hover:underline underline-offset-4">
-        ← All operations
-      </Link>
-
-      <header className="border-b border-ink pb-6 mb-8 mt-4">
-        <div className="flex items-center gap-3 mb-3">
+    <div className="page py-10 lg:py-14 fade-up">
+      <PageHeader
+        crumbs={[{ label: "Sting operations", href: "/sting-operations" }, { label: op.title }]}
+        title={op.title}
+        lede={op.summary}
+      >
+        <div className="flex flex-wrap items-center gap-3">
           <StatusTag status={op.status} />
-          <span className="mono font-semibold text-[14px] text-meta uppercase">
-            OP {op.slug.replace(/-/g, " ")}
-          </span>
+          <span className="text-[13px] text-meta">Filed {byline(op.createdAt)}</span>
         </div>
-        <h1
-          className="font-display"
-          style={{ fontSize: "clamp(32px,4.5vw,52px)", lineHeight: 1.1, textWrap: "balance" }}
-        >
-          {op.title}
-        </h1>
-        <p className="mt-4 text-[18px] leading-[1.65] text-body-2" style={{ textWrap: "pretty" }}>
-          {op.summary}
-        </p>
-        <div className="mt-4 text-[14px] text-meta uppercase tracking-[.02em]">
-          Filed {byline(op.createdAt)}
+      </PageHeader>
+
+      <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="min-w-0">
+          {op.body ? (
+            <Prose body={op.body} />
+          ) : (
+            <p className="max-w-[64ch] text-[16px] leading-[1.6] text-body-2">
+              The full write-up for this operation has not been released yet. Check back once the
+              evidence has been cleared for publication.
+            </p>
+          )}
         </div>
-      </header>
 
-      {op.body ? (
-        <Prose body={op.body} />
-      ) : (
-        <p className="text-[16px] leading-[1.6] text-body-2">
-          The full write-up for this operation has not been released yet. Check back once the
-          evidence has been cleared for publication.
-        </p>
-      )}
-
-      {/* Evidence callout */}
-      <aside className="mt-10 border border-rule bg-surface-dim p-6">
-        <Kicker color="accent">Spotted this operator?</Kicker>
-        <p className="mt-2 text-[16px] leading-[1.6] text-body-2">
-          If you have first-hand evidence — screenshots, wallet addresses or scripts — send it to
-          our investigators. Verified reports feed straight into the Scam Database.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <ButtonLink href="/report" variant="primary" size="md">
-            Report a scam
-          </ButtonLink>
-          <ButtonLink href="/consultation" variant="ghost" size="md">
-            Contact the team
-          </ButtonLink>
-        </div>
-      </aside>
-
-      <p className="mt-8 text-[14px] text-meta uppercase tracking-[.05em] text-center">
-        Watch, don&apos;t touch · No real funds ever enter an op
-      </p>
+        <aside className="flex flex-col gap-6">
+          <div className="border border-rule bg-card p-6">
+            <Kicker color="accent">Spotted this operator?</Kicker>
+            <p className="mt-2 text-[15px] leading-[1.6] text-body-2">
+              If you have first-hand evidence (screenshots, wallet addresses or scripts), send it
+              to our investigators. Verified reports feed straight into the Scam Database.
+            </p>
+            <div className="mt-5 flex flex-col gap-2.5">
+              <ButtonLink href="/report" variant="primary" size="md" full>
+                Report a scam
+              </ButtonLink>
+              <ButtonLink href="/consultation" variant="ghost" size="md" full>
+                Contact the team
+              </ButtonLink>
+            </div>
+          </div>
+          <p className="text-[13px] leading-[1.55] text-meta">
+            Watch, don&apos;t touch. No real funds ever enter an op.
+          </p>
+          <Link
+            href="/sting-operations"
+            className="text-[14px] font-semibold text-accent hover:underline underline-offset-4"
+          >
+            ← All operations
+          </Link>
+        </aside>
+      </div>
     </div>
   );
 }

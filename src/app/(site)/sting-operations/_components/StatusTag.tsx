@@ -1,7 +1,9 @@
-const STYLE: Record<string, string> = {
-  active: "border-safe text-safe",
-  planning: "border-gold text-gold",
-  closed: "border-meta text-meta",
+import { Tag } from "@/components/ui";
+
+const TONE: Record<string, "black" | "warn" | "neutral"> = {
+  active: "black",
+  planning: "warn",
+  closed: "neutral",
 };
 
 const LABEL: Record<string, string> = {
@@ -10,15 +12,7 @@ const LABEL: Record<string, string> = {
   closed: "Closed",
 };
 
-/** v4 operation-stage chip: 1px outline in the status colour, 700 14 caps. */
+/** Operation stage, as the site's standard small tag. */
 export function StatusTag({ status }: { status: string }) {
-  return (
-    <span
-      className={`inline-flex items-center px-[9px] py-[3px] font-sans font-bold text-[14px] leading-tight tracking-[.05em] uppercase border ${
-        STYLE[status] ?? "border-ink text-ink"
-      }`}
-    >
-      {LABEL[status] ?? status}
-    </span>
-  );
+  return <Tag tone={TONE[status] ?? "paper"}>{LABEL[status] ?? status}</Tag>;
 }

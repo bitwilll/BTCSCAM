@@ -3,26 +3,46 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { getSession } from "@/lib/auth";
-import { Avatar, MediaPlaceholder, SeverityTag, StatBlock } from "@/components/ui";
-import { categoryMeta } from "@/components/content/cards";
+import {
+  Avatar,
+  Breadcrumbs,
+  MediaPlaceholder,
+  SectionHeader,
+  SeverityTag,
+  StatBlock,
+} from "@/components/ui";
+import { ArticleCard, categoryMeta } from "@/components/content/cards";
 import { SaveButton } from "@/components/content/SaveButton";
 import { NewsletterSignup } from "@/components/content/NewsletterSignup";
 import { inlineMd } from "@/components/content/inline-md";
 import { CopyLinkButton } from "./_components/CopyLinkButton";
-import { byline, compactUsd } from "@/lib/format";
-import { SITE } from "@/lib/constants";
+import { byline, compactUsd, num } from "@/lib/format";
+import { can } from "@/lib/rbac";
+import { PRIVILEGES, SITE } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
 
 type Params = Promise<{ slug: string }>;
 
+// Published and archived stories are public. Anything else (draft, in review) is
+// only for signed-in staff; everyone else gets the not-found page.
+const PUBLIC_STATUSES = ["published", "archived"];
+
+function isStaffUser(user: Awaited<ReturnType<typeof getSession>>) {
+  return !!user && (can(user, PRIVILEGES.STAFF_ACCESS) || can(user, PRIVILEGES.ADMIN_ACCESS));
+}
+
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const article = await prisma.article.findUnique({
     where: { slug },
-    select: { title: true, dek: true },
+    select: { title: true, dek: true, status: true },
   });
   if (!article) return { title: "Article not found" };
+  // Do not leak the headline of an unpublished story through the page title.
+  if (!PUBLIC_STATUSES.includes(article.status) && !isStaffUser(await getSession())) {
+    return { title: "Article not found" };
+  }
   return {
     title: article.title,
     description: article.dek ?? SITE.tagline,
@@ -132,7 +152,7 @@ function renderBlocks(blocks: Block[]) {
               src={explainer ? variant(false, dark) : b.src}
               alt={b.alt}
               loading="lazy"
-              className="block w-full h-auto border border-ink bg-paper"
+              className="block w-full h-auto border border-rule bg-paper"
             />
           </picture>
         );
@@ -147,7 +167,7 @@ function renderBlocks(blocks: Block[]) {
               picture(false)
             )}
             {b.caption && (
-              <figcaption className="mt-2 text-[14px] leading-[1.5] text-meta">
+              <figcaption className="mt-2.5 text-[13px] leading-[1.5] text-meta">
                 {inline(b.caption)}
               </figcaption>
             )}
@@ -168,11 +188,11 @@ function renderBlocks(blocks: Block[]) {
         return (
           <div
             key={i}
-            className="bg-paper text-ink border border-ink px-7 py-[26px]"
-            style={{ marginTop: 34, borderTop: "4px solid var(--brand)" }}
+            className="border border-rule border-t-[3px] border-t-brand bg-card text-ink px-6 py-6 sm:px-7"
+            style={{ marginTop: 34 }}
           >
             <div className="kicker text-meta">{b.title}</div>
-            <div className="flex flex-col gap-3 mt-3.5">
+            <div className="flex flex-col gap-3 mt-4">
               {b.items.map((it, j) => (
                 <div key={j} className="flex gap-3 text-[16px] leading-[1.5]">
                   <span className="flex-none w-1.5 h-1.5 bg-brand mt-2" aria-hidden="true" />
@@ -198,6 +218,10 @@ export default async function ArticlePage({ params }: { params: Params }) {
   });
 
   if (!article) notFound();
+
+  const isPublic = PUBLIC_STATUSES.includes(article.status);
+  if (!isPublic && !isStaffUser(user)) notFound();
+  const isArchived = article.status === "archived";
 
   const [related, suggestedRaw, savedRows, dbAgg, dbCount] = await Promise.all([
     prisma.article.findMany({
@@ -230,198 +254,195 @@ export default async function ArticlePage({ params }: { params: Params }) {
   const meta = categoryMeta(article.category);
   const kickerLabel = article.kicker || meta.label;
   const blocks = parseBody(article.body);
+  const authorName = article.author?.displayName ?? "The Watchdesk";
+
+  const coverCredit = article.coverImageUrl
+    ? (article.coverLabel || "").toLowerCase().includes("painting")
+      ? "Painting: Renaissance archive"
+      : (article.coverLabel || "").replace(/^\[\s*|\s*\]$/g, "").trim() || "Cover"
+    : null;
+  const source = article.sourceName ? (
+    <>
+      Source:{" "}
+      {article.sourceUrl ? (
+        <a href={article.sourceUrl} target="_blank" rel="noopener noreferrer" className="link">
+          {article.sourceName}
+        </a>
+      ) : (
+        article.sourceName
+      )}
+    </>
+  ) : null;
 
   return (
-    <div className="max-w-[1360px] mx-auto px-6 pt-8 fade-up">
-      {/* ── centered breadcrumb (v4) ── */}
-      <div className="text-center text-[14px] text-meta tracking-[.05em] uppercase">
-        <Link href="/" className="text-ink font-bold hover:underline underline-offset-4">
-          Front page
-        </Link>{" "}
-        / {kickerLabel}
-      </div>
+    <div className="page py-10 lg:py-14 fade-up">
+      <Breadcrumbs
+        className="mb-8"
+        items={[
+          { label: "Front page", href: "/" },
+          isArchived ? { label: "Archive", href: "/archive" } : { label: "Latest News", href: "/news" },
+          { label: meta.label },
+        ]}
+      />
 
-      {/* ── two-column flex: article 2.1 / rail 1 (v4) ── */}
-      <div className="flex flex-wrap gap-10 mt-[18px]">
-        <article className="min-w-0 max-w-[840px]" style={{ flex: "2.1 1 560px" }}>
+      <div className="grid gap-x-14 gap-y-14 lg:grid-cols-[minmax(0,760px)_minmax(0,1fr)]">
+        {/* ── Reading column ── */}
+        <article className="min-w-0">
+          {!isPublic && (
+            <p className="mb-6 border border-rule bg-surface-dim px-4 py-3 text-[14px] leading-[1.5] text-body-2">
+              This story is not published ({article.status}). Only staff can see this page.
+            </p>
+          )}
+          {isArchived && (
+            <p className="mb-6 border border-rule bg-surface-dim px-4 py-3 text-[14px] leading-[1.5] text-body-2">
+              This story is in{" "}
+              <Link href="/archive" className="link">
+                the archive
+              </Link>
+              . Details may have changed since it was published.
+            </p>
+          )}
+
           <div className="flex items-center gap-2.5 flex-wrap">
             <SeverityTag severity={article.severity} />
-            <span className="kicker text-meta">{kickerLabel}</span>
+            <span className="kicker text-accent">{kickerLabel}</span>
           </div>
 
           <h1
             className="mt-3.5 font-display text-ink"
-            style={{ fontSize: "clamp(32px,4.5vw,52px)", lineHeight: 1.12, textWrap: "balance" }}
+            style={{ fontSize: "clamp(32px,4.4vw,50px)", lineHeight: 1.1, textWrap: "balance" }}
           >
             {article.title}
           </h1>
 
           {article.dek && (
             <p
-              className="mt-[18px] text-[18px] leading-[1.6] text-body-2"
+              className="mt-5 text-[19px] leading-[1.6] text-body-2"
               style={{ textWrap: "pretty" }}
             >
               {article.dek}
             </p>
           )}
 
-          {/* byline bar: ink rule above, hairline below (v4) */}
-          <div className="mt-5 flex justify-between items-center gap-3.5 flex-wrap border-t border-ink border-b border-rule py-3.5">
-            <div className="flex gap-3 items-center min-w-0">
-              <Avatar name={article.author?.displayName ?? "The Watchdesk"} size={44} />
+          {/* Byline row between hairlines */}
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-y border-rule py-4">
+            <div className="flex min-w-0 items-center gap-3">
+              <Avatar name={authorName} size={40} />
               <div className="min-w-0">
-                <div className="font-bold text-[16px] uppercase text-ink">
-                  {article.author?.displayName ?? "The Watchdesk"}
-                </div>
-                <div className="mt-0.5 text-[14px] text-meta">
+                <div className="text-[15px] font-semibold text-ink">{authorName}</div>
+                <div className="mt-0.5 text-[13px] text-meta">
                   {article.author?.title ? `${article.author.title} · ` : ""}
                   {article.publishedAt ? `${byline(article.publishedAt)} · ` : ""}
                   {article.readMinutes} min read
                 </div>
               </div>
             </div>
-            <div className="flex gap-2 items-center flex-wrap">
+            <div className="flex flex-wrap items-center gap-2">
               <SaveButton articleId={article.id} initialSaved={savedSet.has(article.id)} />
               <CopyLinkButton />
             </div>
           </div>
 
-          {/* painting hero 16/8.5 + credit (v4) */}
-          <div className="mt-[22px]">
-            <MediaPlaceholder
-              src={article.coverImageUrl}
-              label={article.coverLabel || `[ photo: ${meta.label} ]`}
-              ratio="16/8.5"
-            />
-            {(article.coverImageUrl || article.sourceName) && (
-              <div className="mt-2 text-[14px] text-meta">
-                {article.coverImageUrl &&
-                  ((article.coverLabel || "").toLowerCase().includes("painting")
-                    ? "Painting: Renaissance archive"
-                    : (article.coverLabel || "").replace(/^\[\s*|\s*\]$/g, "").trim() || "Cover")}
-                {article.coverImageUrl && article.sourceName && " · "}
-                {article.sourceName && (
-                  <>
-                    Source:{" "}
-                    {article.sourceUrl ? (
-                      <a
-                        href={article.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-accent underline underline-offset-4"
-                      >
-                        {article.sourceName}
-                      </a>
-                    ) : (
-                      article.sourceName
-                    )}
-                  </>
-                )}
-              </div>
-            )}
-          </div>
+          {/* Cover image and credit */}
+          {article.coverImageUrl ? (
+            <figure className="mt-8">
+              <MediaPlaceholder
+                src={article.coverImageUrl}
+                label={article.coverLabel || meta.label}
+                ratio="16/9"
+              />
+              <figcaption className="mt-2.5 text-[13px] text-meta">
+                {coverCredit}
+                {source && " · "}
+                {source}
+              </figcaption>
+            </figure>
+          ) : (
+            source && <p className="mt-6 text-[13px] text-meta">{source}</p>
+          )}
 
-          {/* body */}
-          <div className="prose-bs mt-5">{renderBlocks(blocks)}</div>
+          <div className="prose-bs mt-8">{renderBlocks(blocks)}</div>
 
-          {/* inline Rug Report strip: masthead + double rule top (v4) */}
-          <div className="mt-10 bg-masthead rule-double-top px-6 py-[22px] flex items-center flex-wrap gap-x-6 gap-y-3.5">
-            <div className="min-w-0" style={{ flex: "1 1 260px" }}>
+          {/* Newsletter strip */}
+          <div className="mt-12 grid gap-x-8 gap-y-4 border border-rule bg-surface-dim p-6 md:grid-cols-2 md:items-center">
+            <div className="min-w-0">
               <div className="kicker text-accent">The Rug Report</div>
-              <div className="mt-1 font-display text-[21px] leading-[1.3] text-ink">
+              <div className="mt-1.5 font-display text-[20px] leading-[1.3] text-ink">
                 Every scam that mattered this week, each Sunday.
               </div>
             </div>
-            <div className="min-w-0" style={{ flex: "1 1 300px" }}>
+            <div className="min-w-0">
               <NewsletterSignup list="rug-report" variant="light" cta="Subscribe" />
             </div>
           </div>
 
-          <p className="eyebrow mt-8">{SITE.disclaimer}</p>
+          <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-rule pt-5">
+            <p className="text-[13px] text-meta">{SITE.disclaimer}</p>
+            <Link
+              href="/archive"
+              className="text-[14px] font-semibold text-accent hover:underline underline-offset-4"
+            >
+              Browse the archive →
+            </Link>
+          </div>
         </article>
 
-        {/* ── right rail: READ NEXT + dark stat (v4) ── */}
-        <aside className="min-w-0" style={{ flex: "1 1 280px" }}>
-          <div className="lg:sticky lg:top-[86px]">
-            <div className="flex items-center gap-[18px]">
-              <span className="kicker text-meta">Read Next</span>
-              <div className="flex-1 border-t border-ink" />
-            </div>
+        {/* ── Right rail: read next and a database figure ── */}
+        <aside className="min-w-0">
+          <div className="lg:sticky lg:top-24">
+            <SectionHeader title="Read next" className="!mb-0" />
             {related.length > 0 ? (
               related.map((a) => (
                 <Link
                   key={a.id}
                   href={`/article/${a.slug}`}
-                  className="block py-4 border-b border-rule group hover:no-underline"
+                  className="group block border-b border-rule py-4 hover:no-underline"
                 >
                   <div className="kicker text-accent">
                     {a.kicker || categoryMeta(a.category).label}
                   </div>
-                  <span className="block mt-2 font-display text-[21px] leading-[1.3] text-ink group-hover:underline underline-offset-4 decoration-1">
+                  <span className="mt-1.5 block font-display text-[18px] leading-[1.3] text-ink group-hover:underline underline-offset-4 decoration-1">
                     {a.title}
                   </span>
-                  <div className="mt-2 text-[14px] text-meta">{a.readMinutes} min read</div>
+                  <div className="mt-1.5 text-[13px] text-meta">{a.readMinutes} min read</div>
                 </Link>
               ))
             ) : (
-              <p className="py-4 text-[14px] text-meta border-b border-rule">
+              <p className="border-b border-rule py-4 text-[14px] text-meta">
                 Nothing else filed under {meta.label} yet.
               </p>
             )}
-            <div className="mt-6">
+
+            <div className="mt-10">
               <StatBlock
-                dark
-                label="From the Database"
+                label="From the database"
                 value={lossTotal}
-                sub={`currently at risk across ${dbCount} tracked scams`}
+                sub={`currently at risk across ${num(dbCount)} tracked scams`}
               />
-              <Link
-                href="/database"
-                className="on-dark inline-block relative z-10 ml-5 kicker text-paper border-b border-brand pb-0.5 hover:no-underline"
-                style={{ marginTop: "-44px", position: "relative" }}
-              >
-                Check the database →
-              </Link>
+              <div className="mt-3">
+                <Link
+                  href="/database"
+                  className="text-[14px] font-semibold text-accent hover:underline underline-offset-4"
+                >
+                  Check the database →
+                </Link>
+              </div>
             </div>
           </div>
         </aside>
       </div>
 
-      {/* ── MORE TO READ (v4) ── */}
+      {/* ── More to read ── */}
       {suggested.length > 0 && (
-        <div className="mt-16 border-t border-ink pt-3">
-          <div className="flex items-baseline justify-between gap-3 flex-wrap">
-            <span className="kicker text-ink">More to read</span>
-            <Link href="/" className="kicker text-accent hover:underline underline-offset-4">
-              Front page →
-            </Link>
-          </div>
-          <div
-            className="grid gap-7 mt-[22px] pb-2"
-            style={{ gridTemplateColumns: "repeat(auto-fit,minmax(250px,1fr))" }}
-          >
+        <section className="mt-16">
+          <SectionHeader title="More to read" action={{ label: "Front page", href: "/" }} />
+          <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {suggested.map((s) => (
-              <Link key={s.id} href={`/article/${s.slug}`} className="block group hover:no-underline">
-                <MediaPlaceholder
-                  src={s.coverImageUrl}
-                  label={s.coverLabel || `[ ${categoryMeta(s.category).label} ]`}
-                  ratio="16/10"
-                />
-                <div className="mt-3 kicker text-accent">
-                  {s.kicker || categoryMeta(s.category).label}
-                </div>
-                <span className="block mt-1.5 font-display text-[21px] leading-[1.3] text-ink group-hover:underline underline-offset-4 decoration-1">
-                  {s.title}
-                </span>
-                <div className="mt-2 text-[14px] text-meta">
-                  By {s.author?.displayName ?? "The Watchdesk"} · {s.readMinutes} min read
-                </div>
-              </Link>
+              <ArticleCard key={s.id} article={s} />
             ))}
           </div>
-        </div>
+        </section>
       )}
-      <div className="h-4" />
     </div>
   );
 }

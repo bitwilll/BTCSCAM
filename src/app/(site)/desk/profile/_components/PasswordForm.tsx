@@ -6,8 +6,9 @@ import { Button } from "@/components/ui";
 
 // The "Password" block on the profile page.
 
+const LABEL = "mb-1.5 block text-[14px] font-medium text-ink";
 const INPUT =
-  "w-full border border-ink bg-paper px-3.5 py-3 text-[16px] font-sans focus:outline-none focus:bg-card";
+  "w-full h-12 px-3.5 border border-line-strong bg-card text-[16px] text-ink outline-none focus:border-ink";
 
 export function PasswordForm({ minLength }: { minLength: number }) {
   const [state, action, pending] = useActionState<PasswordState, FormData>(changePassword, null);
@@ -19,20 +20,19 @@ export function PasswordForm({ minLength }: { minLength: number }) {
   }, [state]);
 
   return (
-    <section className="mt-12" aria-labelledby="password-heading">
-      <div className="flex items-center gap-[18px]">
-        <h2 id="password-heading" className="kicker text-ink">
+    <section className="border border-rule bg-card p-6 sm:p-7" aria-labelledby="password-heading">
+      <div className="mb-5 border-b border-ink pb-2.5">
+        <h2 id="password-heading" className="font-display text-[22px] sm:text-[24px] text-ink">
           Password
         </h2>
-        <div className="flex-1 border-t border-ink" />
       </div>
-      <form ref={form} action={action} className="mt-5 space-y-5">
+      <form ref={form} action={action} className="space-y-5">
         <label className="block">
-          <span className="kicker block mb-2">Current password</span>
+          <span className={LABEL}>Current password</span>
           <input name="current" type="password" required autoComplete="current-password" className={INPUT} />
         </label>
         <label className="block">
-          <span className="kicker block mb-2">New password</span>
+          <span className={LABEL}>New password</span>
           <input
             name="next"
             type="password"
@@ -41,10 +41,10 @@ export function PasswordForm({ minLength }: { minLength: number }) {
             autoComplete="new-password"
             className={INPUT}
           />
-          <span className="mt-1.5 block text-[14px] text-meta">At least {minLength} characters.</span>
+          <span className="mt-1.5 block text-[13px] text-meta">At least {minLength} characters.</span>
         </label>
         <label className="block">
-          <span className="kicker block mb-2">New password again</span>
+          <span className={LABEL}>New password again</span>
           <input
             name="confirm"
             type="password"
@@ -56,17 +56,17 @@ export function PasswordForm({ minLength }: { minLength: number }) {
         </label>
 
         {state?.error && (
-          <p role="alert" className="text-[14px] font-bold text-danger">
+          <p role="alert" className="text-[14px] leading-[1.5] text-danger">
             {state.error}
           </p>
         )}
         {state?.ok && state.message && (
-          <p role="status" className="text-[14px] font-bold text-safe">
+          <p role="status" className="text-[14px] leading-[1.5] text-safe">
             {state.message}
           </p>
         )}
 
-        <Button type="submit" variant="primary" size="md" disabled={pending}>
+        <Button type="submit" variant="ghost" size="md" disabled={pending}>
           {pending ? "Changing…" : "Change password"}
         </Button>
       </form>

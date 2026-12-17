@@ -21,6 +21,7 @@ const STATUS_TONE: Record<string, "paper" | "warn" | "green" | "outline"> = {
   review: "warn",
   published: "green",
   archived: "outline",
+  hidden: "warn",
 };
 
 const th = "text-left kicker text-meta px-3 py-2 whitespace-nowrap";

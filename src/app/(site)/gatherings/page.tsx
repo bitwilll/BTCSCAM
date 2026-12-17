@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
-import { Tag, EmptyState } from "@/components/ui";
+import { ButtonLink, EmptyState, PageHeader, SectionHeader, Tag } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -21,48 +21,39 @@ type GatheringRow = {
   startsAt: Date;
 };
 
-/** "Jul 22" — short month + day for the v4 date block (Fraunces, sentence case). */
-function dateBlock(d: Date): string {
-  const date = new Date(d);
-  return `${date.toLocaleString("en-US", { month: "short" })} ${date.getDate()}`;
-}
-
 function GatheringLine({ g, past = false }: { g: GatheringRow; past?: boolean }) {
+  const date = new Date(g.startsAt);
   return (
-    <div
-      className={`flex flex-wrap items-center gap-y-4 gap-x-6 py-5 px-2 border-b border-rule ${
-        past ? "opacity-60" : ""
-      }`}
-    >
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-4 border-b border-rule py-5">
       {/* Date block */}
-      <div className="flex-none w-[88px] text-center border border-ink bg-card px-1.5 py-2.5">
-        <div className="font-display text-[21px] leading-none">{dateBlock(g.startsAt)}</div>
+      <div className="w-[68px] flex-none border border-rule bg-card py-2.5 text-center">
+        <div className="kicker text-meta">{date.toLocaleString("en-US", { month: "short" })}</div>
+        <div className="mt-0.5 font-display text-[24px] leading-none text-ink">{date.getDate()}</div>
       </div>
       {/* Title + meta */}
-      <div className="min-w-0" style={{ flex: "1 1 300px" }}>
-        <div className="flex flex-wrap items-center gap-2">
-          <Tag tone="black">{g.isVirtual ? "Online" : "In person"}</Tag>
-          <span className="eyebrow">{g.location}</span>
-        </div>
-        <div className="font-sans font-bold text-[18px] leading-[1.3] tracking-[-0.01em] mt-1.5">
-          {g.title}
+      <div className="min-w-0 flex-1 basis-[260px]">
+        <div className="font-display text-[19px] leading-[1.3] text-ink">{g.title}</div>
+        {!past && g.description && (
+          <p className="mt-1.5 max-w-[60ch] text-[15px] leading-[1.55] text-body-2 line-clamp-2">
+            {g.description}
+          </p>
+        )}
+        <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+          <Tag tone="neutral">{g.isVirtual ? "Online" : "In person"}</Tag>
+          <span className="text-[14px] text-meta">{g.location}</span>
         </div>
       </div>
-      {/* RSVP — v4-sanctioned brand-fill control */}
       {past ? (
         <Link
           href="/scamcast"
-          className="flex-none kicker text-accent hover:underline underline-offset-4"
+          className="flex-none text-[14px] font-semibold text-accent hover:underline underline-offset-4"
         >
           Recording in the feed →
         </Link>
       ) : (
-        <Link
-          href="/register"
-          className="flex-none px-[18px] py-[11px] font-sans font-bold text-[16px] tracking-[.05em] uppercase bg-brand text-ink border border-ink hover:bg-ink hover:text-brand"
-        >
+        <ButtonLink href="/register" variant="ghost" size="sm" className="flex-none">
           RSVP free
-        </Link>
+        </ButtonLink>
       )}
     </div>
   );
@@ -80,67 +71,61 @@ export default async function GatheringsPage() {
   ]);
 
   return (
-    <div className="max-w-[1100px] mx-auto px-6 pt-9 pb-16 fade-up">
-      <div className="kicker text-meta">BTC Scam gatherings · Online + in person</div>
-      <h1
-        className="font-display mt-2"
-        style={{ fontSize: "clamp(32px,4.5vw,52px)", lineHeight: 1.1 }}
-      >
-        Gatherings
-      </h1>
-      <p className="mt-3 text-[18px] leading-[1.65] text-body-2 max-w-[62ch]">
-        Every workshop, meetup and exercise we host. All free, all recorded — sessions land in the
-        ScamCast feed a week later.
-      </p>
+    <div className="page py-10 lg:py-14 fade-up">
+      <PageHeader
+        kicker="Online and in person"
+        title="Gatherings"
+        lede="Every workshop, meetup and exercise we host. All free, all recorded: sessions land in the ScamCast feed a week later."
+      />
 
-      {/* ── Upcoming rows (v4) ── */}
-      <div className="mt-6" style={{ borderTop: "3px solid var(--ink)" }}>
-        {upcoming.length === 0 ? (
-          <div className="pt-6">
-            <EmptyState
-              title="No gatherings on the calendar"
-              hint="Nothing scheduled right now. Want to change that? Pitch one in the forum — we'll help you promote it to the community."
-              action={
-                <Link href="/forum" className="kicker text-accent hover:underline underline-offset-4">
-                  Pitch it in the forum →
-                </Link>
-              }
-            />
+      <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div className="min-w-0">
+          {/* ── Upcoming ── */}
+          <section>
+            <SectionHeader title="Upcoming" className={upcoming.length ? "!mb-0" : ""} />
+            {upcoming.length === 0 ? (
+              <EmptyState
+                title="No gatherings on the calendar"
+                hint="Nothing scheduled right now. Want to change that? Pitch one in the forum and we'll help you promote it to the community."
+                action={
+                  <ButtonLink href="/forum" variant="ghost" size="sm">
+                    Pitch it in the forum
+                  </ButtonLink>
+                }
+              />
+            ) : (
+              upcoming.map((g) => <GatheringLine key={g.id} g={g} />)
+            )}
+          </section>
+
+          {/* ── Recent (recordings) ── */}
+          {past.length > 0 && (
+            <section className="mt-14">
+              <SectionHeader title="Recent gatherings" className="!mb-0" />
+              {past.map((g) => (
+                <GatheringLine key={g.id} g={g} past />
+              ))}
+            </section>
+          )}
+        </div>
+
+        <aside className="border border-rule bg-card p-6">
+          <div className="kicker text-accent">Host a gathering</div>
+          <div className="mt-2 font-display text-[20px] leading-[1.25] text-ink">
+            Want a gathering in your city?
           </div>
-        ) : (
-          upcoming.map((g) => <GatheringLine key={g.id} g={g} />)
-        )}
+          <p className="mt-2 text-[15px] leading-[1.6] text-body-2">
+            <Link href="/forum" className="link">
+              Pitch it in the forum
+            </Link>
+            . We cover venues for verified hosts. Or{" "}
+            <a href="mailto:community@btcscam.com?subject=Host%20a%20gathering" className="link">
+              email the community team
+            </a>
+            .
+          </p>
+        </aside>
       </div>
-
-      {/* ── Recently (recordings) ── */}
-      {past.length > 0 && (
-        <>
-          <div className="mt-9 flex items-center gap-[18px]">
-            <span className="kicker">Recently</span>
-            <div className="flex-1 border-t border-ink" />
-          </div>
-          <div>
-            {past.map((g) => (
-              <GatheringLine key={g.id} g={g} past />
-            ))}
-          </div>
-        </>
-      )}
-
-      <p className="mt-5 text-[16px] leading-[1.6] text-meta">
-        WANT A GATHERING IN YOUR CITY?{" "}
-        <Link href="/forum" className="text-accent hover:underline underline-offset-4">
-          PITCH IT IN THE FORUM
-        </Link>{" "}
-        — WE COVER VENUES FOR VERIFIED HOSTS. OR{" "}
-        <a
-          href="mailto:community@btcscam.com?subject=Host%20a%20gathering"
-          className="text-accent hover:underline underline-offset-4"
-        >
-          EMAIL THE COMMUNITY TEAM
-        </a>
-        .
-      </p>
     </div>
   );
 }

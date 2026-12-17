@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { Button, FilterChip } from "@/components/ui";
 import { SCAM_TYPES, SCAM_STATUSES } from "@/lib/constants";
 
 export const DB_SEVERITIES = ["critical", "high", "elevated"] as const;
 
-// v4 verification language for our status values
+// Verification wording for our status values
 export const STATUS_LABELS: Record<string, string> = {
   active: "Active",
   monitoring: "Under review",
@@ -20,123 +21,108 @@ export function qs(params: Record<string, string | undefined>): string {
   return s ? `/database?${s}` : "/database";
 }
 
-// v4 chip: px-[9px] py-[3px] 700 14px — active ink/paper, inactive 1px rule border
-function Chip({
-  href,
-  active,
-  children,
-}: {
-  href: string;
-  active: boolean;
-  children: ReactNode;
-}) {
+type Filters = { type?: string; status?: string; severity?: string; q?: string };
+
+// The search field. Submitting keeps whichever filters are already on.
+export function DatabaseSearch({ type, status, severity, q }: Filters) {
   return (
-    <Link
-      href={href}
-      className={`inline-flex items-center px-[9px] py-[3px] font-sans font-bold text-[14px] leading-tight tracking-[.05em] uppercase transition-colors hover:no-underline ${
-        active
-          ? "bg-ink text-paper border border-ink"
-          : "bg-transparent border border-rule text-body-2 hover:bg-surface-alt"
-      }`}
+    <form
+      method="get"
+      action="/database"
+      role="search"
+      className="flex max-w-[720px] flex-col gap-2 sm:flex-row"
     >
-      {children}
-    </Link>
+      {type && <input type="hidden" name="type" value={type} />}
+      {status && <input type="hidden" name="status" value={status} />}
+      {severity && <input type="hidden" name="severity" value={severity} />}
+      <div className="relative min-w-0 flex-1">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          aria-hidden="true"
+          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-faint"
+        >
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="m16 16 4.5 4.5" />
+        </svg>
+        <input
+          name="q"
+          type="search"
+          defaultValue={q ?? ""}
+          placeholder="Search a project, domain or handle"
+          aria-label="Search the database"
+          className="w-full h-12 border border-line-strong bg-card pl-12 pr-4 text-[16px] text-ink outline-none focus:border-ink placeholder:text-faint"
+        />
+      </div>
+      <Button type="submit" variant="primary" size="lg" className="flex-none">
+        Search
+      </Button>
+    </form>
   );
 }
 
-export function FilterBar({
-  type,
-  status,
-  severity,
-  q,
-  countLabel,
-}: {
-  type?: string;
-  status?: string;
-  severity?: string;
-  q?: string;
-  countLabel: string;
-}) {
+function FilterRow({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <>
-      {/* Search + report CTA (v4) */}
-      <div className="mt-6 flex gap-3 flex-wrap items-center">
-        <form
-          method="get"
-          action="/database"
-          className="min-w-0"
-          style={{ flex: "1 1 320px" }}
-        >
-          {type && <input type="hidden" name="type" value={type} />}
-          {status && <input type="hidden" name="status" value={status} />}
-          {severity && <input type="hidden" name="severity" value={severity} />}
-          <input
-            name="q"
-            type="search"
-            defaultValue={q ?? ""}
-            placeholder="Search name, domain, handle, chain…"
-            aria-label="Search the database"
-            className="w-full border border-ink bg-card px-4 py-[13px] mono text-[15px] text-ink outline-ink placeholder:text-faint"
-          />
-          <button type="submit" className="sr-only">
-            Search
-          </button>
-        </form>
-        <Link
-          href="/report"
-          className="inline-flex items-center px-5 py-[13px] kicker bg-transparent text-ink border border-ink hover:bg-ink hover:text-paper hover:no-underline"
-        >
-          + Report a scam
-        </Link>
-      </div>
+    <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-4">
+      <span className="kicker text-meta sm:w-[104px] sm:flex-none sm:pt-2.5">{label}</span>
+      <div className="flex min-w-0 flex-wrap gap-2">{children}</div>
+    </div>
+  );
+}
 
-      {/* Filter chip rows (v4) */}
-      <div className="mt-3 flex flex-col gap-2">
-        <div className="flex flex-wrap gap-2 items-center">
-          <span className="eyebrow mr-1">Type</span>
-          <Chip href={qs({ status, severity, q })} active={!type}>
-            All
-          </Chip>
-          {SCAM_TYPES.map((t) => (
-            <Chip key={t} href={qs({ type: t, status, severity, q })} active={type === t}>
-              {t.replace(/-/g, " ")}
-            </Chip>
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-2 items-center">
-          <span className="eyebrow mr-1">Severity</span>
-          <Chip href={qs({ type, status, q })} active={!severity}>
-            All
-          </Chip>
-          {DB_SEVERITIES.map((s) => (
-            <Chip key={s} href={qs({ type, status, severity: s, q })} active={severity === s}>
-              {s}
-            </Chip>
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-2 items-center">
-          <span className="eyebrow mr-1">Verification</span>
-          <Chip href={qs({ type, severity, q })} active={!status}>
-            All
-          </Chip>
-          {SCAM_STATUSES.map((s) => (
-            <Chip key={s} href={qs({ type, status: s, severity, q })} active={status === s}>
-              {STATUS_LABELS[s] ?? s}
-            </Chip>
-          ))}
-          <span className="ml-auto text-[14px] text-meta">
-            {countLabel}
-            {q && (
-              <>
-                {" · "}
-                <Link href={qs({ type, status, severity })} className="text-accent hover:underline underline-offset-4">
-                  clear search ×
-                </Link>
-              </>
-            )}
-          </span>
-        </div>
-      </div>
-    </>
+export function FilterBar({ type, status, severity, q }: Filters) {
+  return (
+    <nav aria-label="Filter entries" className="flex flex-col gap-4 sm:gap-3">
+      <FilterRow label="Type">
+        <FilterChip href={qs({ status, severity, q })} label="All" active={!type} />
+        {SCAM_TYPES.map((t) => (
+          <FilterChip
+            key={t}
+            href={qs({ type: t, status, severity, q })}
+            label={t.replace(/-/g, " ")}
+            active={type === t}
+          />
+        ))}
+      </FilterRow>
+      <FilterRow label="Severity">
+        <FilterChip href={qs({ type, status, q })} label="All" active={!severity} />
+        {DB_SEVERITIES.map((s) => (
+          <FilterChip
+            key={s}
+            href={qs({ type, status, severity: s, q })}
+            label={s}
+            active={severity === s}
+          />
+        ))}
+      </FilterRow>
+      <FilterRow label="Verification">
+        <FilterChip href={qs({ type, severity, q })} label="All" active={!status} />
+        {SCAM_STATUSES.map((s) => (
+          <FilterChip
+            key={s}
+            href={qs({ type, status: s, severity, q })}
+            label={STATUS_LABELS[s] ?? s}
+            active={status === s}
+          />
+        ))}
+      </FilterRow>
+      {q && (
+        <p className="text-[14px] text-meta">
+          Showing matches for <span className="font-medium text-ink">“{q}”</span>
+          {" · "}
+          <Link
+            href={qs({ type, status, severity })}
+            className="font-semibold text-accent hover:underline underline-offset-4"
+          >
+            Clear search
+          </Link>
+        </p>
+      )}
+    </nav>
   );
 }

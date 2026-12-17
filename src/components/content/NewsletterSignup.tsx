@@ -36,20 +36,27 @@ export function NewsletterSignup({
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@email.com"
-          className={`min-w-0 flex-1 px-3 py-3 text-[16px] border focus:outline-none ${
-            dark ? "bg-white/10 border-white/25 text-paper placeholder:text-paper/40" : "bg-paper border-line text-ink"
+          aria-label="Email address"
+          className={`min-w-0 flex-1 h-12 px-3.5 text-[16px] border ${
+            dark
+              ? "bg-white/5 border-white/25 text-white placeholder:text-white/45 focus:border-white outline-none"
+              : "bg-card border-line-strong text-ink focus:border-ink outline-none"
           }`}
         />
         <button
           type="submit"
           disabled={pending}
-          className="kicker flex-none bg-btc text-black px-5 py-3 sm:py-0 hover:bg-btc-dark hover:text-white disabled:opacity-50"
+          className={`flex-none h-12 px-5 text-[15px] font-semibold cursor-pointer disabled:opacity-50 ${
+            dark ? "bg-brand text-ink hover:brightness-95" : "bg-ink text-paper hover:bg-action-hover"
+          }`}
         >
           {pending ? "…" : cta}
         </button>
       </div>
       {msg && (
-        <p className={`mono text-[11px] mt-2 ${msg.ok ? "text-up" : "text-alert"}`}>{msg.text}</p>
+        <p role="status" className={`text-[14px] mt-2 ${msg.ok ? (dark ? "text-up" : "text-safe") : dark ? "text-down" : "text-danger"}`}>
+          {msg.text}
+        </p>
       )}
     </form>
   );

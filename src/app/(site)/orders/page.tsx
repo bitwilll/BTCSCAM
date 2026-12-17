@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/guards";
 import { PageHeader, EmptyState, ButtonLink, Tag } from "@/components/ui";
-import { usd, byline } from "@/lib/format";
+import { usd } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +21,13 @@ const STATUS_TONE: Record<string, "black" | "warn" | "red" | "green" | "outline"
   cancelled: "red",
 };
 
+// One column template for the header row and every order row.
+const COLS =
+  "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 px-1 sm:grid-cols-[minmax(0,1fr)_170px_110px]";
+
+const shortDate = (d: Date) =>
+  new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+
 export default async function OrdersPage() {
   const user = await requireUser("/orders");
 
@@ -31,11 +38,17 @@ export default async function OrdersPage() {
   });
 
   return (
-    <div className="mx-auto max-w-[900px] px-6 py-10 fade-up">
+    <div className="page py-10 lg:py-14 fade-up">
       <PageHeader
-        kicker="My desk"
+        crumbs={[{ label: "My desk", href: "/desk" }, { label: "Orders" }]}
+        kicker="Store"
         title="Your orders"
         lede="Every order and its crypto payment status, newest first."
+        aside={
+          <ButtonLink href="/store" variant="ghost" size="md">
+            Visit the store
+          </ButtonLink>
+        }
       />
 
       {orders.length === 0 ? (
@@ -50,35 +63,42 @@ export default async function OrdersPage() {
         />
       ) : (
         <div>
-          {orders.map((order) => {
-            const units = order.items.reduce((sum, i) => sum + i.quantity, 0);
-            return (
-              <Link
-                key={order.id}
-                href={`/orders/${order.orderNumber}`}
-                className="group flex flex-wrap items-center justify-between gap-3 border-b border-rule px-1 py-4 hover:bg-surface-dim hover:no-underline"
-              >
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="mono font-bold text-[18px] text-ink group-hover:underline underline-offset-4">
-                      {order.orderNumber}
+          <div className={`${COLS} border-b border-ink pb-2.5 max-sm:hidden`} aria-hidden="true">
+            <span className="kicker text-meta">Order</span>
+            <span className="kicker text-meta">Status</span>
+            <span className="kicker text-right text-meta">Total</span>
+          </div>
+          <ul className="max-sm:border-t max-sm:border-ink">
+            {orders.map((order) => {
+              const units = order.items.reduce((sum, i) => sum + i.quantity, 0);
+              return (
+                <li key={order.id}>
+                  <Link
+                    href={`/orders/${order.orderNumber}`}
+                    className={`group ${COLS} border-b border-rule py-4 text-[15px] hover:bg-surface-dim hover:no-underline`}
+                  >
+                    <span className="min-w-0">
+                      <span className="mono block truncate text-[16px] font-semibold text-ink group-hover:underline underline-offset-4">
+                        {order.orderNumber}
+                      </span>
+                      <span className="mt-1 block text-[13px] text-meta">
+                        {shortDate(order.createdAt)} · {units} item{units === 1 ? "" : "s"}
+                        {order.cryptoMethod ? ` · ${order.cryptoMethod}` : ""}
+                      </span>
                     </span>
-                    <Tag tone={STATUS_TONE[order.status] ?? "outline"}>
-                      {order.status.replace(/_/g, " ")}
-                    </Tag>
-                  </div>
-                  <div className="mt-1.5 text-[14px] uppercase tracking-[.02em] text-meta">
-                    {byline(order.createdAt)} · {units} item{units === 1 ? "" : "s"}
-                    {order.cryptoMethod ? ` · ${order.cryptoMethod}` : ""}
-                  </div>
-                </div>
-                <div className="flex flex-none items-center gap-4">
-                  <span className="font-bold text-[18px] text-ink">{usd(order.totalUsd)}</span>
-                  <span className="kicker text-accent group-hover:text-ink">View →</span>
-                </div>
-              </Link>
-            );
-          })}
+                    <span className="max-sm:col-start-1 max-sm:row-start-2 max-sm:mt-2.5">
+                      <Tag tone={STATUS_TONE[order.status] ?? "outline"}>
+                        {order.status.replace(/_/g, " ")}
+                      </Tag>
+                    </span>
+                    <span className="mono text-right text-ink max-sm:col-start-2 max-sm:row-start-1">
+                      {usd(order.totalUsd)}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       )}
     </div>

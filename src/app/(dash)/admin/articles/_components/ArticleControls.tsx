@@ -8,7 +8,7 @@ import {
   type Result,
 } from "@/actions/admin-ops";
 
-const ARTICLE_STATUSES = ["draft", "review", "published", "archived"] as const;
+const ARTICLE_STATUSES = ["draft", "review", "published", "archived", "hidden"] as const;
 
 const sel =
   "mt-1 border border-ink bg-paper px-2 py-1.5 text-xs focus:outline-none focus:border-ink disabled:opacity-50";

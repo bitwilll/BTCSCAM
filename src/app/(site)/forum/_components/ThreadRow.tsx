@@ -27,47 +27,50 @@ export function ThreadRow({
 }) {
   const comments = thread._count?.comments ?? 0;
   const ts = trustScore(thread.author?.reputation);
+  const hasLabels = thread.isPinned || thread.isLocked || (showCategory && thread.category);
 
   return (
-    <article className="flex items-start gap-4 bg-card px-3 py-4 border-b border-rule hover:bg-surface-dim">
-      {/* upvote count block (v4: arrow + count, min 56px) */}
-      <div className="flex flex-col items-center gap-0.5 min-w-[56px] shrink-0 border border-rule bg-card px-2.5 py-2">
-        <span className="text-meta inline-flex">
-          <ArrowUpIcon />
-        </span>
-        <span className="font-sans font-bold text-[16px] text-ink leading-tight">
-          {num(thread.score)}
-        </span>
+    <article className="flex items-start gap-4 border-b border-rule py-5">
+      {/* Vote count */}
+      <div className="flex w-11 flex-none flex-col items-center gap-1 pt-1 text-meta">
+        <ArrowUpIcon />
+        <span className="text-[15px] font-semibold leading-none text-ink">{num(thread.score)}</span>
+        <span className="sr-only">upvotes</span>
       </div>
 
       <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-2 flex-wrap">
-          {thread.isPinned && <Tag tone="black">Pinned</Tag>}
-          {thread.isLocked && <Tag tone="red">Locked</Tag>}
-          {showCategory && thread.category && (
-            <Link href={`/forum/${thread.category.slug}`} className="kicker text-meta hover:text-ink">
-              {thread.category.name}
-            </Link>
-          )}
-        </div>
+        {hasLabels && (
+          <div className="mb-1.5 flex flex-wrap items-center gap-2.5">
+            {thread.isPinned && <Tag tone="black">Pinned</Tag>}
+            {thread.isLocked && <Tag tone="neutral">Locked</Tag>}
+            {showCategory && thread.category && (
+              <Link
+                href={`/forum/${thread.category.slug}`}
+                className="kicker text-accent hover:underline underline-offset-4"
+              >
+                {thread.category.name}
+              </Link>
+            )}
+          </div>
+        )}
 
         <Link
           href={`/forum/thread/${thread.slug}`}
-          className="block mt-1.5 font-display text-[21px] leading-[1.35] text-ink hover:underline underline-offset-4 decoration-1"
+          className="block font-display text-[19px] leading-[1.3] text-ink hover:underline underline-offset-4 decoration-1"
         >
           {thread.title}
         </Link>
 
-        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-[14px] text-meta">
-          <span className="font-bold text-body-2">
+        <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[13px] text-meta">
+          <span className="font-semibold text-body-2">
             {thread.author ? thread.author.displayName : "[deleted]"}
           </span>
           {thread.author && (
-            <span className="font-bold text-safe" title={TRUST_TITLE}>
+            <span title={TRUST_TITLE}>
               TS {ts} · {trustTier(ts)}
             </span>
           )}
-          <span className="uppercase">
+          <span>
             {comments} {comments === 1 ? "reply" : "replies"}
           </span>
           <span>Active {timeAgo(thread.updatedAt ?? thread.createdAt)}</span>

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const NEXT_STEPS: string[] = [
-  "A moderator triages your case — usually within hours.",
+  "A moderator triages your case, usually within hours.",
   "Two independent verifiers check indicators and wallets.",
   "Confirmed entries go live in the database and the ticker.",
 ];
@@ -26,71 +26,67 @@ export default async function ReportSuccessPage({
   const caseId = rawId ? rawId.toUpperCase().slice(0, 24) : null;
 
   return (
-    <div className="mx-auto w-full max-w-[900px] px-6 pt-9 pb-16 fade-up">
-      {/* ── Green-bordered confirmation card (v4) ── */}
-      <div className="bg-card border border-safe shadow-card p-9 text-center">
-        <div className="inline-flex items-center gap-2 bg-safe text-white px-3.5 py-1.5">
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 14 14"
-            fill="none"
-            aria-hidden="true"
-            className="shrink-0"
-          >
+    <div className="page py-14 lg:py-20 fade-up">
+      <div className="mx-auto max-w-[560px] text-center">
+        <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-safe-soft text-safe">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path
-              d="M2 7.5L5.5 11L12 3.5"
+              d="M5 12.5l4.5 4.5L19 7.5"
               stroke="currentColor"
               strokeWidth="2.5"
-              strokeLinecap="square"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
           </svg>
-          <span className="kicker">Case filed</span>
-        </div>
-
+        </span>
+        <div className="kicker mt-5 text-safe">Case filed</div>
         <h1
-          className="font-display text-ink mt-[18px]"
-          style={{ fontSize: "clamp(32px,4.5vw,52px)", lineHeight: 1.12, textWrap: "balance" }}
+          className="mt-2 font-display text-ink"
+          style={{ fontSize: "clamp(30px,4vw,42px)", lineHeight: 1.12, textWrap: "balance" }}
         >
           Thank you, watchman.
         </h1>
+        <p className="mt-3 text-[17px] leading-[1.6] text-body-2">
+          Your report is in the triage queue.
+        </p>
 
-        <div className="mt-4 inline-block bg-dark text-brand mono font-semibold text-[18px] px-[22px] py-3">
-          {caseId ? `CASE ${caseId}` : "CASE FILED · IN TRIAGE QUEUE"}
+        {caseId && (
+          <div className="mt-6 inline-block border border-rule bg-card px-5 py-3">
+            <div className="kicker text-meta">Case reference</div>
+            <div className="mono mt-1 text-[17px] font-medium text-ink break-all">{caseId}</div>
+          </div>
+        )}
+
+        <div className="mt-8 border border-rule bg-card p-6 text-left">
+          <h2 className="kicker text-accent">What happens next</h2>
+          <ol className="mt-4 flex flex-col gap-3.5">
+            {NEXT_STEPS.map((step, i) => (
+              <li key={i} className="flex gap-3.5 text-[15px] leading-[1.5] text-body-2">
+                <span className="grid h-7 w-7 flex-none place-items-center rounded-full bg-ink text-[13px] font-bold text-paper">
+                  {i + 1}
+                </span>
+                <span className="pt-0.5">{step}</span>
+              </li>
+            ))}
+          </ol>
         </div>
 
-        <ul className="mt-[26px] mx-auto max-w-[520px] text-left flex flex-col gap-3">
-          {NEXT_STEPS.map((step, i) => (
-            <li key={i} className="flex gap-3 text-[16px] leading-[1.5] text-ink">
-              <span
-                className="mt-[7px] inline-block w-2 h-2 bg-brand shrink-0"
-                aria-hidden="true"
-              />
-              <span>{step}</span>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-7 flex flex-wrap justify-center gap-2.5">
-          <ButtonLink href="/database" variant="primary">
+        <div className="mt-8 flex justify-center">
+          <ButtonLink href="/database" variant="primary" size="lg">
             Open the database
           </ButtonLink>
-          <ButtonLink href="/forum" variant="ghost">
-            Warn the forum
-          </ButtonLink>
         </div>
-
-        <p className="mt-6">
-          <Link
-            href="/report"
-            className="kicker text-accent hover:underline underline-offset-4"
-          >
+        <div className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[14px] font-semibold">
+          <Link href="/forum" className="text-accent hover:underline underline-offset-4">
+            Warn the forum →
+          </Link>
+          <Link href="/report" className="text-accent hover:underline underline-offset-4">
             Report another →
           </Link>
-        </p>
-      </div>
+        </div>
 
-      <p className="eyebrow text-center mt-6">{SITE.disclaimer}</p>
+        <p className="mt-10 text-[13px] text-meta">{SITE.disclaimer}</p>
+      </div>
     </div>
   );
 }

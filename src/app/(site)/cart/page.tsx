@@ -16,15 +16,17 @@ export const metadata: Metadata = {
 export default async function CartPage() {
   const user = await getSession();
 
+  const crumbs = [{ label: "Store", href: "/store" }, { label: "Cart" }];
+
   if (!user) {
     return (
-      <div className="mx-auto max-w-[720px] px-6 py-10 fade-up">
-        <PageHeader kicker="The store" title="Your cart" />
+      <div className="page py-10 lg:py-14 fade-up">
+        <PageHeader crumbs={crumbs} kicker="Store" title="Your cart" />
         <EmptyState
           title="Sign in to start a cart"
           hint="Your cart is tied to your account so it follows you across devices. Log in or create a free account to shop."
           action={
-            <div className="flex gap-3">
+            <div className="flex flex-wrap justify-center gap-3">
               <ButtonLink href="/login?next=/cart" variant="primary" size="md">
                 Log in
               </ButtonLink>
@@ -48,9 +50,10 @@ export default async function CartPage() {
   const totalUnits = items.reduce((sum, i) => sum + i.quantity, 0);
 
   return (
-    <div className="mx-auto max-w-[720px] px-6 py-10 fade-up">
+    <div className="page py-10 lg:py-14 fade-up">
       <PageHeader
-        kicker="The store"
+        crumbs={crumbs}
+        kicker="Store"
         title="Your cart"
         lede={
           items.length > 0
@@ -60,78 +63,105 @@ export default async function CartPage() {
       />
 
       {items.length === 0 ? (
-        <div className="py-8 text-center">
-          <p className="text-[16px] text-meta">Cart&rsquo;s empty. The swag funds the watch.</p>
-          <div className="mt-4 flex justify-center">
+        <EmptyState
+          title="Your cart is empty"
+          hint="The swag funds the watch."
+          action={
             <ButtonLink href="/store" variant="primary" size="md">
               Browse the store
             </ButtonLink>
-          </div>
-        </div>
+          }
+        />
       ) : (
-        <>
-          {/* ── Rows per the v4 cart drawer spec ── */}
+        <div className="grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:items-start">
+          {/* ── Items ── */}
           <div>
-            {items.map((item) => {
-              const lineTotal = item.product.priceUsd * item.quantity;
-              return (
-                <div
-                  key={item.id}
-                  className="flex items-center gap-3.5 border-b border-rule py-3.5 last:border-b-0"
-                >
-                  <Link
-                    href={`/store/${item.product.slug}`}
-                    className={`h-16 w-16 flex-none border border-ink ${
-                      item.product.imageUrl ? "bg-surface-alt bg-cover bg-center" : "hatch"
-                    }`}
-                    style={
-                      item.product.imageUrl
-                        ? { backgroundImage: `url(${item.product.imageUrl})` }
-                        : undefined
-                    }
-                    aria-label={item.product.name}
-                  />
-                  <div className="min-w-0 flex-1">
-                    <Link
-                      href={`/store/${item.product.slug}`}
-                      className="font-bold text-[16px] leading-tight text-ink hover:underline underline-offset-4"
-                    >
-                      {item.product.name}
-                    </Link>
-                    <div className="mt-0.5 text-[14px] uppercase tracking-[.02em] text-meta">
-                      {item.product.category} · {usd(item.product.priceUsd)} each
-                    </div>
-                    <CartControls itemId={item.id} quantity={item.quantity} />
-                  </div>
-                  <span className="flex-none font-bold text-[18px] text-ink">{usd(lineTotal)}</span>
-                </div>
-              );
-            })}
+            <table className="w-full border-collapse text-left text-[15px]">
+              <thead>
+                <tr className="border-b border-ink">
+                  <th scope="col" className="kicker pb-2.5 font-semibold text-meta">
+                    Item
+                  </th>
+                  <th scope="col" className="kicker pb-2.5 text-right font-semibold text-meta">
+                    Total
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {items.map((item) => {
+                  const lineTotal = item.product.priceUsd * item.quantity;
+                  return (
+                    <tr key={item.id} className="border-b border-rule align-top">
+                      <td className="py-5 pr-4">
+                        <div className="flex gap-4">
+                          <Link
+                            href={`/store/${item.product.slug}`}
+                            className="h-[60px] w-20 flex-none border border-rule bg-surface-dim bg-contain bg-center bg-no-repeat hover:border-ink"
+                            style={
+                              item.product.imageUrl
+                                ? { backgroundImage: `url(${item.product.imageUrl})` }
+                                : undefined
+                            }
+                            aria-label={item.product.name}
+                          />
+                          <div className="min-w-0 flex-1">
+                            <Link
+                              href={`/store/${item.product.slug}`}
+                              className="font-display text-[18px] leading-[1.3] text-ink hover:underline underline-offset-4 decoration-1"
+                            >
+                              {item.product.name}
+                            </Link>
+                            <div className="mt-1 text-[14px] text-meta">
+                              <span className="capitalize">{item.product.category}</span> ·{" "}
+                              {usd(item.product.priceUsd)} each
+                            </div>
+                            <CartControls itemId={item.id} quantity={item.quantity} />
+                          </div>
+                        </div>
+                      </td>
+                      <td className="mono whitespace-nowrap py-5 text-right text-[15px] text-ink">
+                        {usd(lineTotal)}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+
+            <div className="mt-6">
+              <Link
+                href="/store"
+                className="text-[14px] font-semibold text-accent hover:underline underline-offset-4"
+              >
+                ← Keep shopping
+              </Link>
+            </div>
           </div>
 
-          {/* ── Footer per drawer spec: heavy rule, TOTAL, notes, ink CHECKOUT ── */}
-          <div className="border-t-[3px] border-ink pt-[18px]">
-            <div className="flex items-baseline justify-between">
-              <span className="font-bold text-[18px] uppercase tracking-[.02em] text-ink">Total</span>
-              <span className="font-bold text-[21px] text-ink">{usd(subtotal)}</span>
-            </div>
-            <div className="mt-1.5 text-[16px] uppercase tracking-[.02em] text-meta">
-              Free shipping over $50 · Crypto only — BTC · LN · USDC
-            </div>
-            <ButtonLink href="/checkout" variant="primary" size="lg" full className="mt-3.5">
+          {/* ── Order summary ── */}
+          <aside className="border border-rule bg-card p-6">
+            <h2 className="kicker border-b border-ink pb-2.5 text-meta">Order summary</h2>
+            <dl className="text-[15px]">
+              <div className="flex items-baseline justify-between gap-4 border-b border-rule py-3">
+                <dt className="text-body-2">Items</dt>
+                <dd className="text-ink">{totalUnits}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4 py-3">
+                <dt className="font-semibold text-ink">Total</dt>
+                <dd className="mono text-[18px] font-semibold text-ink">{usd(subtotal)}</dd>
+              </div>
+            </dl>
+            <p className="text-[14px] leading-[1.5] text-meta">
+              Free shipping over $50 · Crypto only: BTC · LN · USDC
+            </p>
+            <ButtonLink href="/checkout" variant="primary" size="lg" full className="mt-5">
               Checkout →
             </ButtonLink>
-            <div className="mt-2.5 text-center text-[14px] text-meta">
+            <p className="mt-4 text-[13px] leading-[1.5] text-meta">
               Ships worldwide · 30-day returns · 100% of profit funds the watchdesk
-            </div>
-          </div>
-
-          <div className="mt-7">
-            <Link href="/store" className="kicker text-meta hover:text-ink">
-              ← Keep shopping
-            </Link>
-          </div>
-        </>
+            </p>
+          </aside>
+        </div>
       )}
     </div>
   );

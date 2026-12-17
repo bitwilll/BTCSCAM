@@ -6,6 +6,7 @@ export function CopyButton({ value, label = "Copy" }: { value: string; label?: s
   const [copied, setCopied] = useState(false);
   return (
     <button
+      type="button"
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(value);
@@ -15,7 +16,9 @@ export function CopyButton({ value, label = "Copy" }: { value: string; label?: s
           /* clipboard blocked */
         }
       }}
-      className="kicker inline-flex items-center gap-1 px-2 py-1 border border-line-strong hover:bg-ink hover:text-paper transition-colors"
+      className={`inline-flex min-h-9 flex-none cursor-pointer items-center gap-1.5 border bg-card px-3.5 py-1.5 text-[14px] font-semibold ${
+        copied ? "border-safe text-safe" : "border-line-strong text-ink hover:border-ink"
+      }`}
     >
       {copied ? "✓ Copied" : label}
     </button>

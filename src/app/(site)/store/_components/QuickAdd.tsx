@@ -12,9 +12,12 @@ export function QuickAdd({ productId }: { productId: string }) {
   return (
     <div>
       {added ? (
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="kicker text-safe">✓ In cart</span>
-          <Link href="/cart" className="kicker text-accent hover:underline underline-offset-4">
+        <div className="flex min-h-9 flex-wrap items-center justify-between gap-2">
+          <span className="text-[14px] font-semibold text-safe">✓ In cart</span>
+          <Link
+            href="/cart"
+            className="text-[14px] font-semibold text-accent hover:underline underline-offset-4"
+          >
             View cart →
           </Link>
         </div>
@@ -30,12 +33,12 @@ export function QuickAdd({ productId }: { productId: string }) {
               else setErr(r.error ?? "Could not add to cart.");
             })
           }
-          className="kicker inline-flex w-full cursor-pointer items-center justify-center border border-ink bg-ink px-[18px] py-[11px] text-paper hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex min-h-9 w-full cursor-pointer items-center justify-center border border-ink bg-transparent px-3.5 py-1.5 text-[14px] font-semibold text-ink hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:opacity-50"
         >
           {pending ? "Adding…" : "Add to cart"}
         </button>
       )}
-      {err && <p className="mt-1.5 text-[14px] font-bold text-danger">{err}</p>}
+      {err && <p className="mt-1.5 text-[14px] text-danger">{err}</p>}
     </div>
   );
 }

@@ -5,8 +5,10 @@ import { useState, useTransition } from "react";
 import { verifyScam } from "@/actions/engagement";
 import { num } from "@/lib/format";
 
-// v4 "COMMUNITY VERDICT": I CAN CONFIRM (green ghost w/ check, wired to verifyScam)
-// + DISPUTE (muted ghost → /report?scam=).
+const BTN =
+  "inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2 text-[15px] font-semibold border hover:no-underline";
+
+// Community verdict: "I can confirm" (wired to verifyScam) and "Dispute" (opens the report form).
 export function VerdictButtons({
   scamId,
   slug,
@@ -25,7 +27,7 @@ export function VerdictButtons({
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex gap-2 flex-wrap">
+      <div className="flex flex-wrap gap-2">
         <button
           onClick={() =>
             start(async () => {
@@ -38,15 +40,15 @@ export function VerdictButtons({
             })
           }
           disabled={pending || verified}
-          className={`inline-flex items-center px-3 py-[7px] font-sans font-bold text-[15px] border cursor-pointer disabled:cursor-not-allowed ${
+          className={`${BTN} cursor-pointer disabled:cursor-not-allowed ${
             verified
               ? "bg-safe text-white border-safe"
-              : "bg-transparent text-safe border-safe hover:bg-safe hover:text-white"
-          } disabled:opacity-80`}
+              : "bg-transparent text-safe border-safe hover:bg-safe hover:text-white disabled:opacity-60"
+          }`}
         >
           <svg
-            width="12"
-            height="12"
+            width="14"
+            height="14"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -54,19 +56,18 @@ export function VerdictButtons({
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
-            className="mr-1.5 -mb-px"
           >
             <path d="M20 6 9 17l-5-5" />
           </svg>
-          I CAN CONFIRM · {num(count)}
+          {verified ? "Confirmed" : "I can confirm"} · {num(count)}
         </button>
         <Link
           href={`/report?scam=${slug}`}
-          className="inline-flex items-center px-3 py-[7px] font-sans font-bold text-[15px] bg-transparent text-meta border border-meta hover:bg-surface-alt hover:no-underline"
+          className={`${BTN} bg-transparent text-body-2 border-rule hover:border-ink hover:text-ink`}
         >
           <svg
-            width="12"
-            height="12"
+            width="14"
+            height="14"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -74,15 +75,14 @@ export function VerdictButtons({
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
-            className="mr-1.5 -mb-px"
           >
             <path d="M18 6 6 18" />
             <path d="m6 6 12 12" />
           </svg>
-          DISPUTE
+          Dispute
         </Link>
       </div>
-      {err && <span className="mono text-[12px] text-danger">{err}</span>}
+      {err && <span className="text-[14px] text-danger">{err}</span>}
     </div>
   );
 }

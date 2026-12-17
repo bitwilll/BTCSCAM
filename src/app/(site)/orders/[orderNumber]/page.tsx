@@ -3,10 +3,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { getSession } from "@/lib/auth";
-import { Tag, ButtonLink, Kicker, SectionHeader } from "@/components/ui";
+import { Tag, ButtonLink, PageHeader, SectionHeader } from "@/components/ui";
 import { CryptoPay } from "@/components/crypto/CryptoPay";
 import { CopyButton } from "@/components/crypto/CopyButton";
-import { usd, byline, dateline } from "@/lib/format";
+import { usd } from "@/lib/format";
 import { TxHashForm } from "./_components/TxHashForm";
 
 export const dynamic = "force-dynamic";
@@ -27,10 +27,21 @@ const STATUS_HINT: Record<string, string> = {
   pending_payment: "Waiting for your crypto payment.",
   paid: "Payment confirmed on-chain. Preparing your order.",
   processing: "Your order is being packed.",
-  shipped: "On its way — track it with the number below.",
+  shipped: "On its way. Track it with the number below.",
   delivered: "Delivered. Thanks for funding the watch.",
   cancelled: "This order was cancelled.",
 };
+
+const shortDate = (d: Date | string) =>
+  new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+
+const longDate = (d: Date | string) =>
+  new Date(d).toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
 
 export async function generateMetadata({
   params,
@@ -62,41 +73,41 @@ export default async function OrderDetailPage({
   const timeline = (Array.isArray(order.timeline) ? order.timeline : []) as TimelineEntry[];
   const orderedTimeline = [...timeline].reverse();
 
+  const crumbs = [{ label: "Orders", href: "/orders" }, { label: order.orderNumber }];
+  const statusTag = (
+    <Tag tone={STATUS_TONE[order.status] ?? "outline"}>{order.status.replace(/_/g, " ")}</Tag>
+  );
+
   // ── Non-owner: minimal read-only status view ──
   if (!isOwner) {
     return (
-      <div className="mx-auto max-w-[720px] px-6 py-10 fade-up">
-        <header className="mb-8 border-b border-ink pb-6">
-          <Kicker color="muted">Order</Kicker>
-          <h1
-            className="mono mt-2 font-bold text-ink"
-            style={{ fontSize: "clamp(28px,4vw,40px)", lineHeight: 1.05 }}
-          >
-            {order.orderNumber}
-          </h1>
-        </header>
-        <div className="mb-6 flex flex-wrap items-center gap-3">
-          <Tag tone={STATUS_TONE[order.status] ?? "outline"}>{order.status.replace(/_/g, " ")}</Tag>
-          <span className="text-[14px] uppercase tracking-[.02em] text-meta">
-            {STATUS_HINT[order.status] ?? ""}
-          </span>
-        </div>
+      <div className="page py-10 lg:py-14 fade-up">
+        <PageHeader
+          crumbs={crumbs}
+          kicker="Order"
+          title={`Order ${order.orderNumber}`}
+          lede={STATUS_HINT[order.status] ?? undefined}
+          aside={statusTag}
+        />
 
-        <Timeline entries={orderedTimeline} />
+        <div className="max-w-[720px]">
+          <SectionHeader title="Status timeline" />
+          <Timeline entries={orderedTimeline} />
 
-        <div className="mt-8 border border-rule bg-surface-dim p-6">
-          <p className="text-[16px] leading-[1.55] text-body-2">
-            You&apos;re viewing a limited status page. Log in as the account that placed this order to
-            see items, shipping and payment details — or look it up with your email on the tracking
-            page.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <ButtonLink href={`/login?next=/orders/${order.orderNumber}`} variant="primary" size="sm">
-              Log in
-            </ButtonLink>
-            <ButtonLink href={`/track?order=${order.orderNumber}`} variant="ghost" size="sm">
-              Track by email
-            </ButtonLink>
+          <div className="mt-10 border border-rule bg-card p-6">
+            <p className="text-[16px] leading-[1.55] text-body-2">
+              You&apos;re viewing a limited status page. Log in as the account that placed this order
+              to see items, shipping and payment details, or look it up with your email on the
+              tracking page.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <ButtonLink href={`/login?next=/orders/${order.orderNumber}`} variant="primary" size="md">
+                Log in
+              </ButtonLink>
+              <ButtonLink href={`/track?order=${order.orderNumber}`} variant="ghost" size="md">
+                Track by email
+              </ButtonLink>
+            </div>
           </div>
         </div>
       </div>
@@ -108,44 +119,31 @@ export default async function OrderDetailPage({
   const isPending = order.status === "pending_payment";
 
   return (
-    <div className="mx-auto max-w-[1140px] px-6 py-10 fade-up">
-      <nav className="mb-6 kicker text-meta">
-        <Link href="/orders" className="hover:text-ink">
-          Your orders
-        </Link>{" "}
-        <span className="text-faint">/</span> <span className="mono">{order.orderNumber}</span>
-      </nav>
-
-      <header className="mb-8 border-b border-ink pb-6">
-        <Kicker color="muted">Order</Kicker>
-        <div className="mt-2 flex flex-wrap items-center gap-4">
-          <h1
-            className="mono font-bold text-ink"
-            style={{ fontSize: "clamp(28px,4vw,40px)", lineHeight: 1.05 }}
-          >
-            {order.orderNumber}
-          </h1>
-          <Tag tone={STATUS_TONE[order.status] ?? "outline"}>{order.status.replace(/_/g, " ")}</Tag>
-        </div>
-        <p className="mt-3 text-[14px] uppercase tracking-[.02em] text-meta">
-          Placed {byline(order.createdAt)} · {STATUS_HINT[order.status] ?? ""}
-        </p>
+    <div className="page py-10 lg:py-14 fade-up">
+      <PageHeader
+        crumbs={crumbs}
+        kicker="Order"
+        title={`Order ${order.orderNumber}`}
+        lede={`Placed ${shortDate(order.createdAt)}. ${STATUS_HINT[order.status] ?? ""}`}
+        aside={statusTag}
+      >
         {isPending && (
-          <div className="mt-4 inline-flex items-center gap-2 border border-safe px-[18px] py-3.5 font-bold text-[16px] uppercase tracking-[.02em] text-safe">
-            ✓ Order placed — confirmation in your desk
-          </div>
+          <p className="inline-flex items-center gap-2 border border-safe px-4 py-3 text-[15px] font-semibold text-safe">
+            ✓ Order placed. Confirmation is in your desk.
+          </p>
         )}
-      </header>
+      </PageHeader>
 
-      <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
-        <div className="space-y-10">
+      <div className="grid gap-x-12 gap-y-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:items-start">
+        <div className="flex min-w-0 flex-col gap-14">
           {/* ── Payment instructions ── */}
           {isPending && (
             <section>
               <SectionHeader title="Complete your payment" />
-              <p className="mb-4 text-[16px] leading-[1.55] text-body-2">
-                Send exactly <strong className="text-ink">{usd(order.totalUsd)}</strong> worth of{" "}
-                <strong className="text-ink">{order.cryptoMethod}</strong> to the address below.
+              <p className="mb-5 max-w-[720px] text-[16px] leading-[1.6] text-body-2">
+                Send exactly <strong className="font-semibold text-ink">{usd(order.totalUsd)}</strong>{" "}
+                worth of <strong className="font-semibold text-ink">{order.cryptoMethod}</strong> to
+                the address below.
                 {order.cryptoNetwork ? ` Network: ${order.cryptoNetwork}.` : ""} Then record your
                 transaction hash so we can confirm it.
               </p>
@@ -159,12 +157,14 @@ export default async function OrderDetailPage({
               )}
 
               {order.cryptoAddress && (
-                <div className="mt-3 flex flex-wrap items-center gap-3 border border-ink bg-surface-dim p-3.5">
-                  <span className="text-[14px] uppercase tracking-[.02em] text-meta">
-                    Send-to address
-                  </span>
-                  <code className="mono break-all text-[13px] text-ink">{order.cryptoAddress}</code>
-                  <CopyButton value={order.cryptoAddress} label="Copy" />
+                <div className="mt-4 border border-rule bg-surface-dim p-4">
+                  <div className="kicker text-meta">Send-to address for this order</div>
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+                    <code className="mono min-w-0 break-all text-[15px] leading-[1.5] text-ink">
+                      {order.cryptoAddress}
+                    </code>
+                    <CopyButton value={order.cryptoAddress} label="Copy address" />
+                  </div>
                 </div>
               )}
 
@@ -176,42 +176,64 @@ export default async function OrderDetailPage({
 
           {/* ── Tracking ── */}
           {order.status === "shipped" && order.trackingNumber && (
-            <section className="border border-ink p-5">
-              <div className="eyebrow mb-1">Shipment tracking</div>
-              <div className="mono font-bold text-[24px] text-ink">{order.trackingNumber}</div>
+            <section className="border border-rule bg-card p-6">
+              <div className="kicker text-meta">Shipment tracking</div>
+              <div className="mono mt-2 break-all text-[20px] font-semibold text-ink">
+                {order.trackingNumber}
+              </div>
               {order.trackingCarrier && (
-                <div className="mt-1 text-[14px] uppercase tracking-[.02em] text-meta">
-                  Carrier: {order.trackingCarrier}
-                </div>
+                <div className="mt-1.5 text-[14px] text-meta">Carrier: {order.trackingCarrier}</div>
               )}
             </section>
           )}
 
           {/* ── Items ── */}
           <section>
-            <SectionHeader title="Items" />
-            <ul>
-              {order.items.map((item) => (
-                <li
-                  key={item.id}
-                  className="flex items-center justify-between gap-4 border-b border-rule py-3.5 last:border-b-0"
-                >
-                  <div className="min-w-0">
-                    <div className="font-bold text-[16px] leading-tight text-ink">{item.name}</div>
-                    <div className="mt-0.5 text-[14px] uppercase tracking-[.02em] text-meta">
-                      {usd(item.priceUsd)} × {item.quantity}
-                    </div>
-                  </div>
-                  <span className="whitespace-nowrap font-bold text-[16px] text-ink">
-                    {usd(item.priceUsd * item.quantity)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <div className="flex items-baseline justify-between border-t-[3px] border-ink pt-3.5">
-              <span className="font-bold text-[18px] uppercase tracking-[.02em] text-ink">Total</span>
-              <span className="font-bold text-[21px] text-ink">{usd(order.totalUsd)}</span>
-            </div>
+            <SectionHeader title="Items" className="!mb-0" />
+            <table className="w-full border-collapse text-left text-[15px]">
+              <thead>
+                <tr className="border-b border-rule">
+                  <th scope="col" className="kicker py-2.5 font-semibold text-meta">
+                    Item
+                  </th>
+                  <th scope="col" className="kicker py-2.5 text-right font-semibold text-meta max-sm:hidden">
+                    Price
+                  </th>
+                  <th scope="col" className="kicker py-2.5 pl-4 text-right font-semibold text-meta">
+                    Qty
+                  </th>
+                  <th scope="col" className="kicker py-2.5 pl-4 text-right font-semibold text-meta">
+                    Total
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {order.items.map((item) => (
+                  <tr key={item.id} className="border-b border-rule">
+                    <td className="py-3.5 pr-4 font-semibold text-ink">{item.name}</td>
+                    <td className="mono whitespace-nowrap py-3.5 text-right text-body-2 max-sm:hidden">
+                      {usd(item.priceUsd)}
+                    </td>
+                    <td className="py-3.5 pl-4 text-right text-body-2">{item.quantity}</td>
+                    <td className="mono whitespace-nowrap py-3.5 pl-4 text-right text-ink">
+                      {usd(item.priceUsd * item.quantity)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row" className="py-3.5 text-left font-semibold text-ink">
+                    Total
+                  </th>
+                  <td className="max-sm:hidden" />
+                  <td />
+                  <td className="mono whitespace-nowrap py-3.5 pl-4 text-right text-[18px] font-semibold text-ink">
+                    {usd(order.totalUsd)}
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
           </section>
 
           {/* ── Status timeline ── */}
@@ -221,44 +243,49 @@ export default async function OrderDetailPage({
           </section>
         </div>
 
-        {/* ── Sidebar ── */}
-        <aside className="space-y-6">
-          <div className="border border-rule bg-surface-dim p-5">
-            <div className="eyebrow mb-2">Shipping to</div>
-            <div className="text-[16px] leading-[1.55] text-ink">
-              {shipping.name && <div className="font-bold">{shipping.name}</div>}
-              {shipping.address && <div>{shipping.address}</div>}
-              <div>{[shipping.city, shipping.zip].filter(Boolean).join(", ")}</div>
-              {shipping.country && <div>{shipping.country}</div>}
-            </div>
-            <div className="mt-3 break-all text-[14px] uppercase tracking-[.02em] text-meta">
-              {order.email}
-            </div>
-          </div>
-
-          <div className="border border-rule bg-surface-dim p-5">
-            <div className="eyebrow mb-2">Payment</div>
-            <div className="flex items-center justify-between text-[16px] text-body-2">
-              <span>Method</span>
-              <span className="font-bold text-ink">{order.cryptoMethod ?? "—"}</span>
-            </div>
-            <div className="mt-1.5 flex items-center justify-between text-[16px] text-body-2">
-              <span>Subtotal</span>
-              <span className="font-bold text-ink">{usd(order.subtotalUsd)}</span>
-            </div>
-            <div className="mt-1.5 flex items-center justify-between text-[16px] text-body-2">
-              <span>Total</span>
-              <span className="font-bold text-ink">{usd(order.totalUsd)}</span>
-            </div>
+        {/* ── Summary ── */}
+        <aside className="flex flex-col gap-6">
+          <div className="border border-rule bg-card p-6">
+            <h2 className="kicker border-b border-ink pb-2.5 text-meta">Order summary</h2>
+            <dl className="text-[15px]">
+              <div className="flex items-baseline justify-between gap-4 border-b border-rule py-3">
+                <dt className="text-body-2">Method</dt>
+                <dd className="font-semibold text-ink">{order.cryptoMethod ?? "—"}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4 border-b border-rule py-3">
+                <dt className="text-body-2">Subtotal</dt>
+                <dd className="mono text-ink">{usd(order.subtotalUsd)}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4 py-3">
+                <dt className="font-semibold text-ink">Total</dt>
+                <dd className="mono text-[18px] font-semibold text-ink">{usd(order.totalUsd)}</dd>
+              </div>
+            </dl>
             {order.txHash && (
-              <div className="mt-3 border-t border-rule pt-3">
-                <div className="eyebrow mb-1">Transaction hash</div>
-                <code className="mono break-all text-[12px] text-ink">{order.txHash}</code>
+              <div className="border-t border-rule pt-4">
+                <div className="kicker text-meta">Transaction hash</div>
+                <code className="mono mt-1.5 block break-all text-[13px] leading-[1.5] text-ink">
+                  {order.txHash}
+                </code>
               </div>
             )}
           </div>
 
-          <Link href="/orders" className="kicker inline-block text-meta hover:text-ink">
+          <div className="border border-rule bg-card p-6">
+            <h2 className="kicker border-b border-ink pb-2.5 text-meta">Shipping to</h2>
+            <div className="mt-4 text-[15px] leading-[1.6] text-body-2">
+              {shipping.name && <div className="font-semibold text-ink">{shipping.name}</div>}
+              {shipping.address && <div>{shipping.address}</div>}
+              <div>{[shipping.city, shipping.zip].filter(Boolean).join(", ")}</div>
+              {shipping.country && <div>{shipping.country}</div>}
+            </div>
+            <div className="mt-3 break-all text-[14px] text-meta">{order.email}</div>
+          </div>
+
+          <Link
+            href="/orders"
+            className="text-[14px] font-semibold text-accent hover:underline underline-offset-4"
+          >
             ← All orders
           </Link>
         </aside>
@@ -267,31 +294,29 @@ export default async function OrderDetailPage({
   );
 }
 
-// v4: bordered status rows with Tags (current row ink-ruled on dim surface)
+// Status history, newest first. The current status sits on a quiet band.
 function Timeline({ entries }: { entries: TimelineEntry[] }) {
   if (entries.length === 0) {
     return <p className="text-[16px] text-meta">No status updates yet.</p>;
   }
   return (
-    <div className="grid gap-2">
+    <ol className="border border-rule bg-card">
       {entries.map((e, i) => (
-        <div
+        <li
           key={i}
-          className={`flex flex-wrap items-baseline gap-x-3 gap-y-1.5 border p-3.5 ${
-            i === 0 ? "border-ink bg-surface-dim" : "border-rule"
+          className={`flex flex-wrap items-baseline gap-x-3 gap-y-1.5 border-b border-rule px-4 py-3.5 last:border-b-0 ${
+            i === 0 ? "bg-surface-dim" : ""
           }`}
         >
           <Tag tone={STATUS_TONE[e.status] ?? "outline"}>{e.status.replace(/_/g, " ")}</Tag>
-          {e.at && (
-            <span className="text-[14px] uppercase tracking-[.02em] text-meta">{dateline(e.at)}</span>
-          )}
+          {e.at && <span className="text-[13px] text-meta">{longDate(e.at)}</span>}
           {e.note && (
-            <span className="w-full break-words text-[16px] leading-[1.5] text-body-2 sm:w-auto sm:flex-1">
+            <span className="w-full break-words text-[15px] leading-[1.5] text-body-2 sm:w-auto sm:flex-1">
               {e.note}
             </span>
           )}
-        </div>
+        </li>
       ))}
-    </div>
+    </ol>
   );
 }

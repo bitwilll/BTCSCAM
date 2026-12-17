@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageHeader } from "@/components/ui";
 import { WalletTestForm } from "./_components/WalletTestForm";
 
 export const dynamic = "force-dynamic";
@@ -9,9 +10,9 @@ export const metadata = {
 };
 
 const BULLETS = [
-  "Checks first/last characters against every linked wallet across all tracked entries.",
-  "Lookalike in your history? That's address poisoning — read the field guide.",
-  "Flagged address in the wild? File a sighting — it sharpens the cluster for everyone.",
+  "The address is compared with every wallet linked to a tracked entry in the scam database.",
+  "A lookalike address in your history? That is address poisoning.",
+  "Seen a flagged address in the wild? File a sighting: it sharpens the record for everyone.",
 ];
 
 export default async function WalletTestPage({
@@ -21,39 +22,39 @@ export default async function WalletTestPage({
 }) {
   const sp = await searchParams;
   return (
-    <div className="max-w-[900px] mx-auto px-6 pt-9 fade-up">
-      <div className="kicker text-meta">Wallet Test · Check Before You Send</div>
-      <h1
-        className="font-display mt-2"
-        style={{ fontSize: "clamp(32px,4.5vw,52px)", lineHeight: 1.1 }}
-      >
-        Test any wallet address.
-      </h1>
-      <p className="mt-3 text-[18px] leading-[1.65] text-body-2 max-w-[62ch]">
-        Paste an address before you send. We match it against every wallet cluster linked to the
-        scam database — one second, free, no signup.
-      </p>
+    <div className="page py-10 lg:py-14 fade-up">
+      <PageHeader
+        kicker="Check before you send"
+        title="Test any wallet address"
+        lede="Paste an address before you send. We match it against every wallet linked to the scam database. One second, free, no signup."
+      />
 
-      <WalletTestForm initialQuery={sp.q ?? ""} />
+      <div className="grid gap-x-12 gap-y-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div className="min-w-0">
+          <WalletTestForm initialQuery={sp.q ?? ""} />
 
-      <p className="mt-5 text-[16px] leading-[1.6] text-body-2">
-        Checking a website instead of a wallet address?{" "}
-        <Link href="/official-wallet-sites" className="font-bold text-accent underline underline-offset-4">
-          See the official address for every major wallet
-        </Link>
-        .
-      </p>
+          <p className="mt-8 border-t border-rule pt-5 text-[16px] leading-[1.6] text-body-2">
+            Checking a website instead of a wallet address?{" "}
+            <Link href="/official-wallet-sites" className="link">
+              See the official address for every major wallet
+            </Link>
+            .
+          </p>
+        </div>
 
-      <div
-        className="mt-7 border-t border-ink pt-4 grid gap-3.5"
-        style={{ gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))" }}
-      >
-        {BULLETS.map((b, i) => (
-          <div key={i} className="flex gap-2.5 text-[16px] leading-[1.5]">
-            <span className="flex-none w-1.5 h-1.5 bg-brand mt-[7px]" aria-hidden="true" />
-            <span>{b}</span>
+        <aside className="min-w-0">
+          <div className="border border-rule bg-card p-6">
+            <h2 className="kicker text-accent">How the check works</h2>
+            <ul className="mt-4 flex flex-col gap-3.5">
+              {BULLETS.map((b, i) => (
+                <li key={i} className="flex gap-3 text-[15px] leading-[1.55] text-body-2">
+                  <span className="mt-[9px] h-1.5 w-1.5 flex-none bg-brand" aria-hidden="true" />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        ))}
+        </aside>
       </div>
     </div>
   );

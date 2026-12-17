@@ -7,6 +7,12 @@ import { Button } from "@/components/ui";
 
 type Method = { method: string; label: string; network: string };
 
+const LEGEND = "mb-5 w-full border-b border-ink pb-2.5 font-display text-[22px] text-ink";
+const LABEL = "block text-[14px] font-medium text-ink mb-1.5";
+const INPUT =
+  "w-full h-12 px-3.5 border border-line-strong bg-card text-[16px] text-ink outline-none focus:border-ink";
+const HELP = "block text-[13px] text-meta mt-1.5";
+
 export function CheckoutForm({
   defaultEmail,
   methods = CRYPTO_METHODS,
@@ -17,11 +23,9 @@ export function CheckoutForm({
   const [state, action, pending] = useActionState<CheckoutState, FormData>(placeOrder, null);
 
   return (
-    <form action={action} className="space-y-6">
-      <fieldset className="space-y-4">
-        <legend className="mb-4 w-full border-b border-ink pb-2.5 kicker text-ink">
-          Shipping details
-        </legend>
+    <form action={action}>
+      <fieldset className="space-y-5">
+        <legend className={LEGEND}>Shipping details</legend>
         <Field label="Full name" name="name" autoComplete="name" />
         <Field
           label="Email"
@@ -32,24 +36,22 @@ export function CheckoutForm({
           hint="We send order updates and payment confirmation here."
         />
         <Field label="Street address" name="address" autoComplete="street-address" />
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2">
           <Field label="City" name="city" autoComplete="address-level2" />
           <Field label="Postal / ZIP code" name="zip" autoComplete="postal-code" />
         </div>
         <Field label="Country" name="country" autoComplete="country-name" />
       </fieldset>
 
-      <fieldset>
-        <legend className="mb-4 w-full border-b border-ink pb-2.5 kicker text-ink">
-          Payment method
-        </legend>
+      <fieldset className="mt-12">
+        <legend className={LEGEND}>Payment method</legend>
         <label className="block">
-          <span className="kicker mb-1.5 block text-ink">Pay with</span>
+          <span className={LABEL}>Pay with</span>
           <select
             name="cryptoMethod"
             defaultValue={methods[0]?.method}
             required
-            className="w-full border border-ink bg-paper px-3.5 py-2.5 text-[16px] text-ink focus:outline-none"
+            className={INPUT}
           >
             {methods.map((m) => (
               <option key={m.method} value={m.method}>
@@ -57,20 +59,22 @@ export function CheckoutForm({
               </option>
             ))}
           </select>
-          <span className="mt-1.5 block text-[14px] text-meta">
+          <span className={HELP}>
             You&apos;ll get the exact wallet address and QR code on the next screen.
           </span>
         </label>
       </fieldset>
 
-      {state?.error && <p className="text-[14px] font-bold text-danger">{state.error}</p>}
+      {state?.error && <p className="mt-6 text-[14px] text-danger">{state.error}</p>}
 
-      <Button type="submit" variant="primary" size="lg" full disabled={pending}>
-        {pending ? "Placing order…" : "Place order & get payment address"}
-      </Button>
-      <p className="text-center text-[14px] text-meta">
-        No charge is taken now · You send crypto after the order is created
-      </p>
+      <div className="mt-8">
+        <Button type="submit" variant="primary" size="lg" full disabled={pending}>
+          {pending ? "Placing order…" : "Place order and get payment address"}
+        </Button>
+        <p className="mt-3 text-center text-[13px] text-meta">
+          No charge is taken now · You send crypto after the order is created
+        </p>
+      </div>
     </form>
   );
 }
@@ -92,16 +96,16 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="kicker mb-1.5 block text-ink">{label}</span>
+      <span className={LABEL}>{label}</span>
       <input
         name={name}
         type={type}
         autoComplete={autoComplete}
         defaultValue={defaultValue}
         required
-        className="w-full border border-ink bg-paper px-3.5 py-2.5 text-[16px] text-ink focus:outline-none"
+        className={INPUT}
       />
-      {hint && <span className="mt-1.5 block text-[14px] text-meta">{hint}</span>}
+      {hint && <span className={HELP}>{hint}</span>}
     </label>
   );
 }

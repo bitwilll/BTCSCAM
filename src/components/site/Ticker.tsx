@@ -20,11 +20,11 @@ function TickerContent({ prices, alerts }: { prices: Price[]; alerts: AlertItem[
     nodes.push(
       <div
         key={`p-${i}`}
-        className="flex items-center gap-2.5 px-[22px] py-[9px] border-r border-dark-line whitespace-nowrap"
+        className="flex items-center gap-2.5 px-5 py-[7px] border-r border-dark-line whitespace-nowrap"
       >
-        <span className="mono font-semibold text-[14px] text-faint">{p.symbol}</span>
-        <span className="mono font-medium text-[14px] text-paper">{fmtPrice(p.priceUsd)}</span>
-        <span className={`mono font-semibold text-[14px] ${up ? "text-up" : "text-down"}`}>
+        <span className="mono font-semibold text-[13px] text-faint">{p.symbol}</span>
+        <span className="mono font-medium text-[13px] text-paper">{fmtPrice(p.priceUsd)}</span>
+        <span className={`mono font-semibold text-[13px] ${up ? "text-up" : "text-down"}`}>
           {up ? "+" : "−"}
           {Math.abs(p.changePct).toFixed(2)}%
         </span>
@@ -35,10 +35,10 @@ function TickerContent({ prices, alerts }: { prices: Price[]; alerts: AlertItem[
       nodes.push(
         <div
           key={`a-${i}`}
-          className="flex items-center gap-2.5 px-[22px] py-[9px] border-r border-dark-line whitespace-nowrap text-[14px]"
+          className="flex items-center gap-2.5 px-5 py-[7px] border-r border-dark-line whitespace-nowrap text-[13px]"
         >
-          <span className="bg-danger text-white px-[9px] py-[2px] tracking-[.05em]">
-            SCAM ALERT
+          <span className="bg-danger text-white px-2 py-[2px] text-[11px] font-bold uppercase tracking-[.08em]">
+            Alert
           </span>
           <Link href="/alerts" tabIndex={-1} className="text-paper hover:underline underline-offset-[3px]">
             {a.title}
@@ -65,7 +65,7 @@ export async function Ticker() {
   const alertData: AlertItem[] = alerts.map((a) => ({ title: a.title }));
 
   return (
-    <div className="bg-dark text-ticker border-b border-ink flex items-stretch overflow-hidden">
+    <div className="bg-dark text-ticker flex items-stretch overflow-hidden" aria-label="Market prices and active alerts">
       <div className="overflow-hidden flex-1">
         <div className="ticker-track">
           <TickerContent prices={priceData} alerts={alertData} />

@@ -1,9 +1,10 @@
 "use client";
 
 import { useActionState, Suspense } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { loginAction, type AuthState } from "@/actions/auth";
-import { Container, Button, ButtonLink } from "@/components/ui";
+import { Button } from "@/components/ui";
 import { PasskeyLogin } from "@/components/auth/PasskeyLogin";
 
 function LoginForm() {
@@ -13,49 +14,54 @@ function LoginForm() {
   const justReset = params.get("reset") === "1";
 
   return (
-    <Container className="py-16 max-w-md fade-up">
-      <div className="border border-ink bg-paper p-8">
-        <div className="kicker text-meta">Member access</div>
-        <h1 className="mt-2 font-display text-[32px] leading-[1.15] text-ink">Log in</h1>
-        <p className="mt-2 text-[14px] text-meta uppercase tracking-[.05em]">
-          Community-verified scam intelligence
-        </p>
-        {justReset && (
-          <p role="status" className="mt-5 border-l-2 border-safe pl-3 text-[16px] font-bold text-safe">
-            Password changed. Log in with your new password.
-          </p>
-        )}
-        <form action={action} className="mt-6 space-y-4">
-          <input type="hidden" name="next" value={next} />
-          <Field label="Email or username" name="identifier" type="text" autoComplete="username" />
-          <Field label="Password" name="password" type="password" autoComplete="current-password" />
-          {state?.error && (
-            <p role="alert" className="text-[14px] font-bold text-danger">
-              {state.error}
+    <div className="page py-14 lg:py-20 fade-up">
+      <div className="mx-auto max-w-[440px]">
+        <div className="border border-rule bg-card p-7 sm:p-9">
+          <div className="kicker text-accent">Member access</div>
+          <h1 className="mt-2 font-display text-[30px] text-ink">Log in</h1>
+          {justReset && (
+            <p
+              role="status"
+              className="mt-5 border border-rule bg-safe-soft px-3.5 py-3 text-[15px] leading-[1.5] text-safe-deep"
+            >
+              Password changed. Log in with your new password.
             </p>
           )}
-          <Button type="submit" variant="primary" size="lg" full disabled={pending}>
-            {pending ? "Signing in…" : "Log in"}
-          </Button>
-        </form>
-        <p className="mt-3 text-[14px] leading-[1.5] text-meta">
-          Forgot your password?{" "}
-          <a
-            href="mailto:community@btcscam.com?subject=Password%20reset"
-            className="text-accent underline underline-offset-4 hover:text-ink"
-          >
-            Email community@btcscam.com
-          </a>
-        </p>
-        <PasskeyLogin next={next} />
-        <div className="mt-6 border-t border-rule pt-5">
-          <p className="text-[14px] text-meta uppercase tracking-[.05em]">No account yet?</p>
-          <ButtonLink href="/register" variant="ghost" size="md" full className="mt-2.5">
-            Join the watch
-          </ButtonLink>
+          <form action={action} className="mt-6 space-y-5">
+            <input type="hidden" name="next" value={next} />
+            <Field label="Email or username" name="identifier" type="text" autoComplete="username" />
+            <Field label="Password" name="password" type="password" autoComplete="current-password" />
+            {state?.error && (
+              <p role="alert" className="text-[14px] leading-[1.5] text-danger">
+                {state.error}
+              </p>
+            )}
+            <Button type="submit" variant="primary" size="lg" full disabled={pending}>
+              {pending ? "Signing in…" : "Log in"}
+            </Button>
+          </form>
+          <PasskeyLogin next={next} />
+          <div className="mt-7 space-y-2 border-t border-rule pt-5 text-[14px] leading-[1.5] text-meta">
+            <p>
+              Forgot your password?{" "}
+              <a
+                href="mailto:community@btcscam.com?subject=Password%20reset"
+                className="font-semibold text-accent hover:underline underline-offset-4"
+              >
+                Email community@btcscam.com
+              </a>
+            </p>
+            <p>
+              No account yet?{" "}
+              <Link href="/register" className="font-semibold text-accent hover:underline underline-offset-4">
+                Join the watch
+              </Link>
+            </p>
+          </div>
         </div>
+        <p className="mt-5 text-center text-[13px] text-meta">Community-verified scam intelligence</p>
       </div>
-    </Container>
+    </div>
   );
 }
 
@@ -74,15 +80,15 @@ export function Field({
 }) {
   return (
     <label className="block">
-      <span className="kicker block mb-2">{label}</span>
+      <span className="mb-1.5 block text-[14px] font-medium text-ink">{label}</span>
       <input
         name={name}
         type={type}
         autoComplete={autoComplete}
         required
-        className="w-full border border-ink bg-paper px-3.5 py-3 text-[16px] font-sans focus:outline-none focus:bg-card"
+        className="w-full h-12 px-3.5 border border-line-strong bg-card text-[16px] text-ink outline-none focus:border-ink"
       />
-      {hint && <span className="mt-1.5 block text-[14px] text-meta">{hint}</span>}
+      {hint && <span className="mt-1.5 block text-[13px] text-meta">{hint}</span>}
     </label>
   );
 }

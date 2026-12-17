@@ -7,11 +7,14 @@
    Faces: Fraunces 600 (headlines/titles ONLY) · Geist (all UI/body)
           · IBM Plex Mono (addresses/txids/prices ONLY)
    Type scale: 14 16 18 21 24 32 40 + page clamp(32,4.5vw,52) + hero clamp(40,5.5vw,72)
-   Brand orange = logo/brand marks ONLY — never buttons. CTAs are ink.
+   Brand orange is Bitcoin's colour and the site's signature: the wordmark, the rule under
+   every section title, the marker on page labels, the active menu, and the `brand` button
+   (the header's Report button and the one action on a dark band). Orange always carries
+   dark text. Everyday buttons stay ink; links use the darker --accent-link.
 ──────────────────────────────────────────────────────────────────────────── */
 /* The light values are also re-declared on every area whose colours are fixed in both
    themes, so those areas look exactly the same in dark mode as they do in light:
-     .bg-dark   near-black panels: the ticker, the hero, stat blocks, the staff rail
+     .bg-dark   near-black panels: the ticker, the footer, stat and newsletter blocks
      .on-dark   light text laid over a photo, or over a dark panel from outside it
      .bg-brand  orange fills, which carry dark text
    Everything inside them resolves ink, paper and the rest to the values below. */
@@ -153,6 +156,10 @@
   --background-color-safe-deep: var(--safe-fill-deep);
   --background-color-btc-dark: var(--link-fill);
 
+  /* One content width for every page; reading columns stay narrower. */
+  --container-page: 75rem;
+  --container-read: 45rem;
+
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-geist), system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
@@ -225,12 +232,13 @@ button:active {
   text-transform: none;
 }
 
-/* 700 14px Geist all-caps label — the v4 "kicker" */
+/* Small all-caps label. The only place capitals are used; everything else is sentence case. */
 .kicker {
   font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: 0.05em;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
@@ -240,9 +248,10 @@ button:active {
 
 .eyebrow {
   font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: 14px;
-  letter-spacing: 0.05em;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--text-meta);
 }
@@ -444,46 +453,60 @@ button:active {
   scrollbar-width: none;
 }
 
-/* ── homepage hero (NewsCarousel) ───────────────────────────────────────
-   Desktop: cover art fills the slide behind the copy, under a bottom-up scrim.
-   Phone: the copy would land on top of the artwork, so the art becomes a full
-   16:9 strip across the top and the copy sits on solid ink beneath it. */
-.hero {
-  min-height: calc(100vh - 220px);
+/* ── layout helpers ───────────────────────────────────────────────────── */
+/* Full-width band with the standard page gutter inside. */
+.page {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: 20px;
 }
-.hero-art,
-.hero-scrim {
-  position: absolute;
-  inset: 0;
-}
-.hero-art {
-  background-size: cover;
-  background-position: center;
-}
-.hero-scrim {
-  background: linear-gradient(to top, rgba(10, 10, 8, 0.88) 0%, rgba(10, 10, 8, 0.45) 44%, rgba(10, 10, 8, 0.06) 100%);
-}
-.hero-arrow {
-  top: 50%;
-}
-@media (max-width: 639px) {
-  .hero {
-    min-height: calc(56.25vw + 440px);
+@media (min-width: 640px) {
+  .page {
+    padding-inline: 32px;
   }
-  .hero-art {
-    bottom: auto;
-    height: 56.25vw;
+}
+
+/* Sticky header: paper with a hairline, slightly translucent over content. */
+.site-header {
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+}
+
+/* Links that read as links inside running text. */
+.link {
+  color: var(--accent-link);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Home hero: the orange bar that fills while a story is on screen (NewsCarousel). With
+   reduced motion the animation is off and the bar simply sits full. */
+@keyframes heroProgress {
+  from {
+    transform: scaleX(0);
   }
-  .hero-scrim {
-    background: linear-gradient(
-      to bottom,
-      rgba(10, 10, 8, 0) 0,
-      rgba(10, 10, 8, 0) calc(56.25vw - 96px),
-      #0b0b09 56.25vw,
-      #0b0b09 100%
-    );
+  to {
+    transform: scaleX(1);
   }
-  .hero-arrow {
-    top: 28.125vw;
-  }
+}
+.hero-progress {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+  transform-origin: left;
+  animation: heroProgress linear forwards;
+}
+
+/* Image that zooms a touch when its card is hovered. */
+.zoom-img {
+  transition: transform 0.5s ease;
+}
+.group:hover .zoom-img {
+  transform: scale(1.03);
 }

@@ -4,8 +4,12 @@ import { useActionState } from "react";
 import { updateProfile, type ProfileState } from "@/actions/account";
 import { Button } from "@/components/ui";
 
+const LABEL = "mb-1.5 block text-[14px] font-medium text-ink";
+const HELP = "mt-1.5 block text-[13px] text-meta";
 const INPUT =
-  "w-full border border-ink bg-paper px-3.5 py-3 text-[16px] font-sans focus:outline-none focus:bg-card";
+  "w-full h-12 px-3.5 border border-line-strong bg-card text-[16px] text-ink outline-none focus:border-ink";
+const TEXTAREA =
+  "w-full px-3.5 py-3 border border-line-strong bg-card text-[16px] leading-[1.6] text-ink outline-none focus:border-ink resize-y";
 
 export function ProfileForm({
   displayName,
@@ -23,7 +27,7 @@ export function ProfileForm({
   return (
     <form action={action} className="space-y-5">
       <label className="block">
-        <span className="kicker block mb-2">Display name</span>
+        <span className={LABEL}>Display name</span>
         <input
           name="displayName"
           type="text"
@@ -34,13 +38,13 @@ export function ProfileForm({
           autoComplete="name"
           className={INPUT}
         />
-        <span className="mt-1.5 block text-[14px] text-meta">
+        <span className={HELP}>
           Shown on your bylines, threads and reports. 2–48 characters.
         </span>
       </label>
 
       <label className="block">
-        <span className="kicker block mb-2">Byline title</span>
+        <span className={LABEL}>Byline title</span>
         <input
           name="title"
           type="text"
@@ -52,36 +56,36 @@ export function ProfileForm({
           className={
             isStaff
               ? INPUT
-              : "w-full border border-rule bg-surface-alt px-3.5 py-3 text-[16px] font-sans text-meta cursor-not-allowed focus:outline-none"
+              : "w-full h-12 px-3.5 border border-rule bg-surface-dim text-[16px] text-meta cursor-not-allowed outline-none"
           }
         />
-        <span className="mt-1.5 block text-[14px] text-meta">
+        <span className={HELP}>
           {isStaff
             ? "Your masthead title. Appears next to your byline."
-            : "Titles are assigned by the newsroom — members cannot edit this."}
+            : "Titles are assigned by the newsroom. Members cannot edit this."}
         </span>
       </label>
 
       <label className="block">
-        <span className="kicker block mb-2">Bio</span>
+        <span className={LABEL}>Bio</span>
         <textarea
           name="bio"
           defaultValue={bio}
           rows={5}
           maxLength={500}
           placeholder="A short line about who you are and what you watch for."
-          className={`${INPUT} leading-[1.6] resize-y`}
+          className={TEXTAREA}
         />
-        <span className="mt-1.5 block text-[14px] text-meta">Up to 500 characters.</span>
+        <span className={HELP}>Up to 500 characters.</span>
       </label>
 
       {state?.error && (
-        <p role="alert" className="text-[14px] font-bold text-danger">
+        <p role="alert" className="text-[14px] leading-[1.5] text-danger">
           {state.error}
         </p>
       )}
       {state?.ok && state.message && (
-        <p role="status" className="text-[14px] font-bold text-safe">
+        <p role="status" className="text-[14px] leading-[1.5] text-safe">
           {state.message}
         </p>
       )}

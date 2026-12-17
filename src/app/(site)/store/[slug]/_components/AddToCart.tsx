@@ -4,6 +4,9 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { addToCart } from "@/actions/store";
 
+const STEP =
+  "h-12 w-12 flex-none cursor-pointer border border-line-strong bg-card text-[18px] text-ink hover:border-ink";
+
 export function AddToCart({ productId }: { productId: string }) {
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
@@ -15,8 +18,7 @@ export function AddToCart({ productId }: { productId: string }) {
   return (
     <div>
       <div className="flex flex-wrap items-center gap-4">
-        {/* v4 ghost stepper: square − / + */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             aria-label="Decrease quantity"
@@ -24,7 +26,7 @@ export function AddToCart({ productId }: { productId: string }) {
               setQty((q) => clamp(q - 1));
               setAdded(false);
             }}
-            className="h-[42px] w-[42px] cursor-pointer border border-ink bg-transparent font-bold text-[16px] text-ink hover:bg-surface-alt"
+            className={STEP}
           >
             −
           </button>
@@ -41,7 +43,7 @@ export function AddToCart({ productId }: { productId: string }) {
               setQty(clamp(Number(e.target.value) || 1));
               setAdded(false);
             }}
-            className="h-[42px] w-14 border border-ink bg-paper text-center font-bold text-[16px] text-ink focus:outline-none"
+            className="h-12 w-16 border border-line-strong bg-card text-center text-[16px] text-ink outline-none focus:border-ink"
           />
           <button
             type="button"
@@ -50,13 +52,12 @@ export function AddToCart({ productId }: { productId: string }) {
               setQty((q) => clamp(q + 1));
               setAdded(false);
             }}
-            className="h-[42px] w-[42px] cursor-pointer border border-ink bg-transparent font-bold text-[16px] text-ink hover:bg-surface-alt"
+            className={STEP}
           >
             +
           </button>
         </div>
 
-        {/* ink ADD button (v4) */}
         <button
           type="button"
           disabled={pending}
@@ -68,21 +69,24 @@ export function AddToCart({ productId }: { productId: string }) {
               else setErr(r.error ?? "Could not add to cart.");
             })
           }
-          className="kicker inline-flex cursor-pointer items-center justify-center border border-ink bg-ink px-6 py-[13px] text-paper hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex min-h-12 cursor-pointer items-center justify-center border border-ink bg-ink px-6 py-2.5 text-[16px] font-semibold text-paper hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-50"
         >
           {pending ? "Adding…" : "Add to cart"}
         </button>
       </div>
 
       {added && (
-        <div className="mt-4 inline-flex flex-wrap items-center gap-3 border border-safe px-[18px] py-3.5">
-          <span className="kicker text-safe">✓ Added to cart</span>
-          <Link href="/cart" className="kicker text-accent hover:underline underline-offset-4">
+        <div className="mt-4 inline-flex flex-wrap items-center gap-x-4 gap-y-1 border border-safe px-4 py-3">
+          <span className="text-[15px] font-semibold text-safe">✓ Added to cart</span>
+          <Link
+            href="/cart"
+            className="text-[14px] font-semibold text-accent hover:underline underline-offset-4"
+          >
             Go to cart →
           </Link>
         </div>
       )}
-      {err && <p className="mt-3 text-[14px] font-bold text-danger">{err}</p>}
+      {err && <p className="mt-3 text-[14px] text-danger">{err}</p>}
     </div>
   );
 }

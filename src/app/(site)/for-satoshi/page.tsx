@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ButtonLink } from "@/components/ui";
+import Link from "next/link";
+import { PageHeader, SectionHeader } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "For Satoshi",
@@ -11,19 +12,19 @@ const SAT_TOOLS = [
   {
     n: "scamcheck-cli",
     d: "Domain age, TLS history and wallet-cluster lookups from your terminal.",
-    meta: "V2.4 · MIT",
+    meta: "v2.4 · MIT",
     href: "/database",
   },
   {
     n: "drainer-sig-db",
     d: "Machine-readable signatures of known drainer contracts. Nightly builds.",
-    meta: "DATASET · CC0",
+    meta: "Dataset · CC0",
     href: "/database",
   },
   {
     n: "poison-guard",
     d: "Browser extension that flags lookalike addresses before you paste.",
-    meta: "V1.1 · GPL-3",
+    meta: "v1.1 · GPL-3",
     href: "/database",
   },
 ];
@@ -50,105 +51,86 @@ const SAT_OSS = [
   {
     n: "btcscam/database-exports",
     d: "The full scam database as JSON, refreshed hourly.",
-    meta: "412 FORKS",
+    meta: "412 forks",
     href: "/database",
   },
   {
     n: "btcscam/indicator-feeds",
     d: "Blocklists for wallets, extensions and DNS filters.",
-    meta: "96 CONTRIBUTORS",
+    meta: "96 contributors",
     href: "/forum",
   },
 ];
 
+const CARD = "flex flex-col border border-rule bg-card p-6";
+const CARD_LINK =
+  "mt-auto pt-4 text-[14px] font-semibold text-accent hover:underline underline-offset-4";
+
 export default function ForSatoshiPage() {
   return (
-    <div className="mx-auto w-full max-w-[1360px] px-6 pt-9 fade-up">
-      <div className="kicker text-meta">Given back to the commons</div>
-      <h1
-        className="mt-2 font-display text-ink"
-        style={{ fontSize: "clamp(40px,5.5vw,72px)", lineHeight: 1 }}
-      >
-        For Satoshi
-      </h1>
-      <p
-        className="mt-3 max-w-[64ch] text-[18px] leading-[1.65] text-body-2"
-        style={{ textWrap: "pretty" }}
-      >
-        Free tools, techniques and open-source work. No license fees, no telemetry — a tithe to the
-        protocol that started all of this.
-      </p>
+    <div className="page py-10 lg:py-14 fade-up">
+      <PageHeader
+        kicker="Given back to the commons"
+        title="For Satoshi"
+        lede="Free tools, techniques and open-source work. No license fees, no telemetry: a tithe to the protocol that started all of this."
+      />
 
-      <div
-        className="mt-[26px] grid items-start gap-6"
-        style={{ gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))" }}
-      >
-        {/* ── Tools ── */}
-        <div className="border-t-4 border-brand">
-          <div className="px-1 py-3 font-sans font-bold text-[16px] uppercase tracking-[.05em] text-ink">
-            Tools
-          </div>
+      {/* ── Tools ── */}
+      <section>
+        <SectionHeader title="Tools" />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {SAT_TOOLS.map((t) => (
-            <div key={t.n} className="mt-2.5 border border-ink bg-card px-[18px] py-4">
-              <div className="flex flex-wrap items-baseline justify-between gap-2.5">
-                <code className="mono font-bold text-[18px] text-ink">{t.n}</code>
-                <span className="font-sans font-bold text-[16px] text-safe">{t.meta}</span>
-              </div>
-              <p className="mt-2 text-[16px] leading-[1.5] text-body-2">{t.d}</p>
-              <div className="mt-2.5">
-                <ButtonLink href={t.href} variant="ghost" size="sm">
-                  Get it free →
-                </ButtonLink>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* ── Techniques ── */}
-        <div className="border-t-4 border-ink">
-          <div className="px-1 py-3 font-sans font-bold text-[16px] uppercase tracking-[.05em] text-ink">
-            Techniques
-          </div>
-          {SAT_TECHS.map((t) => (
-            <div key={t.n} className="mt-2.5 border border-ink bg-card px-[18px] py-4">
-              <div className="font-display text-[18px] leading-[1.4] tracking-[-0.01em] text-ink">
+            <div key={t.n} className={CARD}>
+              <div className="kicker text-meta">{t.meta}</div>
+              <h3 className="mt-2 font-display text-[20px] leading-[1.25] text-ink [overflow-wrap:anywhere]">
                 {t.n}
-              </div>
-              <div className="mt-1 text-[16px] text-meta">{t.d}</div>
-              <div className="mt-2.5">
-                <ButtonLink href={t.href} variant="ghost" size="sm">
-                  Read the guide →
-                </ButtonLink>
-              </div>
+              </h3>
+              <p className="mt-2 text-[15px] leading-[1.55] text-body-2">{t.d}</p>
+              <Link href={t.href} className={CARD_LINK}>
+                Get it free →
+              </Link>
             </div>
           ))}
         </div>
+      </section>
 
-        {/* ── Open source work ── */}
-        <div className="border-t-4 border-safe">
-          <div className="px-1 py-3 font-sans font-bold text-[16px] uppercase tracking-[.05em] text-ink">
-            Open source work
-          </div>
-          {SAT_OSS.map((t) => (
-            <div key={t.n} className="mt-2.5 border border-ink bg-card px-[18px] py-4">
-              <div className="flex flex-wrap items-baseline justify-between gap-2.5">
-                <code className="mono font-bold text-[18px] text-ink">{t.n}</code>
-                <span className="font-sans font-bold text-[16px] text-safe">{t.meta}</span>
-              </div>
-              <p className="mt-2 text-[16px] leading-[1.5] text-body-2">{t.d}</p>
-              <div className="mt-2.5">
-                <ButtonLink href={t.href} variant="ghost" size="sm">
-                  Contribute →
-                </ButtonLink>
-              </div>
+      {/* ── Techniques ── */}
+      <section className="mt-14">
+        <SectionHeader title="Techniques" />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {SAT_TECHS.map((t) => (
+            <div key={t.n} className={CARD}>
+              <h3 className="font-display text-[20px] leading-[1.25] text-ink">{t.n}</h3>
+              <p className="mt-2 text-[15px] leading-[1.55] text-body-2">{t.d}</p>
+              <Link href={t.href} className={CARD_LINK}>
+                Read the guide →
+              </Link>
             </div>
           ))}
-          <div className="mt-3.5 border border-dashed border-line-strong p-4 text-[16px] leading-[1.55] text-meta">
-            PRS WELCOME. FIRST-TIMERS GET A REVIEW BUDDY FROM THE FORUM.
-          </div>
         </div>
-      </div>
-      <div className="h-4" />
+      </section>
+
+      {/* ── Open source work ── */}
+      <section className="mt-14">
+        <SectionHeader title="Open source work" />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {SAT_OSS.map((t) => (
+            <div key={t.n} className={CARD}>
+              <div className="kicker text-meta">{t.meta}</div>
+              <h3 className="mt-2 font-display text-[20px] leading-[1.25] text-ink [overflow-wrap:anywhere]">
+                {t.n}
+              </h3>
+              <p className="mt-2 text-[15px] leading-[1.55] text-body-2">{t.d}</p>
+              <Link href={t.href} className={CARD_LINK}>
+                Contribute →
+              </Link>
+            </div>
+          ))}
+        </div>
+        <p className="mt-5 max-w-[720px] text-[15px] leading-[1.6] text-meta">
+          PRs welcome. First-timers get a review buddy from the forum.
+        </p>
+      </section>
     </div>
   );
 }

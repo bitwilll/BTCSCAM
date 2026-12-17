@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SectionHeader } from "@/components/ui";
 
 export type CastEpisode = {
   id: string;
@@ -13,15 +14,17 @@ export type CastEpisode = {
   date: string;
 };
 
-/** v4-sanctioned brand-fill control: PLAY = bg-brand text-ink · playing = bg-dark text-brand. */
+/** Play / stop toggle. The latest episode gets the one solid button; rows get outlines. */
 function PlayButton({
   playing,
   onClick,
   label,
+  solid = false,
 }: {
   playing: boolean;
   onClick: () => void;
   label: string;
+  solid?: boolean;
 }) {
   return (
     <button
@@ -29,23 +32,37 @@ function PlayButton({
       onClick={onClick}
       aria-pressed={playing}
       aria-label={playing ? `Stop ${label}` : `Play ${label}`}
-      className={`flex-none w-[92px] h-16 font-sans font-bold text-[16px] tracking-[.05em] border border-ink cursor-pointer ${
-        playing ? "bg-dark text-brand" : "bg-brand text-ink"
+      className={`inline-flex flex-none min-h-11 min-w-[96px] items-center justify-center gap-2 px-5 py-2 font-sans text-[15px] font-semibold border border-ink cursor-pointer ${
+        solid && !playing
+          ? "bg-ink text-paper hover:bg-action-hover"
+          : "bg-transparent text-ink hover:bg-ink hover:text-paper"
       }`}
     >
-      {playing ? "STOP" : "PLAY"}
+      <span aria-hidden="true" className="text-[11px]">
+        {playing ? "■" : "▶"}
+      </span>
+      {playing ? "Stop" : "Play"}
     </button>
   );
 }
 
 function ProgressBar({ duration }: { duration: string | null }) {
   return (
-    <div className="mt-2.5 flex items-center gap-2.5">
-      <div className="flex-1 h-1.5 bg-surface-alt border border-ink" aria-hidden="true">
-        <div className="h-full w-[34%] bg-brand" />
+    <div className="mt-3 flex items-center gap-3">
+      <div className="h-1 flex-1 bg-surface-alt" aria-hidden="true">
+        <div className="h-full w-[34%] bg-ink" />
       </div>
-      <span className="text-[16px] text-meta">16:24 / {duration ?? "—"}</span>
+      <span className="text-[13px] tabular-nums text-meta">16:24 / {duration ?? "—"}</span>
     </div>
+  );
+}
+
+function EpisodeMeta({ kind, duration }: { kind: string; duration: string | null }) {
+  return (
+    <span className="capitalize">
+      {kind}
+      {duration ? ` · ${duration}` : ""}
+    </span>
   );
 }
 
@@ -60,68 +77,78 @@ export function EpisodeRows({ episodes }: { episodes: CastEpisode[] }) {
 
   return (
     <>
-      {/* ── Latest episode, featured big ── */}
-      <article className="mt-3.5 border border-ink bg-card grid md:grid-cols-2 items-stretch">
-        <div
-          className="bg-surface-alt bg-cover bg-center border-b md:border-b-0 md:border-r border-ink min-h-[220px]"
-          style={featured.imageUrl ? { backgroundImage: `url(${featured.imageUrl})` } : undefined}
-          role="img"
-          aria-label={`Cover art: ${featured.title}`}
-        />
-        <div className="p-6 lg:p-8 flex flex-col justify-center">
+      {/* ── Latest episode ── */}
+      <article
+        className={`grid items-stretch border border-rule bg-card ${
+          featured.imageUrl ? "md:grid-cols-2" : ""
+        }`}
+      >
+        {featured.imageUrl && (
+          <div
+            className="min-h-[220px] bg-surface-alt bg-cover bg-center dark:ring-1 dark:ring-white/10"
+            style={{ backgroundImage: `url(${featured.imageUrl})` }}
+            role="img"
+            aria-label={`Cover art: ${featured.title}`}
+          />
+        )}
+        <div className="flex flex-col justify-center p-6 lg:p-10">
           <div className="kicker text-accent">Latest episode</div>
-          <div className="mono font-bold text-[14px] text-accent mt-2.5">
-            {featured.ep} · {featured.date}
-          </div>
           <h2
-            className="font-display mt-1.5"
-            style={{ fontSize: "clamp(24px,2.6vw,34px)", lineHeight: 1.15, textWrap: "balance" }}
+            className="mt-2.5 font-display text-ink"
+            style={{ fontSize: "clamp(24px,2.6vw,32px)", lineHeight: 1.15, textWrap: "balance" }}
           >
             {featured.title}
           </h2>
-          <p className="mt-2.5 text-[16px] leading-[1.55] text-body-2" style={{ textWrap: "pretty" }}>
+          <div className="mt-2.5 text-[13px] text-meta">
+            {featured.ep} · {featured.date} ·{" "}
+            <EpisodeMeta kind={featured.kind} duration={featured.duration} />
+          </div>
+          <p
+            className="mt-3 max-w-[60ch] text-[16px] leading-[1.6] text-body-2"
+            style={{ textWrap: "pretty" }}
+          >
             {featured.description}
           </p>
-          <div className="mt-2 text-[16px] text-meta uppercase tracking-[.02em]">
-            {featured.kind}
-            {featured.duration ? ` · ${featured.duration}` : ""}
-          </div>
-          <div className="mt-4 flex items-center gap-4 flex-wrap">
+          <div className="mt-5 flex flex-wrap items-center gap-4">
             <PlayButton
+              solid
               playing={featPlaying}
               onClick={() => toggle(featured.id)}
               label={featured.title}
             />
-            <span className="text-[16px] text-meta">TRANSCRIPT AVAILABLE</span>
+            <span className="text-[13px] text-meta">Transcript available</span>
           </div>
           {featPlaying && <ProgressBar duration={featured.duration} />}
         </div>
       </article>
 
-      {/* ── Episode rows ── */}
-      {rest.map((e) => {
-        const playing = playingId === e.id;
-        return (
-          <div
-            key={e.id}
-            className="mt-3.5 border border-ink bg-card px-5 py-[18px] flex flex-wrap items-center gap-y-3.5 gap-x-5"
-          >
-            <PlayButton playing={playing} onClick={() => toggle(e.id)} label={e.title} />
-            <div className="min-w-0" style={{ flex: "1 1 300px" }}>
-              <div className="mono font-bold text-[14px] text-accent">
-                {e.ep} · {e.date}
+      {/* ── Earlier episodes ── */}
+      {rest.length > 0 && (
+        <section className="mt-14">
+          <SectionHeader title="Earlier episodes" className="!mb-0" />
+          {rest.map((e) => {
+            const playing = playingId === e.id;
+            return (
+              <div
+                key={e.id}
+                className="flex flex-wrap items-center gap-x-6 gap-y-3.5 border-b border-rule py-5"
+              >
+                <div className="min-w-0 flex-[1_1_300px]">
+                  <div className="text-[13px] text-meta">
+                    {e.ep} · {e.date}
+                  </div>
+                  <h3 className="mt-1 font-display text-[20px] leading-[1.28] text-ink">{e.title}</h3>
+                  <div className="mt-1 text-[13px] text-meta">
+                    <EpisodeMeta kind={e.kind} duration={e.duration} /> · Transcript available
+                  </div>
+                  {playing && <ProgressBar duration={e.duration} />}
+                </div>
+                <PlayButton playing={playing} onClick={() => toggle(e.id)} label={e.title} />
               </div>
-              <div className="font-display text-[21px] leading-[1.25] mt-1">{e.title}</div>
-              <div className="mt-1 text-[16px] text-meta uppercase tracking-[.02em]">
-                {e.kind}
-                {e.duration ? ` · ${e.duration}` : ""}
-              </div>
-              {playing && <ProgressBar duration={e.duration} />}
-            </div>
-            <span className="flex-none text-[16px] text-meta">TRANSCRIPT AVAILABLE</span>
-          </div>
-        );
-      })}
+            );
+          })}
+        </section>
+      )}
     </>
   );
 }

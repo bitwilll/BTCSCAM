@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-// v4 quiet button: 9px 14px · 700 14px caps · transparent, fills surface-alt on hover.
+// Small hairline button, the same size as Button size="sm".
 export function CopyLinkButton() {
   const [copied, setCopied] = useState(false);
 
@@ -18,8 +18,10 @@ export function CopyLinkButton() {
           // clipboard unavailable — leave the label unchanged
         }
       }}
-      className={`px-3.5 py-[9px] font-sans font-bold text-[14px] tracking-[.05em] uppercase border border-transparent cursor-pointer ${
-        copied ? "text-safe" : "text-body-2 hover:bg-surface-alt hover:text-ink"
+      className={`inline-flex min-h-9 items-center justify-center px-3.5 py-1.5 font-sans text-[14px] font-semibold border cursor-pointer ${
+        copied
+          ? "border-rule text-safe"
+          : "border-rule text-body-2 hover:border-ink hover:text-ink"
       }`}
     >
       {copied ? "Link copied" : "Copy link"}

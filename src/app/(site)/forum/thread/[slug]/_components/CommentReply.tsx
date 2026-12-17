@@ -21,7 +21,7 @@ export function CommentReply({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center px-3 py-1.5 kicker text-body-2 border border-transparent hover:bg-surface-alt hover:text-ink cursor-pointer"
+        className="inline-flex min-h-9 items-center px-3 py-1.5 text-[14px] font-semibold text-body-2 border border-transparent hover:bg-surface-alt hover:text-ink cursor-pointer"
       >
         Reply
       </button>
@@ -29,7 +29,7 @@ export function CommentReply({
   }
 
   return (
-    <div className="mt-2.5">
+    <div className="mt-2.5 w-full">
       <CommentForm
         threadId={threadId}
         parentId={parentId}

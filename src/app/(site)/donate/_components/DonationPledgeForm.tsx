@@ -7,18 +7,20 @@ import { CRYPTO_METHODS } from "@/lib/constants";
 
 type Method = { method: string; label: string };
 
+const LABEL = "block text-[14px] font-medium text-ink mb-1.5";
+const INPUT =
+  "w-full px-3.5 border border-line-strong bg-card text-[16px] text-ink outline-none focus:border-ink";
+
 export function DonationPledgeForm({ methods = CRYPTO_METHODS }: { methods?: readonly Method[] }) {
   const [state, action, pending] = useActionState<ServiceState, FormData>(recordDonation, null);
 
   return (
-    <form action={action} className="space-y-4">
+    <form action={action} className="space-y-5">
       {state?.ok && (
-        <div className="inline-block bg-safe px-3.5 py-1.5 font-sans font-bold text-[14px] tracking-[.05em] text-white">
-          {state.message}
-        </div>
+        <p className="border border-safe px-4 py-3 text-[15px] font-semibold text-safe">{state.message}</p>
       )}
 
-      <div className="grid sm:grid-cols-2 gap-4">
+      <div className="grid gap-5 sm:grid-cols-2">
         <Text label="Name (optional)" name="donorName" autoComplete="name" placeholder="Satoshi N." />
         <Text
           label="Email (optional)"
@@ -30,14 +32,10 @@ export function DonationPledgeForm({ methods = CRYPTO_METHODS }: { methods?: rea
         />
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-4">
+      <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
-          <span className="kicker text-meta">Asset</span>
-          <select
-            name="cryptoMethod"
-            defaultValue={methods[0]?.method}
-            className="mt-2 w-full border border-ink bg-card px-4 py-[13px] font-sans text-[16px] outline-ink"
-          >
+          <span className={LABEL}>Asset</span>
+          <select name="cryptoMethod" defaultValue={methods[0]?.method} className={`${INPUT} h-12`}>
             {methods.map((m) => (
               <option key={m.method} value={m.method}>
                 {m.label} · {m.method}
@@ -63,36 +61,36 @@ export function DonationPledgeForm({ methods = CRYPTO_METHODS }: { methods?: rea
       />
 
       <label className="block">
-        <span className="kicker text-meta">Message (optional)</span>
+        <span className={LABEL}>Message (optional)</span>
         <textarea
           name="message"
           rows={3}
           maxLength={500}
           placeholder="Keep exposing them."
-          className="mt-2 w-full border border-ink bg-card px-4 py-[13px] font-sans text-[16px] leading-[1.55] outline-ink resize-y"
+          className={`${INPUT} resize-y py-3 leading-[1.55]`}
         />
       </label>
 
-      <label className="flex items-start gap-2.5 cursor-pointer">
+      <label className="flex cursor-pointer items-start gap-2.5">
         <input
           type="checkbox"
           name="isAnonymous"
-          className="mt-0.5 h-4 w-4 accent-[#f7931a] shrink-0"
+          className="mt-1 h-4 w-4 shrink-0 accent-ink"
         />
-        <span className="text-[16px] text-body-2">
-          List me as <strong className="text-ink">Anonymous</strong> on the supporters wall.
+        <span className="text-[15px] leading-[1.5] text-body-2">
+          List me as <strong className="font-semibold text-ink">Anonymous</strong> on the supporters wall.
         </span>
       </label>
 
       {state && !state.ok && state.error && (
-        <p className="text-[14px] font-bold text-danger">{state.error}</p>
+        <p className="text-[14px] text-danger">{state.error}</p>
       )}
 
       <Button type="submit" variant="primary" size="lg" full disabled={pending}>
         {pending ? "Recording…" : "Record my pledge"}
       </Button>
-      <p className="text-[14px] leading-[1.6] text-meta">
-        Crypto only — no card processor, no middleman. Recording a pledge does not move funds; send
+      <p className="text-[13px] leading-[1.6] text-meta">
+        Crypto only: no card processor, no middleman. Recording a pledge does not move funds; send
         from your own wallet using the address above.
       </p>
     </form>
@@ -118,7 +116,7 @@ function Text({
 }) {
   return (
     <label className="block">
-      <span className="kicker text-meta">{label}</span>
+      <span className={LABEL}>{label}</span>
       <input
         name={name}
         type={type}
@@ -127,9 +125,9 @@ function Text({
         placeholder={placeholder}
         min={type === "number" ? "0" : undefined}
         step={type === "number" ? "any" : undefined}
-        className="mt-2 w-full border border-ink bg-card px-4 py-[13px] font-sans text-[16px] outline-ink"
+        className={`${INPUT} h-12`}
       />
-      {hint && <span className="mt-1 block text-[14px] text-meta">{hint}</span>}
+      {hint && <span className="mt-1.5 block text-[13px] text-meta">{hint}</span>}
     </label>
   );
 }

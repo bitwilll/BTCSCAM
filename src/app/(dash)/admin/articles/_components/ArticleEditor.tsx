@@ -68,6 +68,7 @@ export function ArticleEditor({
               <option value="review">In review</option>
               {canPublish && <option value="published">Published (live)</option>}
               <option value="archived">Archived</option>
+              {(canPublish || initial.status === "hidden") && <option value="hidden">Hidden (off the site)</option>}
             </select>
             {!canPublish && <p className="mono text-[10px] text-faint mt-1">Only editors can publish. Yours goes to review.</p>}
           </div>

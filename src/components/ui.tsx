@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-// ─── Kicker: 700 14px Geist all-caps .05em (v4) ───
+// ─── Kicker: the small all-caps label (see .kicker in globals.css) ───
 export function Kicker({
   children,
   color = "ink",
@@ -57,7 +57,7 @@ export function Tag({
   };
   return (
     <span
-      className={`inline-flex items-center px-[9px] py-[3px] font-sans font-bold text-[14px] leading-tight tracking-[.05em] uppercase ${tones[tone]} ${className}`}
+      className={`inline-flex items-center px-2 py-[3px] font-sans font-bold text-[11px] leading-[1.3] tracking-[.08em] uppercase whitespace-nowrap ${tones[tone]} ${className}`}
     >
       {children}
     </span>
@@ -85,7 +85,7 @@ export function SeverityTag({ severity }: { severity: string }) {
 // danger   = red outline text
 type BtnCommon = {
   children: ReactNode;
-  variant?: "primary" | "ghost" | "quiet" | "danger" | "dark" | "outline";
+  variant?: "primary" | "brand" | "ghost" | "quiet" | "danger" | "dark" | "outline";
   size?: "sm" | "md" | "lg";
   className?: string;
   full?: boolean;
@@ -94,6 +94,8 @@ type BtnCommon = {
 function btnClasses({ variant = "primary", size = "md", full }: BtnCommon) {
   const variants: Record<string, string> = {
     primary: "bg-ink text-paper border border-ink hover:bg-action-hover",
+    // Bitcoin orange with dark text: the header's Report button and the one action on a dark band.
+    brand: "bg-brand text-ink border border-brand hover:brightness-95",
     ghost: "bg-transparent text-ink border border-ink hover:bg-ink hover:text-paper",
     quiet: "bg-transparent text-body-2 border border-transparent hover:bg-surface-alt hover:text-ink",
     danger: "bg-transparent text-danger border border-danger hover:bg-danger hover:text-white",
@@ -102,11 +104,11 @@ function btnClasses({ variant = "primary", size = "md", full }: BtnCommon) {
     outline: "bg-transparent text-ink border border-ink hover:bg-ink hover:text-paper",
   };
   const sizes: Record<string, string> = {
-    sm: "px-3.5 py-2 text-[14px]",
-    md: "px-4 py-2.5 text-[14px]",
-    lg: "px-5.5 py-3.5 text-[14px]",
+    sm: "min-h-9 px-3.5 py-1.5 text-[14px]",
+    md: "min-h-11 px-5 py-2 text-[15px]",
+    lg: "min-h-12 px-6 py-2.5 text-[16px]",
   };
-  return `inline-flex items-center justify-center gap-2 font-sans font-bold uppercase tracking-[.05em] cursor-pointer ${
+  return `inline-flex items-center justify-center gap-2 font-sans font-semibold text-center cursor-pointer hover:no-underline ${
     variants[variant]
   } ${sizes[size]} ${full ? "w-full" : ""}`;
 }
@@ -124,12 +126,15 @@ export function Button({
   disabled,
   name,
   value,
+  onClick,
   ...props
 }: BtnCommon & {
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
   name?: string;
   value?: string;
+  /** Only from client components: a server component cannot pass a function. */
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
 }) {
   return (
     <button
@@ -137,6 +142,7 @@ export function Button({
       name={name}
       value={value}
       disabled={disabled}
+      onClick={onClick}
       className={`${btnClasses(props)} disabled:opacity-50 disabled:cursor-not-allowed ${
         props.className ?? ""
       }`}
@@ -146,7 +152,7 @@ export function Button({
   );
 }
 
-// ─── Section header: LABEL ——————— (v4 pattern) ───
+// ─── Section header: serif title on an ink rule, optional "see all" link ───
 export function SectionHeader({
   title,
   action,
@@ -157,11 +163,16 @@ export function SectionHeader({
   className?: string;
 }) {
   return (
-    <div className={`flex items-center gap-[18px] mb-5 ${className}`}>
-      <h2 className="kicker text-ink min-w-0 sm:shrink-0">{title}</h2>
-      <div className="flex-1 min-w-[12px] border-t border-ink" />
+    <div className={`flex items-end justify-between gap-4 border-b border-rule mb-5 ${className}`}>
+      {/* The orange rule under the title sits on top of the hairline. */}
+      <h2 className="-mb-px min-w-0 border-b-2 border-brand pb-2.5 font-display text-[22px] sm:text-[24px] text-ink">
+        {title}
+      </h2>
       {action && (
-        <Link href={action.href} className="kicker text-meta hover:text-ink shrink-0">
+        <Link
+          href={action.href}
+          className="shrink-0 pb-2.5 text-[14px] font-semibold text-accent hover:underline underline-offset-4"
+        >
           {action.label} →
         </Link>
       )}
@@ -224,10 +235,10 @@ export function StatBlock({
 }) {
   if (dark) {
     return (
-      <div className="bg-dark p-5">
-        <div className="kicker text-ticker">{label}</div>
-        <div className="mt-2 mono font-black text-[32px] text-down">{value}</div>
-        {sub && <div className="mt-0.5 text-[14px] text-ticker">{sub}</div>}
+      <div className="bg-dark p-6">
+        <div className="kicker text-faint">{label}</div>
+        <div className="mt-2 font-display text-[40px] leading-none text-paper">{value}</div>
+        {sub && <div className="mt-2 text-[14px] leading-[1.5] text-ticker">{sub}</div>}
       </div>
     );
   }
@@ -235,9 +246,9 @@ export function StatBlock({
     tone
   ];
   return (
-    <div className="border border-rule bg-surface-dim p-4">
-      <div className="eyebrow mb-1">{label}</div>
-      <div className={`mono font-black text-[32px] ${vc}`}>{value}</div>
+    <div className="border border-rule bg-card p-5">
+      <div className="eyebrow mb-1.5">{label}</div>
+      <div className={`font-display text-[32px] leading-none ${vc}`}>{value}</div>
       {sub && <div className="text-[14px] text-meta mt-1">{sub}</div>}
     </div>
   );
@@ -253,7 +264,7 @@ export function Avatar({ name, size = 44 }: { name: string; size?: number }) {
     .toUpperCase();
   return (
     <span
-      className="inline-flex items-center justify-center bg-paper text-ink border border-ink font-sans font-bold shrink-0"
+      className="inline-flex items-center justify-center rounded-full bg-surface-alt text-ink font-sans font-bold shrink-0"
       style={{ width: size, height: size, fontSize: Math.max(12, size * 0.36) }}
     >
       {initials}
@@ -272,7 +283,7 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="border border-rule bg-surface-dim p-10 text-center">
+    <div className="border border-dashed border-line-strong bg-surface-dim px-6 py-12 text-center">
       <p className="font-display text-[24px] text-ink">{title}</p>
       {hint && <p className="text-[16px] text-meta mt-2 max-w-md mx-auto">{hint}</p>}
       {action && <div className="mt-5 flex justify-center">{action}</div>}
@@ -280,56 +291,161 @@ export function EmptyState({
   );
 }
 
-// ─── Content shell (v4 uses 1140 for editorial, 1360 for wide screens) ───
+// ─── Content shell: one page width everywhere; `narrow` is the reading column ───
 export function Container({
   children,
   className = "",
-  wide = false,
+  narrow = false,
 }: {
   children: ReactNode;
   className?: string;
+  /** Kept for old call sites: every page is the same width now. */
   wide?: boolean;
+  narrow?: boolean;
 }) {
+  return <div className={`page ${narrow ? "!max-w-[820px]" : ""} ${className}`}>{children}</div>;
+}
+
+// ─── Breadcrumbs ───
+export type Crumb = { label: string; href?: string };
+
+export function Breadcrumbs({ items, className = "" }: { items: Crumb[]; className?: string }) {
   return (
-    <div
-      className={`mx-auto w-full ${wide ? "max-w-[1360px]" : "max-w-[1140px]"} px-6 ${className}`}
-    >
-      {children}
-    </div>
+    <nav aria-label="Breadcrumb" className={`text-[13px] text-meta ${className}`}>
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        {items.map((c, i) => (
+          <li key={`${i}-${c.label}`} className="flex items-center gap-2 min-w-0">
+            {i > 0 && (
+              <span aria-hidden="true" className="text-line-strong">
+                /
+              </span>
+            )}
+            {c.href ? (
+              <Link href={c.href} className="hover:text-ink hover:underline underline-offset-4">
+                {c.label}
+              </Link>
+            ) : (
+              <span aria-current="page" className="text-ink truncate">
+                {c.label}
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
   );
 }
 
-// ─── Page header (interior pages): Fraunces clamp title ───
+// ─── Page header (every interior page): crumbs, label, serif title, standfirst ───
 export function PageHeader({
   kicker,
   title,
   lede,
+  crumbs,
+  aside,
   children,
 }: {
   kicker?: string;
   title: string;
-  lede?: string;
+  lede?: ReactNode;
+  crumbs?: Crumb[];
+  /** Sits to the right of the title on wide screens: a button, a figure, a note. */
+  aside?: ReactNode;
   children?: ReactNode;
 }) {
   return (
-    <header className="border-b border-ink pb-6 mb-8 fade-up">
-      {kicker && (
-        <div className="mb-2">
-          <Kicker color="muted">{kicker}</Kicker>
+    <header className="border-b border-rule pb-8 mb-10 fade-up">
+      {crumbs && <Breadcrumbs items={crumbs} className="mb-5" />}
+      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+        <div className="min-w-0 max-w-[720px]">
+          {kicker && (
+            <div className="kicker text-accent mb-3 flex items-center gap-2">
+              <span aria-hidden="true" className="inline-block h-2 w-2 flex-none bg-brand" />
+              {kicker}
+            </div>
+          )}
+          <h1
+            className="font-display text-ink"
+            style={{ fontSize: "clamp(32px,4.2vw,48px)", lineHeight: 1.1, textWrap: "balance" }}
+          >
+            {title}
+          </h1>
+          {lede && (
+            <p className="mt-4 text-[18px] leading-[1.6] text-body-2" style={{ textWrap: "pretty" }}>
+              {lede}
+            </p>
+          )}
         </div>
-      )}
-      <h1
-        className="font-display text-ink"
-        style={{ fontSize: "clamp(32px,4.5vw,52px)", lineHeight: 1.12, textWrap: "balance" }}
-      >
-        {title}
-      </h1>
-      {lede && (
-        <p className="mt-4 max-w-2xl text-[18px] leading-[1.6] text-body-2" style={{ textWrap: "pretty" }}>
-          {lede}
-        </p>
-      )}
-      {children && <div className="mt-5">{children}</div>}
+        {aside && <div className="shrink-0 max-w-full">{aside}</div>}
+      </div>
+      {children && <div className="mt-6">{children}</div>}
     </header>
+  );
+}
+
+// ─── Filter chip: a link that narrows a list ───
+export function FilterChip({
+  href,
+  label,
+  active = false,
+  count,
+}: {
+  href: string;
+  label: string;
+  active?: boolean;
+  count?: number;
+}) {
+  return (
+    <Link
+      href={href}
+      aria-current={active ? "true" : undefined}
+      className={`inline-flex min-h-9 items-center gap-1.5 px-3.5 py-1.5 text-[14px] font-medium border hover:no-underline ${
+        active
+          ? "bg-ink text-paper border-ink"
+          : "bg-card text-body-2 border-rule hover:border-ink hover:text-ink"
+      }`}
+    >
+      {/* Sentence case whatever the stored value: "pig butchering" reads "Pig butchering". */}
+      <span className="inline-block first-letter:uppercase">{label}</span>
+      {count !== undefined && (
+        <span className={`text-[12px] ${active ? "text-paper/70" : "text-faint"}`}>{count}</span>
+      )}
+    </Link>
+  );
+}
+
+// ─── Pagination: newer / older with the page count between ───
+export function Pagination({
+  page,
+  pageCount,
+  hrefFor,
+}: {
+  page: number;
+  pageCount: number;
+  hrefFor: (page: number) => string;
+}) {
+  if (pageCount <= 1) return null;
+  const cell =
+    "inline-flex min-h-11 items-center px-4 text-[15px] font-semibold border border-rule bg-card";
+  return (
+    <nav aria-label="Pages" className="mt-10 flex items-center justify-between gap-4">
+      {page > 1 ? (
+        <Link href={hrefFor(page - 1)} className={`${cell} text-ink hover:border-ink hover:no-underline`}>
+          ← Newer
+        </Link>
+      ) : (
+        <span className={`${cell} text-faint opacity-60`}>← Newer</span>
+      )}
+      <span className="text-[14px] text-meta">
+        Page {page} of {pageCount}
+      </span>
+      {page < pageCount ? (
+        <Link href={hrefFor(page + 1)} className={`${cell} text-ink hover:border-ink hover:no-underline`}>
+          Older →
+        </Link>
+      ) : (
+        <span className={`${cell} text-faint opacity-60`}>Older →</span>
+      )}
+    </nav>
   );
 }

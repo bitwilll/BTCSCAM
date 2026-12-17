@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { submitTxHash } from "@/actions/store";
+import { Button } from "@/components/ui";
 
 export function TxHashForm({
   orderNumber,
@@ -18,9 +19,9 @@ export function TxHashForm({
   const [pending, start] = useTransition();
 
   return (
-    <div className="border border-rule bg-surface-dim p-4">
-      <div className="eyebrow mb-1">Already sent payment?</div>
-      <p className="mb-3 text-[16px] leading-[1.5] text-body-2">
+    <div className="border border-rule bg-card p-5">
+      <div className="text-[16px] font-semibold text-ink">Already sent payment?</div>
+      <p className="mt-1 mb-4 text-[15px] leading-[1.55] text-body-2">
         Paste the transaction hash so a volunteer can confirm it on-chain and release your order.
       </p>
       <form
@@ -37,7 +38,7 @@ export function TxHashForm({
             }
           });
         }}
-        className="flex flex-col gap-2.5 sm:flex-row"
+        className="flex flex-col gap-3 sm:flex-row"
       >
         <label className="sr-only" htmlFor="txHash">
           Transaction hash
@@ -51,22 +52,16 @@ export function TxHashForm({
             setDone(false);
           }}
           placeholder="0x… or transaction id"
-          className="mono min-w-0 flex-1 border border-ink bg-paper px-3.5 py-2.5 text-[14px] text-ink focus:outline-none"
+          className="mono h-12 min-w-0 flex-1 border border-line-strong bg-card px-3.5 text-[15px] text-ink outline-none focus:border-ink"
         />
-        <button
-          type="submit"
-          disabled={pending || txHash.trim().length < 6}
-          className="kicker inline-flex cursor-pointer items-center justify-center border border-ink bg-ink px-[18px] py-2.5 text-paper hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-50"
-        >
+        <Button type="submit" variant="primary" size="lg" disabled={pending || txHash.trim().length < 6}>
           {pending ? "Submitting…" : "Submit hash"}
-        </button>
+        </Button>
       </form>
       {done && !err && (
-        <div className="mt-3 inline-flex items-center gap-2 border border-safe px-3.5 py-2 kicker text-safe">
-          ✓ Recorded — awaiting confirmation
-        </div>
+        <p className="mt-3 text-[14px] font-semibold text-safe">✓ Recorded. Awaiting confirmation.</p>
       )}
-      {err && <p className="mt-2 text-[14px] font-bold text-danger">{err}</p>}
+      {err && <p className="mt-3 text-[14px] text-danger">{err}</p>}
     </div>
   );
 }

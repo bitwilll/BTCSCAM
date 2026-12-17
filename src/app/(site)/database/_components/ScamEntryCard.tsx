@@ -19,7 +19,7 @@ export type ScamEntryRow = {
   updatedAt: Date;
 };
 
-// v4 db row: sev chip · name/alias · verification + last seen · loss/reports · caret
+// One database row: severity and verification, name, what it is, then the figures and actions.
 export function ScamEntryCard({
   entry,
   initialVerified,
@@ -32,56 +32,63 @@ export function ScamEntryCard({
   const stale = isStale(entry.status, lastSeen);
 
   return (
-    <div className="border-b border-rule bg-card">
-      <div
-        data-dbrow="1"
-        className="flex flex-wrap items-center gap-y-2.5 gap-x-[18px] px-[18px] py-4 transition-colors hover:bg-surface-dim"
-      >
-        <span className="flex-none min-w-[92px] text-center">
-          <SeverityTag severity={entry.severity} />
-        </span>
-
-        <div className="min-w-0" style={{ flex: "2 1 240px" }}>
+    <article data-dbrow="1" className="border-b border-rule py-5">
+      <div className="grid gap-x-8 gap-y-4 sm:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+            <SeverityTag severity={entry.severity} />
+            <VerificationChip status={entry.status} />
+            <span className="ml-1 text-[13px] text-meta">Last seen {lastSeen}</span>
+          </div>
+          <h3 className="mt-2.5">
+            <Link
+              href={`/database/${entry.slug}`}
+              className="font-display text-[20px] leading-[1.28] text-ink hover:underline underline-offset-4 decoration-1 [overflow-wrap:anywhere]"
+            >
+              {entry.name}
+            </Link>
+          </h3>
+          <div className="mt-1 text-[14px] text-meta">
+            <span className="capitalize">{entry.type.replace(/-/g, " ")}</span>
+            {chains.length > 0 && <span> · {chains.join(" · ")}</span>}
+          </div>
+          {entry.summary && (
+            <p className="mt-2 max-w-[62ch] text-[15px] leading-[1.55] text-body-2 line-clamp-2">
+              {entry.summary}
+            </p>
+          )}
           <Link
             href={`/database/${entry.slug}`}
-            className="font-display text-[21px] text-ink hover:underline underline-offset-4 decoration-1"
+            aria-label={`Details: ${entry.name}`}
+            className="mt-3 inline-block text-[14px] font-semibold text-accent hover:underline underline-offset-4"
           >
-            {entry.name}
+            Details →
           </Link>
-          <div className="text-[16px] text-meta mt-0.5 truncate capitalize">
-            {entry.type.replace(/-/g, " ")}
-            {chains.length > 0 && <span className="normal-case"> · {chains.join(" · ")}</span>}
+        </div>
+
+        <div className="flex items-center justify-between gap-5 sm:flex-col sm:items-end sm:justify-start sm:gap-3">
+          <div className="sm:text-right">
+            {entry.amountAtRiskUsd != null && (
+              <div className="text-[14px] text-meta">
+                <span className="font-display text-[22px] leading-none text-ink">
+                  {compactUsd(Number(entry.amountAtRiskUsd))}
+                </span>{" "}
+                at risk
+              </div>
+            )}
+            <div className="mt-1 text-[14px] text-meta">
+              {num(entry.reportCount)} {entry.reportCount === 1 ? "report" : "reports"}
+            </div>
           </div>
-        </div>
-
-        <div className="flex flex-col items-start gap-[5px]" style={{ flex: "1.2 1 160px" }}>
-          <VerificationChip status={entry.status} />
-          <span className="text-[14px] text-meta">Last seen {lastSeen}</span>
-        </div>
-
-        <div className="min-w-0 text-right mono font-semibold text-[16px] text-ink" style={{ flex: "1 1 110px" }}>
-          {entry.amountAtRiskUsd != null ? compactUsd(Number(entry.amountAtRiskUsd)) : "—"}
-          <div className="mt-0.5 font-sans font-normal text-[14px] text-meta">
-            {num(entry.reportCount)} reports
-          </div>
-        </div>
-
-        <div className="flex-none flex items-center gap-3">
           <VerifyButton
             scamId={entry.id}
             initialCount={entry.verifiedCount}
             initialVerified={initialVerified}
           />
-          <Link
-            href={`/database/${entry.slug}`}
-            className="kicker text-accent hover:underline underline-offset-4"
-          >
-            Details →
-          </Link>
         </div>
       </div>
 
-      {stale && <StaleNote lastSeen={lastSeen} className="mx-[18px] mb-4" />}
-    </div>
+      {stale && <StaleNote lastSeen={lastSeen} className="mt-4" />}
+    </article>
   );
 }

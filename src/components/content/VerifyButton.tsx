@@ -32,16 +32,16 @@ export function VerifyButton({
           })
         }
         disabled={pending || verified}
-        className={`kicker inline-flex items-center gap-2 px-3 py-2 border ${
+        className={`inline-flex min-h-9 items-center justify-center gap-2 px-3.5 py-1.5 font-sans text-[14px] font-semibold border cursor-pointer disabled:cursor-default ${
           verified
-            ? "border-up text-up bg-up/5"
-            : "border-ink text-ink hover:bg-ink hover:text-paper"
-        } disabled:opacity-60`}
+            ? "border-safe bg-safe-soft text-safe"
+            : "border-ink text-ink hover:bg-ink hover:text-paper disabled:opacity-60"
+        }`}
       >
         {verified ? "✓ Verified" : "+ Verify"}
-        <span className="mono">{num(count)}</span>
+        <span className="font-medium tabular-nums opacity-75">{num(count)}</span>
       </button>
-      {err && <span className="mono text-[11px] text-alert">{err}</span>}
+      {err && <span className="text-[14px] text-danger">{err}</span>}
     </div>
   );
 }

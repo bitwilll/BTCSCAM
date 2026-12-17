@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/guards";
-import { Container } from "@/components/ui";
 import { PasskeyOffer } from "./_components/PasskeyOffer";
 
 // Where a new member lands straight after signing up: a short welcome, and the offer
@@ -21,20 +20,22 @@ export default async function WelcomePage() {
   const passkeys = await prisma.passkey.count({ where: { userId: user.id } });
 
   return (
-    <Container className="py-16 max-w-md fade-up">
-      <div className="border border-ink bg-paper p-8">
-        <div className="kicker text-safe">Account created</div>
-        <h1
-          className="mt-2 font-display text-[32px] leading-[1.15] text-ink [overflow-wrap:anywhere]"
-          style={{ textWrap: "balance" }}
-        >
-          Welcome to the watch, {user.displayName}
-        </h1>
-        <p className="mt-3 text-[16px] leading-[1.6] text-body-2">
-          You are logged in and your account is ready to use.
-        </p>
-        <PasskeyOffer hasPasskey={passkeys > 0} />
+    <div className="page py-14 lg:py-20 fade-up">
+      <div className="mx-auto max-w-[440px]">
+        <div className="border border-rule bg-card p-7 sm:p-9">
+          <div className="kicker text-safe">Account created</div>
+          <h1
+            className="mt-2 font-display text-[30px] text-ink [overflow-wrap:anywhere]"
+            style={{ textWrap: "balance" }}
+          >
+            Welcome to the watch, {user.displayName}
+          </h1>
+          <p className="mt-3 text-[16px] leading-[1.6] text-body-2">
+            You are logged in and your account is ready to use.
+          </p>
+          <PasskeyOffer hasPasskey={passkeys > 0} />
+        </div>
       </div>
-    </Container>
+    </div>
   );
 }

@@ -4,7 +4,10 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { updateCartItem, removeCartItem } from "@/actions/store";
 
-// v4 drawer stepper: 30px square ghost − / +, 700 16px qty, red REMOVE text button.
+const STEP =
+  "h-9 w-9 flex-none cursor-pointer border border-line-strong bg-card text-[16px] text-ink hover:border-ink disabled:cursor-not-allowed disabled:opacity-50";
+
+// Quantity stepper and remove link for one cart row.
 export function CartControls({ itemId, quantity }: { itemId: string; quantity: number }) {
   const router = useRouter();
   const [qty, setQty] = useState(quantity);
@@ -38,23 +41,23 @@ export function CartControls({ itemId, quantity }: { itemId: string; quantity: n
     });
 
   return (
-    <div className="mt-2 flex flex-wrap items-center gap-2.5">
+    <div className="mt-3 flex flex-wrap items-center gap-2">
       <button
         type="button"
         aria-label="Decrease quantity"
         disabled={pending}
         onClick={() => commit(qty - 1)}
-        className="h-[30px] w-[30px] cursor-pointer border border-ink bg-transparent font-bold text-[14px] text-ink hover:bg-surface-alt disabled:cursor-not-allowed disabled:opacity-50"
+        className={STEP}
       >
         −
       </button>
-      <span className="min-w-[22px] text-center font-bold text-[16px] text-ink">{qty}</span>
+      <span className="min-w-7 text-center text-[15px] font-semibold text-ink">{qty}</span>
       <button
         type="button"
         aria-label="Increase quantity"
         disabled={pending}
         onClick={() => commit(qty + 1)}
-        className="h-[30px] w-[30px] cursor-pointer border border-ink bg-transparent font-bold text-[14px] text-ink hover:bg-surface-alt disabled:cursor-not-allowed disabled:opacity-50"
+        className={STEP}
       >
         +
       </button>
@@ -62,11 +65,11 @@ export function CartControls({ itemId, quantity }: { itemId: string; quantity: n
         type="button"
         disabled={pending}
         onClick={remove}
-        className="ml-1.5 cursor-pointer font-bold text-[14px] uppercase tracking-[.02em] text-danger hover:text-danger-deep disabled:cursor-not-allowed disabled:opacity-50"
+        className="ml-2 cursor-pointer text-[14px] font-semibold text-danger hover:underline underline-offset-4 disabled:cursor-not-allowed disabled:opacity-50"
       >
         Remove
       </button>
-      {err && <span className="text-[14px] font-bold text-danger">{err}</span>}
+      {err && <span className="text-[14px] text-danger">{err}</span>}
     </div>
   );
 }

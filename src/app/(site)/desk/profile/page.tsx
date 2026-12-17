@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/guards";
 import { canAny } from "@/lib/rbac";
 import { PRIVILEGES, ROLE_LABELS } from "@/lib/constants";
-import { Container, PageHeader, Avatar } from "@/components/ui";
+import { PageHeader, SectionHeader, Avatar } from "@/components/ui";
 import { ProfileForm } from "./_components/ProfileForm";
 import { PasskeyManager } from "./_components/PasskeyManager";
 import { PasswordForm } from "./_components/PasswordForm";
@@ -43,25 +42,24 @@ export default async function ProfilePage() {
   });
 
   return (
-    <Container className="pt-8 pb-10 max-w-3xl fade-up">
+    <div className="page py-10 lg:py-14 fade-up">
       <PageHeader
-        kicker="My Desk"
+        crumbs={[{ label: "My Desk", href: "/desk" }, { label: "Edit profile" }]}
         title="Edit profile"
-        lede="Control how you appear across the Watch — on bylines, forum threads and reports."
-      >
-        <Link href="/desk" className="kicker text-accent hover:underline underline-offset-4">
-          ← Back to my desk
-        </Link>
-      </PageHeader>
+        lede="Control how you appear across the Watch: on bylines, forum threads and reports."
+      />
 
-      <div className="grid lg:grid-cols-[1fr_240px] gap-8 lg:gap-10">
-        <div>
-          <ProfileForm
-            displayName={user.displayName}
-            bio={record?.bio ?? ""}
-            title={user.title ?? ""}
-            isStaff={isStaff}
-          />
+      <div className="grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:items-start">
+        <div className="flex flex-col gap-6">
+          <section className="border border-rule bg-card p-6 sm:p-7">
+            <SectionHeader title="Profile" />
+            <ProfileForm
+              displayName={user.displayName}
+              bio={record?.bio ?? ""}
+              title={user.title ?? ""}
+              isStaff={isStaff}
+            />
+          </section>
           <PasswordForm minLength={PASSWORD_MIN} />
           <PasskeyManager
             limit={MAX_PASSKEYS}
@@ -75,39 +73,35 @@ export default async function ProfilePage() {
           />
         </div>
 
-        <aside className="lg:border-l lg:border-rule lg:pl-8">
-          <div className="flex items-center gap-3">
+        <aside className="border border-rule bg-card p-6">
+          <div className="flex items-center gap-3.5">
             <Avatar name={user.displayName} size={48} />
             <div className="min-w-0">
-              <div className="font-display text-[21px] leading-[1.2] text-ink truncate">
+              <div className="font-display text-[20px] leading-[1.2] text-ink truncate">
                 {user.displayName}
               </div>
-              <div className="mt-1 text-[14px] text-meta uppercase tracking-[.02em]">
-                @{user.username}
-              </div>
+              <div className="mt-0.5 text-[14px] text-meta truncate">@{user.username}</div>
             </div>
           </div>
-          <dl className="mt-5 space-y-3.5">
-            <div>
-              <dt className="eyebrow">Role</dt>
-              <dd className="mt-0.5 text-[16px] text-body-2">{ROLE_LABELS[user.role]}</dd>
+          <dl className="mt-5 border-t border-rule">
+            <div className="flex items-baseline justify-between gap-4 border-b border-rule py-3">
+              <dt className="text-[14px] text-meta">Role</dt>
+              <dd className="text-[15px] font-medium text-ink text-right">{ROLE_LABELS[user.role]}</dd>
             </div>
-            <div>
-              <dt className="eyebrow">Email</dt>
-              <dd className="mt-0.5 mono text-[14px] text-body-2 break-all">{user.email}</dd>
+            <div className="flex items-baseline justify-between gap-4 border-b border-rule py-3">
+              <dt className="text-[14px] text-meta">Email</dt>
+              <dd className="min-w-0 text-[15px] font-medium text-ink text-right break-all">{user.email}</dd>
             </div>
-            <div>
-              <dt className="eyebrow">Trust score</dt>
-              <dd className="mt-0.5 mono font-bold text-[24px] text-ink">
-                TS {num(user.reputation)}
-              </dd>
+            <div className="flex items-baseline justify-between gap-4 border-b border-rule py-3">
+              <dt className="text-[14px] text-meta">Trust score</dt>
+              <dd className="font-display text-[24px] leading-none text-ink">{num(user.reputation)}</dd>
             </div>
           </dl>
-          <p className="mt-6 text-[14px] text-meta leading-[1.5]">
+          <p className="mt-4 text-[13px] leading-[1.5] text-meta">
             Role, email and trust score are managed by the newsroom and cannot be changed here.
           </p>
         </aside>
       </div>
-    </Container>
+    </div>
   );
 }

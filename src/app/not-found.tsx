@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteLayout from "./(site)/layout";
 import { WalletCheckBar } from "./(site)/_components/WalletCheckBar";
-import { Container, Kicker, ButtonLink } from "@/components/ui";
+import { PageHeader, SectionHeader, ButtonLink } from "@/components/ui";
 
 // The site's 404. Next.js renders this file for any address that matches no route, and
 // for every notFound() call (an article, database entry or product that does not exist).
@@ -31,22 +31,13 @@ const PLACES = [
 export default function NotFound() {
   return (
     <SiteLayout>
-      <Container className="py-16 lg:py-24 fade-up">
-        <div className="max-w-2xl">
-          <Kicker color="red">Error 404</Kicker>
-          <h1
-            className="font-display text-ink mt-3"
-            style={{ fontSize: "clamp(44px,7vw,84px)", lineHeight: 1.05, textWrap: "balance" }}
-          >
-            Page not found
-          </h1>
-          <div className="border-t border-ink mt-6 pt-6">
-            <p className="text-[18px] leading-[1.6] text-body-2" style={{ textWrap: "pretty" }}>
-              There is no page at this address. The link you followed may be out of date, or the
-              address may have been typed incorrectly.
-            </p>
-          </div>
-          <div className="mt-8 flex flex-wrap gap-3">
+      <div className="page py-10 lg:py-14 fade-up">
+        <PageHeader
+          kicker="Error 404"
+          title="Page not found"
+          lede="There is no page at this address. The link you followed may be out of date, or the address may have been typed incorrectly."
+        >
+          <div className="flex flex-wrap gap-3">
             <ButtonLink href="/" variant="primary" size="md">
               Back to the front page
             </ButtonLink>
@@ -54,48 +45,49 @@ export default function NotFound() {
               Search the scam database
             </ButtonLink>
           </div>
-        </div>
+        </PageHeader>
 
-        <div className="mt-14 max-w-[820px]">
-          <div className="flex items-center gap-[18px]">
-            <span className="kicker text-ink">Or try one of these</span>
-            <div className="flex-1 border-t border-ink" />
-          </div>
-          <ul className="grid sm:grid-cols-2 sm:gap-x-10">
+        <section aria-label="Other places to go">
+          <SectionHeader title="Or try one of these" />
+          <ul className="grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
             {PLACES.map((p) => (
-              <li key={p.href} className="border-b border-rule">
-                <Link href={p.href} className="group flex items-baseline gap-3 py-[18px]">
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-bold text-[18px] text-ink group-hover:text-accent">
-                      {p.label}
-                    </span>
-                    <span className="mt-1 block text-[16px] leading-[1.5] text-meta">{p.note}</span>
-                  </span>
+              <li key={p.href} className="flex bg-card">
+                <Link href={p.href} className="group flex-1 p-6 hover:bg-surface-dim hover:no-underline">
+                  <span className="block font-display text-[20px] leading-[1.25] text-ink">{p.label}</span>
+                  <span className="mt-2 block text-[15px] leading-[1.55] text-body-2">{p.note}</span>
                   <span
-                    className="shrink-0 text-[16px] font-bold text-meta group-hover:text-accent"
+                    className="mt-4 block text-[14px] font-semibold text-accent group-hover:underline underline-offset-4"
                     aria-hidden="true"
                   >
-                    →
+                    Open →
                   </span>
                 </Link>
               </li>
             ))}
           </ul>
+        </section>
 
-          <div className="mt-10">
+        <div className="mt-14 grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-start">
+          <section className="border border-rule bg-card p-6" aria-label="Check a wallet address or domain">
+            <div className="font-display text-[20px] leading-[1.25] text-ink">Check before you send</div>
+            <p className="mt-2 mb-5 text-[15px] leading-[1.55] text-body-2">
+              Paste a wallet address or a website to look it up.
+            </p>
             <WalletCheckBar />
-          </div>
+          </section>
 
           <p
-            className="mt-8 border-l-2 border-danger pl-4 text-[16px] leading-[1.6] text-body-2"
+            className="border border-rule border-l-2 border-l-danger bg-card p-6 text-[15px] leading-[1.6] text-body-2"
             style={{ textWrap: "pretty" }}
           >
-            <strong className="text-ink">Did a text, email or direct message send you here?</strong>{" "}
+            <strong className="block mb-1.5 text-[16px] font-semibold text-ink">
+              Did a text, email or direct message send you here?
+            </strong>
             Check that the address bar reads btcscam.com, and never type a recovery phrase into any
             website, this one included.
           </p>
         </div>
-      </Container>
+      </div>
     </SiteLayout>
   );
 }

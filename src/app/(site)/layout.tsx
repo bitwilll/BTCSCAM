@@ -1,6 +1,5 @@
 import { Ticker } from "@/components/site/Ticker";
-import { Masthead } from "@/components/site/Masthead";
-import { PrimaryNav } from "@/components/site/PrimaryNav";
+import { SiteHeader } from "@/components/site/SiteHeader";
 import { Footer } from "@/components/site/Footer";
 import { cookies } from "next/headers";
 import { ChatWidget } from "@/components/site/ChatWidget";
@@ -27,8 +26,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <>
       <Ticker />
-      <Masthead />
-      <PrimaryNav
+      <SiteHeader
         user={user ? { displayName: user.displayName, isStaff } : null}
         cartCount={cartCount}
       />

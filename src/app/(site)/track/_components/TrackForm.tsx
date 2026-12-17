@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui";
 
 export function TrackForm({
   defaultOrder = "",
@@ -24,35 +25,32 @@ export function TrackForm({
         });
         router.push(`/track?${params.toString()}`);
       }}
-      className="space-y-4"
+      className="space-y-5"
     >
       <label className="block">
-        <span className="kicker mb-1.5 block text-ink">Order number</span>
+        <span className="block text-[14px] font-medium text-ink mb-1.5">Order number</span>
         <input
           value={order}
           onChange={(e) => setOrder(e.target.value)}
           required
           placeholder="BTCS-XXXXXX"
-          className="mono w-full border border-ink bg-paper px-3.5 py-2.5 text-[14px] text-ink focus:outline-none"
+          className="mono w-full h-12 px-3.5 border border-line-strong bg-card text-[16px] text-ink outline-none focus:border-ink"
         />
       </label>
       <label className="block">
-        <span className="kicker mb-1.5 block text-ink">Email on the order</span>
+        <span className="block text-[14px] font-medium text-ink mb-1.5">Email on the order</span>
         <input
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
           placeholder="you@example.com"
-          className="w-full border border-ink bg-paper px-3.5 py-2.5 text-[16px] text-ink focus:outline-none"
+          className="w-full h-12 px-3.5 border border-line-strong bg-card text-[16px] text-ink outline-none focus:border-ink"
         />
       </label>
-      <button
-        type="submit"
-        className="kicker inline-flex w-full cursor-pointer items-center justify-center border border-ink bg-ink px-6 py-3 text-paper hover:bg-action-hover"
-      >
+      <Button type="submit" variant="primary" size="lg" full>
         Track order
-      </button>
+      </Button>
     </form>
   );
 }

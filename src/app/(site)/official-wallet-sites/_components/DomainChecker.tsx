@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Button } from "@/components/ui";
 import { checkWalletDomain, WALLET_SITES, type DomainVerdict } from "@/lib/official-wallets";
 
 const TONE = {
-  good: "border-safe bg-safe-soft",
-  bad: "border-danger bg-danger-soft",
-  warn: "border-warn-fg bg-warn",
+  good: { box: "border-safe bg-safe-soft", label: "text-safe-deep" },
+  bad: { box: "border-danger bg-danger-soft", label: "text-danger-soft-fg" },
+  warn: { box: "border-line-strong bg-warn", label: "text-warn-fg" },
 } as const;
 
 // Paste-a-link checker. Runs entirely in the browser against the chart on this page.
@@ -21,31 +22,32 @@ export function DomainChecker({ checkedOn }: { checkedOn: string }) {
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2.5">
+      <form
+        role="search"
+        onSubmit={(e) => {
+          e.preventDefault();
+          run();
+        }}
+        className="flex flex-col gap-2 sm:flex-row"
+      >
         <input
           value={q}
           onChange={(e) => {
             setQ(e.target.value);
             setVerdict(null);
           }}
-          onKeyDown={(e) => e.key === "Enter" && run()}
           placeholder="Paste a link or type an address"
           aria-label="Web address to check against the official list"
           inputMode="url"
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
-          className="min-w-0 border border-ink bg-card px-[18px] py-[15px] mono font-medium text-[16px] outline-ink"
-          style={{ flex: "1 1 280px" }}
+          className="min-w-0 flex-1 h-14 px-4 border border-line-strong bg-card mono text-[16px] text-ink outline-none focus:border-ink placeholder:font-sans placeholder:text-faint"
         />
-        <button
-          type="button"
-          onClick={run}
-          className="kicker cursor-pointer border border-ink bg-ink px-[26px] py-[15px] text-paper hover:bg-action-hover max-sm:w-full"
-        >
+        <Button type="submit" variant="primary" size="lg" className="h-14 flex-none">
           Check it
-        </button>
-      </div>
+        </Button>
+      </form>
       <p className="mt-2.5 text-[14px] text-meta">
         The check runs in your browser. Nothing you paste is sent to us.
       </p>
@@ -94,7 +96,7 @@ function Result({ verdict, checkedOn }: { verdict: DomainVerdict; checkedOn: str
           </>
         )}
         {"Close the tab and enter nothing. "}
-        <Link href={verdict.fake.href} className="font-bold underline underline-offset-4">
+        <Link href={verdict.fake.href} className="font-semibold underline underline-offset-4">
           Read our report
         </Link>
         .
@@ -131,9 +133,9 @@ function Panel({
   children: React.ReactNode;
 }) {
   return (
-    <div className={`mt-5 border-l-[6px] px-5 py-4 ${TONE[tone]}`}>
-      <div className="kicker text-ink">{label}</div>
-      <div className="mt-1 font-display text-[21px] leading-[1.3] text-ink [overflow-wrap:anywhere]">
+    <div className={`mt-6 border p-5 sm:p-6 ${TONE[tone].box}`}>
+      <div className={`kicker ${TONE[tone].label}`}>{label}</div>
+      <div className="mt-2 font-display text-[22px] leading-[1.25] text-ink [overflow-wrap:anywhere]">
         {title}
       </div>
       <p className="mt-2 max-w-[68ch] text-[16px] leading-[1.6] text-ink [overflow-wrap:anywhere]">

@@ -51,14 +51,14 @@ export function PasskeyLogin({ next }: { next: string }) {
     <div className="mt-5">
       <div className="flex items-center gap-3" aria-hidden="true">
         <div className="flex-1 border-t border-rule" />
-        <span className="text-[14px] text-meta uppercase tracking-[.05em]">or</span>
+        <span className="text-[13px] text-meta">or</span>
         <div className="flex-1 border-t border-rule" />
       </div>
       <button
         type="button"
         onClick={signIn}
         disabled={busy}
-        className="mt-5 inline-flex w-full cursor-pointer items-center justify-center gap-2.5 border border-ink bg-transparent px-5.5 py-3.5 font-sans text-[14px] font-bold uppercase tracking-[.05em] text-ink hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:opacity-50"
+        className="mt-5 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2.5 border border-ink bg-transparent px-6 py-2.5 font-sans text-[16px] font-semibold text-ink hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:opacity-50"
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <circle cx="8" cy="8" r="4.2" />
@@ -67,7 +67,7 @@ export function PasskeyLogin({ next }: { next: string }) {
         {busy ? "Waiting for your passkey…" : "Log in with a passkey"}
       </button>
       {error && (
-        <p role="alert" className="mt-3 text-[14px] font-bold leading-[1.5] text-danger">
+        <p role="alert" className="mt-3 text-[14px] leading-[1.5] text-danger">
           {error}
         </p>
       )}

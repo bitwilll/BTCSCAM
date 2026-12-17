@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { getSession } from "@/lib/auth";
-import { Kicker, ButtonLink } from "@/components/ui";
+import { ButtonLink, PageHeader, SectionHeader } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -54,105 +54,68 @@ export default async function MagazinePage() {
   const contents = pieces.slice(0, 6);
 
   return (
-    <div className="fade-up">
-      {/* ── Manifesto hero (v4) ── */}
-      <div className="border-b border-ink">
-        <div className="max-w-[920px] mx-auto px-6 py-20 text-center">
-          <Kicker color="accent">BTC Scam Press · Quarterly · Ad-free</Kicker>
-          <h1
-            className="font-display mt-5"
-            style={{ fontSize: "clamp(38px,5vw,64px)", lineHeight: 1.12, textWrap: "balance" }}
-          >
-            Ideas for a Bitcoin that doesn&apos;t eat its readers.
-          </h1>
-          <p
-            className="mt-5 mx-auto text-[18px] leading-[1.65] text-body-2 max-w-[52ch]"
-            style={{ textWrap: "pretty" }}
-          >
-            Long-form investigations, field guides and history — printed on paper, free online
-            forever.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3 justify-center">
-            <ButtonLink href="/subscribe" variant="primary" size="lg">
-              Subscribe in print — $48/yr
-            </ButtonLink>
-            <ButtonLink href="#current-issue" variant="ghost" size="lg">
-              Read free online
-            </ButtonLink>
-          </div>
-        </div>
-      </div>
+    <div className="page py-10 lg:py-14 fade-up">
+      <PageHeader
+        kicker="Magazine"
+        title="Ideas for a Bitcoin that doesn't eat its readers."
+        lede="Long-form investigations, field guides and history from BTC Scam Press. Quarterly and ad-free: printed on paper, free online forever."
+        aside={
+          <ButtonLink href="/subscribe" variant="primary">
+            Subscribe in print, $48/yr
+          </ButtonLink>
+        }
+      />
 
-      {/* ── Current issue on masthead cream (v4) ── */}
-      <div id="current-issue" className="bg-masthead border-b border-ink scroll-mt-24">
-        <div className="max-w-[1140px] mx-auto px-6 py-[72px] flex flex-wrap items-center gap-14">
-          <div className="min-w-0 flex justify-center" style={{ flex: "1 1 320px" }}>
-            <Link
-              href="/news"
-              aria-label="Issue 03 cover: Bruegel, The Triumph of Death — read online"
-              className="on-dark block border border-ink -rotate-2 hover:rotate-0 hover:-translate-y-1.5 transition-transform duration-200"
-              style={{
-                width: "min(360px,100%)",
-                aspectRatio: "3/4",
-                boxShadow: "18px 22px 40px rgba(16,16,16,.22)",
-                backgroundColor: "#F1EDE2",
-                backgroundImage: `linear-gradient(to top, rgba(10,10,8,.55) 0%, rgba(10,10,8,0) 55%), url(${CURRENT_COVER})`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-                padding: 18,
-              }}
-            >
-              <span className="flex justify-between items-start gap-2">
-                <span className="bg-paper text-ink border border-ink px-2.5 py-1 text-[14px] tracking-[.05em] uppercase">
-                  BTC Scam Magazine
-                </span>
-                <span className="bg-brand text-ink border border-ink px-2.5 py-1 text-[14px] tracking-[.05em] uppercase">
-                  No. 03
-                </span>
-              </span>
-              <span
-                className="font-display text-paper"
-                style={{ fontSize: 32, lineHeight: 1.05, textShadow: "0 2px 14px rgba(0,0,0,.55)" }}
-              >
-                The Drainer Economy
-              </span>
-            </Link>
-          </div>
+      {/* ── Current issue ── */}
+      <section id="current-issue" className="scroll-mt-24">
+        <SectionHeader title="Current issue" />
+        <div className="grid gap-x-12 gap-y-8 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] md:items-start">
+          <Link
+            href="/news"
+            aria-label="Issue 03 cover: Bruegel, The Triumph of Death — read online"
+            className="group block w-full max-w-[360px] overflow-hidden border border-rule bg-surface-alt hover:border-ink"
+          >
+            <div
+              className="zoom-img bg-cover bg-center"
+              style={{ aspectRatio: "3/4", backgroundImage: `url(${CURRENT_COVER})` }}
+              aria-hidden="true"
+            />
+          </Link>
 
-          <div className="min-w-0" style={{ flex: "1.2 1 380px" }}>
-            <Kicker color="accent">The Summer &apos;26 edition</Kicker>
-            <h2
-              className="font-display mt-3"
-              style={{ fontSize: "clamp(34px,4.2vw,54px)", lineHeight: 1.06 }}
+          <div className="min-w-0">
+            <div className="kicker text-accent">Issue 03 · Summer 2026</div>
+            <h3
+              className="mt-2 font-display text-ink"
+              style={{ fontSize: "clamp(28px,3.4vw,40px)", lineHeight: 1.1 }}
             >
               The Drainer Economy
-            </h2>
-            <p className="mt-4 text-[18px] leading-[1.65] text-body-2 max-w-[48ch]">
+            </h3>
+            <p className="mt-3 max-w-[52ch] text-[17px] leading-[1.6] text-body-2">
               Kits, affiliates and the $99-a-week subscription to crime. 128 pages, no ads.
             </p>
 
-            {/* Issue contents — published magazine / investigation pieces */}
+            {/* Issue contents: published magazine / investigation pieces */}
             {contents.length > 0 && (
-              <div className="mt-7 border-t border-ink">
+              <div className="mt-8">
+                <div className="kicker text-meta border-b border-ink pb-2.5">In this issue</div>
                 {contents.map((a, i) => (
                   <Link
                     key={a.id}
                     href={`/article/${a.slug}`}
-                    className="flex gap-4 items-baseline py-3.5 border-b border-rule group hover:bg-surface-dim hover:no-underline"
+                    className="group flex items-baseline gap-4 border-b border-rule py-3.5 hover:no-underline"
                   >
-                    <span className="flex-none font-display italic text-[18px] text-accent">
+                    <span className="w-6 flex-none text-[13px] font-semibold tabular-nums text-faint">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="min-w-0">
-                      <span className="font-display text-[18px] group-hover:underline underline-offset-4 decoration-1">
+                      <span className="font-display text-[18px] leading-[1.3] text-ink group-hover:underline underline-offset-4 decoration-1">
                         {a.title}
                       </span>
-                      {a.dek && <span className="text-[16px] text-meta"> — {a.dek}</span>}
-                      {savedSet.has(a.id) && (
-                        <span className="eyebrow text-accent ml-2">Saved</span>
+                      {savedSet.has(a.id) && <span className="eyebrow ml-2.5">Saved</span>}
+                      {a.dek && (
+                        <span className="mt-1 block text-[15px] leading-[1.5] text-meta line-clamp-2">
+                          {a.dek}
+                        </span>
                       )}
                     </span>
                   </Link>
@@ -160,53 +123,48 @@ export default async function MagazinePage() {
               </div>
             )}
 
-            <ButtonLink href="/news" variant="primary" size="lg" className="mt-6">
+            <ButtonLink href="/news" variant="ghost" className="mt-7">
               Read the digital edition →
             </ButtonLink>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* ── Back catalog (v4) ── */}
-      <div className="max-w-[1140px] mx-auto px-6 pt-[72px] pb-16">
-        <div className="text-center">
-          <Kicker color="accent">The catalog</Kicker>
-          <h2 className="font-display mt-2.5" style={{ fontSize: "clamp(26px,3vw,36px)" }}>
-            Every edition, free online forever
-          </h2>
-        </div>
-        <div
-          className="grid mt-11 mx-auto max-w-[760px]"
-          style={{ gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 44 }}
-        >
+      {/* ── Back issues ── */}
+      <section className="mt-16">
+        <SectionHeader title="Back issues" />
+        <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {BACK_ISSUES.map((i) => (
-            <Link key={i.n} href="/news" className="block text-center group hover:no-underline">
-              <div
-                className="border border-ink bg-surface-alt bg-cover bg-center transition-transform duration-200 group-hover:-translate-y-1.5"
-                style={{
-                  aspectRatio: "3/4",
-                  boxShadow: "10px 14px 28px rgba(16,16,16,.18)",
-                  backgroundImage: `url(${i.cover})`,
-                }}
-                role="img"
-                aria-label={`Cover: ${i.title}`}
-              />
-              <div className="kicker text-accent mt-[18px]">
+            <Link key={i.n} href="/news" className="group block hover:no-underline">
+              <div className="overflow-hidden border border-rule bg-surface-alt group-hover:border-ink">
+                <div
+                  className="zoom-img bg-cover bg-center"
+                  style={{ aspectRatio: "3/4", backgroundImage: `url(${i.cover})` }}
+                  role="img"
+                  aria-label={`Cover: ${i.title}`}
+                />
+              </div>
+              <div className="kicker mt-4 text-accent">
                 {i.n} · {i.season}
               </div>
-              <div className="font-display text-[21px] mt-1.5 group-hover:underline underline-offset-4 decoration-1">
+              <div className="mt-1.5 font-display text-[20px] leading-[1.28] text-ink group-hover:underline underline-offset-4 decoration-1">
                 {i.title}
               </div>
-              <p className="mt-2 mx-auto text-[16px] leading-[1.55] text-body-2 max-w-[34ch]">
-                {i.dek}
-              </p>
+              <p className="mt-2 max-w-[40ch] text-[15px] leading-[1.55] text-body-2">{i.dek}</p>
             </Link>
           ))}
+
+          <div className="self-start border border-rule bg-surface-dim p-6">
+            <div className="kicker text-accent">The catalog</div>
+            <div className="mt-2 font-display text-[20px] leading-[1.28] text-ink">
+              Every edition, free online forever
+            </div>
+            <p className="mt-2 text-[15px] leading-[1.55] text-body-2">
+              Print runs sell out. Every issue stays free online.
+            </p>
+          </div>
         </div>
-        <div className="text-center mt-10 text-[14px] text-meta tracking-[.05em] uppercase">
-          Print runs sell out · Every issue stays free online
-        </div>
-      </div>
+      </section>
     </div>
   );
 }

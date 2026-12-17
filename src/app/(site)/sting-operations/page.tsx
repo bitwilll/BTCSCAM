@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
 import { getSession } from "@/lib/auth";
-import { ButtonLink, EmptyState } from "@/components/ui";
+import { ButtonLink, EmptyState, PageHeader, SectionHeader } from "@/components/ui";
 import { byline } from "@/lib/format";
 import { StatusTag } from "./_components/StatusTag";
 
@@ -16,22 +16,18 @@ export const metadata: Metadata = {
 
 const RULES = [
   {
-    n: "01 — Watch, don't touch",
+    title: "Watch, don't touch",
     body: "No vigilante action, no doxxing, no contact off-script. Ever.",
   },
   {
-    n: "02 — Handlers only",
+    title: "Handlers only",
     body: "Evidence routes to law enforcement through moderators, chain-of-custody intact.",
   },
   {
-    n: "03 — No real funds",
+    title: "No real funds",
     body: "Bait wallets carry traceable test dust. Your coins never enter an op.",
   },
 ];
-
-function opCode(slug: string) {
-  return `OP ${slug.replace(/-/g, " ")}`;
-}
 
 export default async function StingOperationsPage() {
   const [operations, user] = await Promise.all([
@@ -45,166 +41,144 @@ export default async function StingOperationsPage() {
   const cleared = !!user && user.reputation >= 70;
 
   return (
-    <div className="fade-up">
-      <div className="max-w-[1360px] mx-auto px-6 pt-10 pb-14">
-        {/* ── Floor header + clearance (v4) ── */}
-        <div className="flex flex-wrap justify-between items-start gap-6">
-          <div className="min-w-0 max-w-[720px]">
-            <span className="inline-flex items-center gap-[9px] border border-ink px-3 py-[5px] kicker">
-              <span className="w-2 h-2 bg-brand" aria-hidden="true" />
-              Operations floor · Restricted
-            </span>
-            <h1
-              className="font-display mt-3.5"
-              style={{ fontSize: "clamp(32px,4.5vw,52px)", lineHeight: 1.06 }}
-            >
-              Sting operations
-            </h1>
-            <p className="mt-3.5 text-[16px] leading-[1.6] text-body-2 max-w-[62ch]">
-              Coordinated, moderated counter-scam operations. We bait, document, and hand evidence
-              to law enforcement. Watch, don&apos;t touch.
-            </p>
-          </div>
-          <div className="flex-none bg-dark px-5 py-[18px]">
-            <div className="kicker text-ticker">Your clearance</div>
-            <div className="font-display text-[24px] text-paper mt-1">
-              {user ? `TS ${user.reputation} · ${user.displayName}` : "Visitor · unenrolled"}
+    <div className="page py-10 lg:py-14 fade-up">
+      <PageHeader
+        kicker="Community operations"
+        title="Sting operations"
+        lede="Coordinated, moderated counter-scam operations. We bait, document, and hand evidence to law enforcement. Watch, don't touch."
+        aside={
+          <div className="border border-rule bg-card p-5 sm:min-w-[260px]">
+            <div className="kicker text-meta">Your clearance</div>
+            <div className="mt-1.5 font-display text-[20px] text-ink">
+              {user ? `TS ${user.reputation} · ${user.displayName}` : "Visitor, not enrolled"}
             </div>
             {user ? (
               cleared ? (
-                <div className="inline-flex items-center gap-2 mt-2 font-sans font-bold text-[14px] tracking-[.05em] text-up uppercase">
-                  <span className="w-2 h-2 bg-up" aria-hidden="true" />
-                  Cleared for enrollment (TS ≥ 70)
+                <div className="mt-2 flex items-center gap-2 text-[14px] font-semibold text-safe">
+                  <span className="h-2 w-2 rounded-full bg-safe" aria-hidden="true" />
+                  Cleared for enrollment (TS 70 or higher)
                 </div>
               ) : (
-                <div className="mt-2 font-sans font-bold text-[14px] tracking-[.05em] text-ticker uppercase">
-                  Enrollment opens at TS 70
-                </div>
+                <div className="mt-2 text-[14px] text-meta">Enrollment opens at TS 70</div>
               )
             ) : (
               <Link
                 href="/login"
-                className="inline-block mt-2 font-sans font-bold text-[14px] tracking-[.05em] text-brand uppercase hover:underline underline-offset-4"
+                className="mt-2 inline-block text-[14px] font-semibold text-accent hover:underline underline-offset-4"
               >
                 Sign in to enroll →
               </Link>
             )}
           </div>
-        </div>
+        }
+      />
 
-        {/* ── Rules of engagement cards ── */}
-        <div
-          className="grid mt-[26px]"
-          style={{ gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 12 }}
-        >
-          {RULES.map((r) => (
-            <div key={r.n} className="bg-card shadow-card px-[18px] py-4">
-              <span className="font-sans font-bold text-[14px] tracking-[.05em] text-accent uppercase">
-                {r.n}
+      {/* ── Rules of engagement ── */}
+      <section aria-label="Rules of engagement">
+        <SectionHeader title="Rules of engagement" />
+        <ol className="grid gap-px border border-rule bg-rule md:grid-cols-3">
+          {RULES.map((r, i) => (
+            <li key={r.title} className="flex gap-3.5 bg-card p-5 sm:p-6">
+              <span className="grid h-7 w-7 flex-none place-items-center rounded-full bg-ink text-[13px] font-bold text-paper">
+                {i + 1}
               </span>
-              <p className="mt-1.5 text-[16px] leading-[1.5] text-body-2">{r.body}</p>
-            </div>
+              <div>
+                <div className="font-display text-[18px] leading-[1.3] text-ink">{r.title}</div>
+                <p className="mt-1.5 text-[15px] leading-[1.55] text-body-2">{r.body}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
+      </section>
 
-        {operations.length === 0 ? (
-          <div className="mt-9">
-            <EmptyState
-              title="No operations on file yet"
-              hint="Active operations are published here once the evidence has been secured and cleared for release."
-              action={<ButtonLink href="/consultation">Get involved</ButtonLink>}
-            />
-          </div>
-        ) : (
-          <>
-            {/* ── Active operations ── */}
-            <div className="mt-9 flex flex-wrap justify-between items-baseline gap-3 border-b border-ink pb-2.5">
-              <h2 className="font-display text-[24px]">Active operations</h2>
-              <span className="text-[14px] text-meta uppercase tracking-[.02em]">
-                {activeCount} running · {operations.length} total on file
-              </span>
-            </div>
-            {openOps.map((op) => (
-              <article
-                key={op.id}
-                className="mt-4 bg-card shadow-card px-6 py-[22px] flex flex-wrap items-center gap-y-5 gap-x-8"
-              >
-                <div className="min-w-0" style={{ flex: "2 1 380px" }}>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="mono font-semibold text-[14px] text-meta uppercase">
-                      {opCode(op.slug)}
-                    </span>
-                    <StatusTag status={op.status} />
-                  </div>
-                  <h3 className="font-display text-[21px] mt-2">
+      {operations.length === 0 ? (
+        <div className="mt-14">
+          <EmptyState
+            title="No operations on file yet"
+            hint="Active operations are published here once the evidence has been secured and cleared for release."
+            action={
+              <ButtonLink href="/consultation" variant="ghost">
+                Get involved
+              </ButtonLink>
+            }
+          />
+        </div>
+      ) : (
+        <>
+          {/* ── Active operations ── */}
+          <section className="mt-14">
+            <SectionHeader title="Active operations" className="!mb-3" />
+            <p className="text-[14px] text-meta">
+              {activeCount} running · {operations.length} total on file
+            </p>
+            <div className="mt-5 flex flex-col gap-5">
+              {openOps.map((op) => (
+                <article
+                  key={op.id}
+                  className="grid items-center gap-x-10 gap-y-6 border border-rule bg-card p-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]"
+                >
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <StatusTag status={op.status} />
+                      <span className="text-[13px] text-meta">Filed {byline(op.createdAt)}</span>
+                    </div>
+                    <h3 className="mt-3 font-display text-[20px] leading-[1.28] text-ink">
+                      <Link
+                        href={`/sting-operations/${op.slug}`}
+                        className="hover:underline underline-offset-4 decoration-1"
+                      >
+                        {op.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-2 max-w-[70ch] text-[16px] leading-[1.55] text-body-2">
+                      {op.summary}
+                    </p>
                     <Link
                       href={`/sting-operations/${op.slug}`}
-                      className="hover:underline underline-offset-4 decoration-1"
-                    >
-                      {op.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-2 text-[16px] leading-[1.55] text-body-2 max-w-[70ch]">
-                    {op.summary}
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap items-baseline gap-y-1.5 gap-x-[18px] text-[14px] text-meta uppercase tracking-[.02em]">
-                    <span>Filed {byline(op.createdAt)}</span>
-                    <Link
-                      href={`/sting-operations/${op.slug}`}
-                      className="kicker text-accent hover:underline underline-offset-4"
+                      className="mt-3 inline-block text-[14px] font-semibold text-accent hover:underline underline-offset-4"
                     >
                       Open the operation file →
                     </Link>
                   </div>
-                </div>
-                <div className="min-w-0" style={{ flex: "1 1 240px" }}>
-                  <ButtonLink href="/consultation" variant="ghost" size="md" full>
-                    Enroll as watchman
-                  </ButtonLink>
-                  <div className="mt-2 text-center text-[14px] text-meta uppercase tracking-[.02em]">
-                    Handler-moderated · no real funds
+                  <div className="min-w-0">
+                    <ButtonLink href="/consultation" variant="ghost" size="md" full>
+                      Enroll as watchman
+                    </ButtonLink>
+                    <div className="mt-2 text-center text-[13px] text-meta">
+                      Handler-moderated · No real funds
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              ))}
+            </div>
+          </section>
 
-            {/* ── Closed files ── */}
-            {closedOps.length > 0 && (
-              <>
-                <div className="mt-9 flex flex-wrap justify-between items-baseline gap-3 border-b border-ink pb-2.5">
-                  <h2 className="font-display text-[24px]">Closed files</h2>
-                  <span className="text-[14px] text-meta uppercase tracking-[.02em]">
-                    Outcomes on the record
+          {/* ── Closed files ── */}
+          {closedOps.length > 0 && (
+            <section className="mt-14">
+              <SectionHeader title="Closed files" className="!mb-0" />
+              {closedOps.map((op) => (
+                <Link
+                  key={op.id}
+                  href={`/sting-operations/${op.slug}`}
+                  className="group flex flex-wrap items-baseline gap-x-6 gap-y-1.5 border-b border-rule py-4 hover:no-underline"
+                >
+                  <span className="min-w-0 flex-1 basis-[280px] font-display text-[18px] leading-[1.3] text-ink group-hover:underline underline-offset-4 decoration-1">
+                    {op.title}
                   </span>
-                </div>
-                {closedOps.map((op) => (
-                  <Link
-                    key={op.id}
-                    href={`/sting-operations/${op.slug}`}
-                    className="flex flex-wrap items-baseline gap-y-2.5 gap-x-6 px-1 py-[15px] border-b border-dark-line hover:bg-surface-dim hover:no-underline"
-                  >
-                    <span className="flex-none font-sans font-bold text-[16px] text-meta uppercase line-through decoration-danger decoration-[3px]">
-                      {opCode(op.slug)}
-                    </span>
-                    <span className="min-w-0 flex-1 font-sans font-bold text-[18px] text-ink">
-                      {op.title}
-                    </span>
-                    <span className="font-sans font-bold text-[16px] text-safe uppercase">
-                      File closed
-                    </span>
-                    <span className="text-[14px] text-meta uppercase">{byline(op.createdAt)}</span>
-                  </Link>
-                ))}
-              </>
-            )}
-          </>
-        )}
+                  <StatusTag status={op.status} />
+                  <span className="text-[13px] text-meta">Filed {byline(op.createdAt)}</span>
+                </Link>
+              ))}
+            </section>
+          )}
+        </>
+      )}
 
-        <p className="mt-[26px] text-[16px] leading-[1.6] text-meta max-w-[80ch]">
-          STINGS ARE RUN WITH LEGAL COUNSEL AND, WHERE APPLICABLE, IN COORDINATION WITH LAW
-          ENFORCEMENT. ENROLLMENT IS LOGGED. BREAKING OP RULES FORFEITS YOUR TRUST SCORE.
-        </p>
-      </div>
+      <p className="mt-12 max-w-[80ch] text-[14px] leading-[1.6] text-meta">
+        Stings are run with legal counsel and, where applicable, in coordination with law
+        enforcement. Enrollment is logged. Breaking operation rules forfeits your Trust Score.
+      </p>
     </div>
   );
 }

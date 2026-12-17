@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
-import { ButtonLink, EmptyState } from "@/components/ui";
+import { ButtonLink, EmptyState, PageHeader } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -14,56 +14,39 @@ export default async function ScamArtPage() {
   const pieces = await prisma.scamArt.findMany({ orderBy: { createdAt: "desc" } });
 
   return (
-    <div className="max-w-[1360px] mx-auto px-6 pt-9 pb-16 fade-up">
-      {/* ── Gallery header (v4) ── */}
-      <div className="flex flex-wrap justify-between items-end gap-4">
-        <div className="min-w-0">
-          <div className="kicker text-meta">Community gallery · Art + NFT showcase</div>
-          <h1
-            className="font-display mt-1.5"
-            style={{ fontSize: "clamp(40px,5.5vw,72px)", lineHeight: 1 }}
-          >
-            Scam Art
-          </h1>
-          <p className="mt-3 text-[18px] leading-[1.65] text-body-2 max-w-[64ch]">
-            What losing everything to a promise looks like, made by the people it happened to.
-            Physical work and NFTs, side by side.
-          </p>
-        </div>
-        <ButtonLink
-          href="mailto:art@btcscam.com?subject=Scam%20Art%20submission"
-          variant="primary"
-          size="lg"
-        >
-          Submit your work
-        </ButtonLink>
-      </div>
+    <div className="page py-10 lg:py-14 fade-up">
+      <PageHeader
+        kicker="Community gallery"
+        title="Scam art"
+        lede="What losing everything to a promise looks like, made by the people it happened to. Physical work and NFTs, side by side."
+        aside={
+          <ButtonLink href="mailto:art@btcscam.com?subject=Scam%20Art%20submission" variant="primary">
+            Submit your work
+          </ButtonLink>
+        }
+      />
 
-      {/* ── The wall (v4 grid) ── */}
+      {/* ── The wall ── */}
       {pieces.length === 0 ? (
-        <div className="mt-[26px]">
-          <EmptyState
-            title="The gallery is being hung"
-            hint="No pieces published yet. Send us your posters, memes and paintings — the sharpest work goes on the wall."
-            action={
-              <ButtonLink href="mailto:art@btcscam.com?subject=Scam%20Art%20submission">
-                Submit your art
-              </ButtonLink>
-            }
-          />
-        </div>
-      ) : (
-        <div
-          className="grid mt-[26px]"
-          style={{ gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 22 }}
-        >
-          {pieces.map((art) => (
-            <figure
-              key={art.id}
-              className="border border-ink bg-card transition-transform duration-150 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[6px_6px_0_var(--ink)]"
+        <EmptyState
+          title="The gallery is being hung"
+          hint="No pieces published yet. Send us your posters, memes and paintings. The sharpest work goes on the wall."
+          action={
+            <ButtonLink
+              href="mailto:art@btcscam.com?subject=Scam%20Art%20submission"
+              variant="ghost"
+              size="sm"
             >
+              Submit your art
+            </ButtonLink>
+          }
+        />
+      ) : (
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {pieces.map((art) => (
+            <figure key={art.id} className="flex flex-col border border-rule bg-card">
               <div
-                className="border-b border-ink bg-surface-alt bg-cover bg-center"
+                className="border-b border-rule bg-surface-alt bg-cover bg-center"
                 style={{
                   aspectRatio: "4/5",
                   ...(art.imageUrl ? { backgroundImage: `url(${art.imageUrl})` } : {}),
@@ -71,19 +54,19 @@ export default async function ScamArtPage() {
                 role="img"
                 aria-label={`${art.title} by ${art.artist}`}
               />
-              <figcaption className="px-4 py-3.5">
-                <h3 className="font-display text-[21px]">{art.title}</h3>
+              <figcaption className="flex flex-1 flex-col p-5">
+                <h2 className="font-display text-[19px] leading-[1.3] text-ink">{art.title}</h2>
                 {art.description && (
                   <p
-                    className="mt-1.5 text-[16px] leading-[1.55] text-body-2"
+                    className="mt-2 text-[15px] leading-[1.55] text-body-2"
                     style={{ textWrap: "pretty" }}
                   >
                     {art.description}
                   </p>
                 )}
-                <div className="mt-2.5 pt-2.5 border-t border-rule flex justify-between gap-2.5 flex-wrap">
-                  <span className="eyebrow text-body-2 font-semibold">{art.artist}</span>
-                  <span className="eyebrow">{art.imageLabel}</span>
+                <div className="mt-auto flex flex-wrap justify-between gap-x-3 gap-y-1 pt-4 text-[13px]">
+                  <span className="font-semibold text-body-2">{art.artist}</span>
+                  <span className="text-meta">{art.imageLabel}</span>
                 </div>
               </figcaption>
             </figure>
@@ -91,14 +74,15 @@ export default async function ScamArtPage() {
         </div>
       )}
 
-      {/* ── Open call band (v4) ── */}
-      <div className="mt-[30px] border border-ink bg-dark px-6 py-5 flex flex-wrap items-center justify-between gap-y-3 gap-x-7">
-        <span className="font-sans font-bold text-[16px] tracking-[.05em] text-brand">
-          OPEN CALL — ISSUE 04 COVER
-        </span>
-        <span className="text-[16px] text-ticker">
-          ARTISTS KEEP 70% OF SALES · 30% FUNDS THE WATCH
-        </span>
+      {/* ── Open call ── */}
+      <div className="mt-14 flex flex-wrap items-center justify-between gap-x-10 gap-y-3 border border-rule bg-surface-dim p-6">
+        <div>
+          <div className="kicker text-accent">Open call</div>
+          <div className="mt-1.5 font-display text-[20px] leading-[1.25] text-ink">Issue 04 cover</div>
+        </div>
+        <p className="text-[15px] leading-[1.6] text-body-2">
+          Artists keep 70% of sales. 30% funds the watch.
+        </p>
       </div>
     </div>
   );

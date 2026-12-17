@@ -55,7 +55,7 @@ export function VoteButtons({
     });
   }
 
-  // v4 thread screen: big ghost UPVOTE button — 1px ink border, hover surface-alt.
+  // Thread: an outline button that fills with ink once the vote is cast.
   if (targetType === "thread") {
     return (
       <button
@@ -65,19 +65,19 @@ export function VoteButtons({
         onClick={() => cast(1)}
         disabled={pending}
         title={err ?? undefined}
-        className={`inline-flex items-center gap-[7px] px-4 py-2 font-sans font-bold text-[14px] uppercase tracking-[.05em] border cursor-pointer select-none disabled:opacity-50 ${
+        className={`inline-flex min-h-11 items-center gap-2 px-5 py-2 text-[15px] font-semibold border cursor-pointer select-none disabled:opacity-50 ${
           vote === 1
-            ? "border-brand bg-masthead text-ink"
-            : "border-ink bg-transparent text-ink hover:bg-surface-alt"
+            ? "border-ink bg-ink text-paper"
+            : "border-ink bg-transparent text-ink hover:bg-ink hover:text-paper"
         }`}
       >
         <ArrowUpIcon />
-        Upvote · {num(score)}
+        {vote === 1 ? "Upvoted" : "Upvote"} · {num(score)}
       </button>
     );
   }
 
-  // v4 comment vote: quiet button with arrow — text-body-2, hover surface-alt.
+  // Comment: a quiet button; an ink outline marks a cast vote.
   return (
     <button
       type="button"
@@ -86,9 +86,9 @@ export function VoteButtons({
       onClick={() => cast(1)}
       disabled={pending}
       title={err ?? undefined}
-      className={`inline-flex items-center gap-1.5 px-3 py-1.5 font-sans font-bold text-[14px] border cursor-pointer select-none disabled:opacity-50 ${
+      className={`inline-flex min-h-9 items-center gap-1.5 px-3 py-1.5 text-[14px] font-semibold border cursor-pointer select-none disabled:opacity-50 ${
         vote === 1
-          ? "border-brand bg-masthead text-ink"
+          ? "border-ink bg-transparent text-ink"
           : "border-transparent bg-transparent text-body-2 hover:bg-surface-alt hover:text-ink"
       }`}
     >

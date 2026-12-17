@@ -1,11 +1,13 @@
 "use client";
 
 import { useActionState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { resetPasswordAction, type AuthState } from "@/actions/auth";
-import { Button, ButtonLink } from "@/components/ui";
+import { Button } from "@/components/ui";
 
+const LABEL = "mb-1.5 block text-[14px] font-medium text-ink";
 const INPUT =
-  "w-full border border-ink bg-paper px-3.5 py-3 text-[16px] font-sans focus:outline-none focus:bg-card";
+  "w-full h-12 px-3.5 border border-line-strong bg-card text-[16px] text-ink outline-none focus:border-ink";
 
 const subscribe = (onChange: () => void) => {
   window.addEventListener("hashchange", onChange);
@@ -27,9 +29,11 @@ export function ResetForm({ minLength }: { minLength: number }) {
           This page only works when opened from a password-reset link. If yours was cut short, copy
           the whole link again and paste it into the address bar.
         </p>
-        <ButtonLink href="/login" variant="ghost" size="md" full className="mt-6">
-          Back to log in
-        </ButtonLink>
+        <p className="mt-6 border-t border-rule pt-5 text-[14px]">
+          <Link href="/login" className="font-semibold text-accent hover:underline underline-offset-4">
+            Back to log in
+          </Link>
+        </p>
       </>
     );
 
@@ -38,10 +42,10 @@ export function ResetForm({ minLength }: { minLength: number }) {
       <p className="mt-3 text-[16px] leading-[1.6] text-body-2" style={{ textWrap: "pretty" }}>
         Pick a new password for your account. Anyone still logged in to it will be logged out.
       </p>
-      <form action={action} className="mt-6 space-y-4">
+      <form action={action} className="mt-6 space-y-5">
         <input type="hidden" name="token" value={token} />
         <label className="block">
-          <span className="kicker block mb-2">New password</span>
+          <span className={LABEL}>New password</span>
           <input
             name="next"
             type="password"
@@ -50,10 +54,10 @@ export function ResetForm({ minLength }: { minLength: number }) {
             autoComplete="new-password"
             className={INPUT}
           />
-          <span className="mt-1.5 block text-[14px] text-meta">At least {minLength} characters.</span>
+          <span className="mt-1.5 block text-[13px] text-meta">At least {minLength} characters.</span>
         </label>
         <label className="block">
-          <span className="kicker block mb-2">New password again</span>
+          <span className={LABEL}>New password again</span>
           <input
             name="confirm"
             type="password"
@@ -64,7 +68,7 @@ export function ResetForm({ minLength }: { minLength: number }) {
           />
         </label>
         {state?.error && (
-          <p role="alert" className="text-[14px] font-bold leading-[1.5] text-danger">
+          <p role="alert" className="text-[14px] leading-[1.5] text-danger">
             {state.error}
           </p>
         )}

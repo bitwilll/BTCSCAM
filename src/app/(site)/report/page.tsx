@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getSession } from "@/lib/auth";
-import { Container, Kicker } from "@/components/ui";
+import { PageHeader } from "@/components/ui";
 import { ReportForm } from "./_components/ReportForm";
 
 export const dynamic = "force-dynamic";
@@ -11,25 +11,16 @@ export const metadata: Metadata = {
     "File a crypto-scam report with the community. Name the operation, share addresses and evidence — our triage team verifies and adds it to the public database.",
 };
 
-const STEPS: { num: string; label: string }[] = [
-  { num: "01", label: "CATEGORY" },
-  { num: "02", label: "DETAILS" },
-  { num: "03", label: "REVIEW" },
-];
-
-const NEXT_STEPS: { num: string; title: string; body: string }[] = [
+const NEXT_STEPS: { title: string; body: string }[] = [
   {
-    num: "01",
     title: "Triage",
     body: "An analyst reviews your report, checks the addresses on-chain, and matches it against known operations.",
   },
   {
-    num: "02",
     title: "Verification",
     body: "If it checks out, the community verifies it and the scam is logged in the public database.",
   },
   {
-    num: "03",
     title: "Follow-up",
     body: "We may email you for more detail. Confirmed reports feed alerts that warn the next potential victim.",
   },
@@ -50,24 +41,15 @@ export default async function ReportPage({
   const initialScamName = typeof sp.scam === "string" ? sp.scam : "";
 
   return (
-    <Container className="pt-9 pb-16 fade-up">
-      {/* ── Header (v4 case intake) ── */}
-      <header>
-        <Kicker color="muted">Case intake</Kicker>
-        <h1
-          className="font-display text-ink mt-2"
-          style={{ fontSize: "clamp(32px,4.5vw,52px)", lineHeight: 1.1, textWrap: "balance" }}
-        >
-          Report a scam.
-        </h1>
-        <p
-          className="mt-3 text-[18px] leading-[1.65] text-body-2 max-w-[60ch]"
-          style={{ textWrap: "pretty" }}
-        >
-          {user ? (
+    <div className="page py-10 lg:py-14 fade-up">
+      <PageHeader
+        kicker="Get help"
+        title="Report a scam"
+        lede={
+          user ? (
             <>
-              Welcome back, <span className="text-ink font-semibold">{user.displayName}</span>.
-              Three minutes of your detail becomes the community&rsquo;s early warning — every case
+              Welcome back, <span className="font-semibold text-ink">{user.displayName}</span>.
+              Three minutes of your detail becomes the community&rsquo;s early warning. Every case
               you file sharpens the picture.
             </>
           ) : (
@@ -75,24 +57,11 @@ export default async function ReportPage({
               Three minutes of your detail becomes the community&rsquo;s early warning. Anonymous
               by default; evidence beats adjectives.
             </>
-          )}
-        </p>
-        <div className="mt-6 flex flex-wrap gap-2">
-          {STEPS.map((s, i) => (
-            <div
-              key={s.num}
-              className={`flex items-center gap-2 px-4 py-2.5 border font-sans font-bold text-[16px] ${
-                i === 0 ? "border-ink bg-ink text-paper" : "border-rule bg-card text-body-2"
-              }`}
-            >
-              <span>{s.num}</span>
-              <span>{s.label}</span>
-            </div>
-          ))}
-        </div>
-      </header>
+          )
+        }
+      />
 
-      <div className="mt-9 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12">
+      <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         {/* ── Form ── */}
         <div className="min-w-0">
           <ReportForm
@@ -103,57 +72,52 @@ export default async function ReportPage({
           />
         </div>
 
-        {/* ── Right rail ── */}
-        <aside className="lg:border-l lg:border-rule lg:pl-8">
-          <div className="flex items-center gap-[18px]">
-            <h2 className="kicker text-ink shrink-0">What happens next</h2>
-            <div className="flex-1 border-t border-ink" />
+        {/* ── What happens next, and staying safe ── */}
+        <aside className="flex flex-col gap-6">
+          <div className="border border-rule bg-card p-6">
+            <h2 className="kicker text-accent">What happens next</h2>
+            <ol className="mt-4 flex flex-col gap-4">
+              {NEXT_STEPS.map((s, i) => (
+                <li key={s.title} className="flex gap-3.5">
+                  <span className="grid h-7 w-7 flex-none place-items-center rounded-full bg-ink text-[13px] font-bold text-paper">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <div className="text-[15px] font-semibold text-ink">{s.title}</div>
+                    <p className="mt-0.5 text-[14px] leading-[1.5] text-body-2">{s.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
-          <ol className="mt-4 flex flex-col gap-3.5">
-            {NEXT_STEPS.map((s) => (
-              <li key={s.num} className="flex gap-3 text-[16px] leading-[1.5]">
-                <span className="font-bold text-accent shrink-0">{s.num}</span>
-                <span className="text-body-2">
-                  <span className="font-bold text-ink">{s.title}.</span> {s.body}
-                </span>
-              </li>
-            ))}
-          </ol>
 
-          <div className="mt-8 bg-warn text-warn-fg p-5">
-            <div className="kicker">Never share your seed phrase</div>
-            <p className="mt-2 text-[16px] leading-[1.6]">
-              No one legitimate — not us, not &ldquo;support&rdquo;, not a recovery agent — will
-              ever ask for your seed phrase or private keys.
+          <div className="bg-warn p-6 text-warn-fg">
+            <h2 className="kicker">Never share your seed phrase</h2>
+            <p className="mt-2 text-[15px] leading-[1.6]">
+              No one legitimate (not us, not &ldquo;support&rdquo;, not a recovery agent) will ever
+              ask for your seed phrase or private keys.
             </p>
           </div>
 
-          <div className="mt-8">
-            <div className="flex items-center gap-[18px]">
-              <h2 className="kicker text-ink shrink-0">Stay safe</h2>
-              <div className="flex-1 border-t border-ink" />
-            </div>
+          <div className="border border-rule bg-card p-6">
+            <h2 className="kicker text-meta">Stay safe</h2>
             <ul className="mt-4 flex flex-col gap-3">
               {SAFETY_TIPS.map((tip, i) => (
-                <li key={i} className="flex gap-3 text-[16px] leading-[1.5] text-body-2">
-                  <span
-                    className="mt-[7px] inline-block w-2 h-2 bg-brand shrink-0"
-                    aria-hidden="true"
-                  />
+                <li key={i} className="flex gap-3 text-[15px] leading-[1.5] text-body-2">
+                  <span className="mt-[8px] inline-block h-1.5 w-1.5 flex-none bg-brand" aria-hidden="true" />
                   <span>{tip}</span>
                 </li>
               ))}
             </ul>
-          </div>
-
-          <div className="mt-8 border border-rule bg-surface-dim p-5">
-            <Kicker color="muted">Confidential</Kicker>
-            <p className="mt-2 text-[16px] leading-[1.6] text-meta">
-              Your email is never published. We use it only to follow up on your report.
-            </p>
+            <div className="mt-5 border-t border-rule pt-4">
+              <div className="kicker text-meta">Confidential</div>
+              <p className="mt-1.5 text-[14px] leading-[1.55] text-meta">
+                Your email is never published. We use it only to follow up on your report.
+              </p>
+            </div>
           </div>
         </aside>
       </div>
-    </Container>
+    </div>
   );
 }

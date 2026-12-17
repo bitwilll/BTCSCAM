@@ -163,7 +163,7 @@ export function ChatWidget({
 
   return (
     <>
-      {/* FAB */}
+      {/* Launcher */}
       <button
         onClick={() => toggle(!open)}
         aria-label={
@@ -174,21 +174,21 @@ export function ChatWidget({
               : "Message the watchdesk"
         }
         aria-expanded={open}
-        className="fixed right-5 bottom-5 z-[290] w-14 h-14 rounded-full bg-ink border-0 text-paper flex items-center justify-center cursor-pointer shadow-[0_6px_20px_rgba(16,16,16,.3)] transition-transform hover:scale-106 hover:shadow-[0_10px_28px_rgba(16,16,16,.4)]"
+        className="fixed right-5 bottom-5 z-[290] flex h-[52px] w-[52px] cursor-pointer items-center justify-center rounded-full border border-paper/25 bg-ink text-paper shadow-overlay hover:bg-action-hover"
       >
         {open ? (
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M18 6 6 18" />
             <path d="m6 6 12 12" />
           </svg>
         ) : (
           <>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
             </svg>
             {unread > 0 && (
               <span
-                className="absolute -top-1 -right-1 min-w-6 h-6 px-1.5 rounded-full bg-danger text-white border-2 border-paper font-sans font-bold text-[14px] leading-none flex items-center justify-center"
+                className="absolute -top-1 -right-1 flex h-[22px] min-w-[22px] items-center justify-center rounded-full border border-paper bg-danger px-1.5 font-sans text-[12px] font-bold leading-none text-white"
                 aria-hidden="true"
               >
                 {unread > 9 ? "9+" : unread}
@@ -206,43 +206,46 @@ export function ChatWidget({
           onKeyDown={(e) => {
             if (e.key === "Escape") toggle(false);
           }}
-          className="fixed right-5 bottom-24 z-[290] w-[min(370px,calc(100vw-40px))] max-h-[calc(100dvh-7rem)] bg-card border border-ink shadow-overlay flex flex-col fade-up-fast"
+          className="fixed right-5 bottom-[88px] z-[290] flex max-h-[calc(100dvh-7rem)] w-[min(380px,calc(100vw-40px))] flex-col border border-rule bg-card shadow-overlay fade-up-fast"
         >
-          <div className="bg-dark text-paper px-4 py-3 flex justify-between items-center gap-2.5 shrink-0">
-            <span className="font-sans font-bold text-[16px] tracking-[.05em]">MESSAGE THE WATCHDESK</span>
+          <div className="flex shrink-0 items-center justify-between gap-2.5 border-b border-rule py-2 pl-4 pr-2">
+            <span className="font-display text-[18px] text-ink">Watchdesk chat</span>
             <button
               onClick={() => toggle(false)}
               aria-label="Close chat"
-              className="bg-transparent border border-body-2 text-paper font-sans font-bold text-[14px] px-2 py-0.5 cursor-pointer hover:border-paper"
+              className="inline-grid h-9 w-9 cursor-pointer place-items-center border-0 bg-transparent text-body-2 hover:bg-surface-dim hover:text-ink"
             >
-              ✕
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
             </button>
           </div>
 
           <div
             ref={scrollRef}
-            className="min-h-0 max-h-[340px] overflow-y-auto p-4 flex flex-col gap-2.5 bg-paper"
+            className="flex max-h-[340px] min-h-0 flex-col gap-3 overflow-y-auto bg-surface-dim p-4"
           >
-            <p className="text-[14px] leading-normal text-body-2 border border-rule bg-card px-3 py-2.5">
+            <p className="border border-rule bg-card px-3 py-2.5 text-[14px] leading-normal text-body-2">
               What you send here goes to the staff inbox, where a volunteer reads and answers it. Nobody
               watches this chat around the clock, so a reply can take hours.{" "}
               {signedIn
                 ? "It appears here whenever you are signed in, so check back."
                 : "It appears here, in this browser, so check back."}{" "}
-              <span className="font-bold text-ink">
+              <span className="font-semibold text-ink">
                 Never send a seed phrase, private key or password, not even to us.
               </span>
             </p>
 
-            <div className="flex flex-col gap-2.5" aria-live="polite">
+            <div className="flex flex-col gap-3" aria-live="polite">
               {messages.map((m) => (
                 <div key={m.id} className={m.fromStaff ? "" : "text-right"}>
-                  <div className="text-[14px] text-meta mb-0.5">
+                  <div className="mb-1 text-[13px] text-meta">
                     {m.fromStaff ? "Watchdesk" : "You"} · {stamp(m.at)}
                   </div>
                   <div
-                    className={`inline-block max-w-[85%] text-left px-3 py-2 text-[16px] leading-normal whitespace-pre-wrap [overflow-wrap:anywhere] ${
-                      m.fromStaff ? "bg-surface-alt text-ink" : "bg-ink text-paper"
+                    className={`inline-block max-w-[85%] border px-3 py-2 text-left text-[15px] leading-normal whitespace-pre-wrap [overflow-wrap:anywhere] ${
+                      m.fromStaff ? "border-rule bg-card text-ink" : "border-ink bg-ink text-paper"
                     }`}
                   >
                     {m.body}
@@ -251,7 +254,7 @@ export function ChatWidget({
               ))}
             </div>
 
-            <div role="status" className="text-[14px] leading-normal text-meta empty:hidden">
+            <div role="status" className="text-[13px] leading-normal text-meta empty:hidden">
               {sending
                 ? "Sending…"
                 : closed
@@ -262,20 +265,20 @@ export function ChatWidget({
             </div>
 
             {error && (
-              <p role="alert" className="text-[14px] leading-normal font-bold text-danger">
+              <p role="alert" className="text-[14px] leading-normal text-danger">
                 {error}
               </p>
             )}
           </div>
 
-          <div className="px-3 py-2.5 bg-warn text-warn-fg text-[14px] leading-normal border-t border-rule shrink-0">
-            <span className="font-bold">Money moved just now? Do not wait for a reply.</span> Stop contact,
+          <div className="shrink-0 border-t border-rule bg-warn px-4 py-2.5 text-[13px] leading-normal text-warn-fg">
+            <span className="font-semibold">Money moved just now? Do not wait for a reply.</span> Stop contact,
             screenshot everything and{" "}
-            <Link href="/report" onClick={() => toggle(false)} className="font-bold underline underline-offset-2">
+            <Link href="/report" onClick={() => toggle(false)} className="font-semibold underline underline-offset-2">
               file a report
             </Link>
             , or{" "}
-            <Link href="/consultation" onClick={() => toggle(false)} className="font-bold underline underline-offset-2">
+            <Link href="/consultation" onClick={() => toggle(false)} className="font-semibold underline underline-offset-2">
               ask for a consultation
             </Link>
             .
@@ -286,7 +289,7 @@ export function ChatWidget({
               e.preventDefault();
               void send();
             }}
-            className="flex gap-2 p-3 border-t-2 border-ink bg-card shrink-0"
+            className="flex shrink-0 gap-2 border-t border-rule bg-card p-3"
           >
             <label htmlFor="chat-draft" className="sr-only">
               Your message
@@ -311,41 +314,41 @@ export function ChatWidget({
               rows={2}
               placeholder="Type a message…"
               aria-invalid={overLimit}
-              className="flex-1 min-w-0 border border-ink px-3 py-2 bg-paper text-ink text-[16px] leading-snug outline-ink resize-none placeholder:text-meta"
+              className="min-w-0 flex-1 resize-none border border-line-strong bg-card px-3.5 py-2.5 text-[16px] leading-snug text-ink outline-none placeholder:text-faint focus:border-ink"
             />
             <button
               type="submit"
               disabled={sending || overLimit || !draft.trim()}
-              className="px-4 font-sans font-bold text-[14px] bg-ink text-paper border border-ink cursor-pointer hover:bg-action-hover disabled:opacity-50 disabled:cursor-not-allowed"
+              className="cursor-pointer border border-ink bg-ink px-4 font-sans text-[15px] font-semibold text-paper hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {sending ? "…" : "SEND"}
+              {sending ? "…" : "Send"}
             </button>
           </form>
 
-          <div className="px-3 py-2 bg-surface-dim border-t border-rule text-[14px] leading-normal text-meta shrink-0">
+          <div className="shrink-0 border-t border-rule bg-card px-4 py-2 text-[13px] leading-normal text-meta">
             {overLimit ? (
-              <span className="font-bold text-danger-deep">
+              <span className="font-semibold text-danger-deep">
                 {draft.length.toLocaleString("en-US")} of {CHAT_MAX_LENGTH.toLocaleString("en-US")} characters. Shorten
                 it to send.
               </span>
             ) : confirmForget ? (
               <span>
                 Remove this chat from view? Staff keep what you sent, but you will not see a reply here.{" "}
-                <button type="button" onClick={() => void forget()} className="font-bold text-danger-deep underline underline-offset-2 cursor-pointer">
+                <button type="button" onClick={() => void forget()} className="cursor-pointer font-semibold text-danger-deep underline underline-offset-2">
                   Remove
                 </button>{" "}
-                <button type="button" onClick={() => setConfirmForget(false)} className="font-bold text-ink underline underline-offset-2 cursor-pointer">
+                <button type="button" onClick={() => setConfirmForget(false)} className="cursor-pointer font-semibold text-ink underline underline-offset-2">
                   Keep
                 </button>
               </span>
             ) : (
               <span className="flex flex-wrap justify-between gap-x-3 gap-y-1">
-                <span className="uppercase tracking-[.02em]">Answered by volunteers · not instant</span>
+                <span>Answered by volunteers, not instant</span>
                 {hasConversation && (
                   <button
                     type="button"
                     onClick={() => setConfirmForget(true)}
-                    className="underline underline-offset-2 cursor-pointer hover:text-ink"
+                    className="cursor-pointer underline underline-offset-2 hover:text-ink"
                   >
                     Remove this chat
                   </button>

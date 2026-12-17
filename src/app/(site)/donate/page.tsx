@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { prisma } from "@/lib/db";
-import { Avatar, ButtonLink, SectionHeader, StatBlock, Tag } from "@/components/ui";
+import { Avatar, ButtonLink, PageHeader, SectionHeader, Tag } from "@/components/ui";
 import { CryptoPay } from "@/components/crypto/CryptoPay";
 import { CopyButton } from "@/components/crypto/CopyButton";
 import { usd, compactUsd, num, timeAgo } from "@/lib/format";
@@ -22,6 +23,27 @@ const IMPACT_LINES: [string, string][] = [
   ["$10", "keeps the wallet checker free for a day"],
 ];
 
+const WAYS = [
+  {
+    title: "Your art",
+    text: "Hang in the Scam Art gallery. Auction proceeds split 70/30 with the watch.",
+    href: "/scam-art",
+    cta: "Submit to gallery",
+  },
+  {
+    title: "Your time",
+    text: "Verify reports, moderate threads, translate alerts. Two hours a week moves the queue.",
+    href: "/forum",
+    cta: "Join the roster",
+  },
+  {
+    title: "Your share",
+    text: "Forward the Rug Report, repost alerts. Reach is protection: every share is a reader who doesn't get drained.",
+    href: "/rug-report",
+    cta: "Copy the share kit",
+  },
+];
+
 export default async function DonatePage() {
   const [recent, confirmedAgg, supporterCount, confirmedCount, btcRow, methods] = await Promise.all([
     prisma.donation.findMany({ orderBy: { createdAt: "desc" }, take: 12 }),
@@ -37,163 +59,157 @@ export default async function DonatePage() {
 
   const confirmedCents = confirmedAgg._sum.amountUsd ?? 0;
 
-  return (
-    <div className="mx-auto w-full max-w-[1360px] px-6 pt-9 fade-up">
-      <div className="kicker text-meta">Donate us · Keep the watch funded</div>
-      <h1
-        className="mt-2 font-display text-ink"
-        style={{ fontSize: "clamp(32px,4.5vw,52px)", lineHeight: 1.1, textWrap: "balance" }}
-      >
-        Independent, community-funded, no advertisers.
-      </h1>
-      <p
-        className="mt-3 max-w-[62ch] text-[18px] leading-[1.65] text-body-2"
-        style={{ textWrap: "pretty" }}
-      >
-        No ads, no tokens, no VC. The watch runs on what the community puts in — money is only one
-        of the four currencies.
-      </p>
+  const impact = [
+    { value: "100%", label: "Community-funded", sub: "reader-supported, always" },
+    { value: "0", label: "Advertisers", sub: "never any" },
+    {
+      value: compactUsd(confirmedCents / 100),
+      label: "Confirmed raised",
+      sub: `${num(confirmedCount)} confirmed gifts`,
+    },
+    { value: num(supporterCount), label: "Supporters", sub: "pledges on record" },
+  ];
 
-      {/* ── Impact strip (mono numbers) ── */}
-      <div className="mt-5 flex flex-wrap gap-x-9 gap-y-3.5 border-t border-b border-t-ink border-b-rule py-3.5">
+  return (
+    <div className="page py-10 lg:py-14 fade-up">
+      <PageHeader
+        kicker="Donate"
+        title="Independent, community-funded, no advertisers."
+        lede="No ads, no tokens, no VC. The watch runs on what the community puts in. Money is only one of the four currencies."
+        aside={
+          <ButtonLink href="#send-crypto" variant="primary" size="lg">
+            Send crypto
+          </ButtonLink>
+        }
+      />
+
+      {/* ── What a gift pays for ── */}
+      <dl className="grid gap-px border border-rule bg-rule sm:grid-cols-3">
         {IMPACT_LINES.map(([amount, what]) => (
-          <span key={amount} className="text-[16px] text-body-2">
-            <span className="mono font-semibold text-[16px] text-ink">{amount}</span> {what}
-          </span>
+          <div key={amount} className="bg-card p-6">
+            <dt className="font-display text-[32px] leading-none text-ink">{amount}</dt>
+            <dd className="mt-2 text-[15px] leading-[1.5] text-body-2">{what}</dd>
+          </div>
         ))}
-      </div>
+      </dl>
 
       {/* ── Four ways to give ── */}
-      <div
-        className="mt-6 grid gap-[18px]"
-        style={{ gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))" }}
-      >
-        <div className="flex flex-col gap-2.5 border border-ink bg-card p-[22px]">
-          <div className="font-sans font-bold text-[18px] text-accent">01</div>
-          <div className="font-display text-[24px] text-ink">Your art</div>
-          <p className="flex-1 text-[16px] leading-[1.55] text-body-2">
-            Hang in the Scam Art gallery. Auction proceeds split 70/30 with the watch.
-          </p>
-          <ButtonLink href="/scam-art" variant="primary" size="md">
-            Submit to gallery →
-          </ButtonLink>
-        </div>
-
-        <div className="flex flex-col gap-2.5 border border-ink bg-card p-[22px]">
-          <div className="font-sans font-bold text-[18px] text-accent">02</div>
-          <div className="font-display text-[24px] text-ink">Your time</div>
-          <p className="flex-1 text-[16px] leading-[1.55] text-body-2">
-            Verify reports, moderate threads, translate alerts. Two hours a week moves the queue.
-          </p>
-          <ButtonLink href="/forum" variant="ghost" size="md">
-            Join the roster →
-          </ButtonLink>
-        </div>
-
-        <div className="flex flex-col gap-2.5 border border-ink bg-card p-[22px]">
-          <div className="font-sans font-bold text-[18px] text-accent">03</div>
-          <div className="font-display text-[24px] text-ink">Your share</div>
-          <p className="flex-1 text-[16px] leading-[1.55] text-body-2">
-            Forward the Rug Report, repost alerts. Reach is protection — every share is a reader who
-            doesn&apos;t get drained.
-          </p>
-          <ButtonLink href="/rug-report" variant="ghost" size="md">
-            Copy the share kit →
-          </ButtonLink>
-        </div>
-
-        <div className="flex flex-col gap-2.5 border border-ink bg-dark p-[22px] text-[#E9E5DA]">
-          <div className="font-sans font-bold text-[18px] text-brand">04</div>
-          <div className="font-display text-[24px] text-paper">Your crypto</div>
-          <p className="flex-1 text-[16px] leading-[1.55] text-ticker">
-            On-chain, transparent, auditable — the donation wallet is public and every outflow is
-            published.
-          </p>
-          {btcWallet && btcQr ? (
-            <>
-              <div className="flex flex-wrap items-start gap-4">
-                <div
-                  role="img"
-                  aria-label="QR code for the BTCSCAM Bitcoin donation address"
-                  className="h-[132px] w-[132px] flex-none bg-white p-1 [&_svg]:h-full [&_svg]:w-full"
-                  dangerouslySetInnerHTML={{ __html: btcQr }}
-                />
-                <div className="min-w-0 flex-1 basis-[160px]">
-                  <div className="kicker text-ticker">Bitcoin · {btcWallet.network}</div>
-                  <code className="mono mt-2 block border border-dark-line bg-[#12120D] px-3 py-2.5 font-semibold text-[15px] leading-[1.5] text-brand [overflow-wrap:anywhere]">
-                    {btcWallet.address}
-                  </code>
+      <section className="mt-14">
+        <SectionHeader title="Four ways to give" />
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+          <div className="grid content-start gap-px border border-rule bg-rule">
+            {WAYS.map((w, i) => (
+              <div key={w.title} className="flex gap-5 bg-card p-6">
+                <span className="kicker flex-none pt-1 text-accent">0{i + 1}</span>
+                <div className="min-w-0">
+                  <h3 className="font-display text-[20px] leading-[1.25] text-ink">{w.title}</h3>
+                  <p className="mt-1.5 text-[15px] leading-[1.55] text-body-2">{w.text}</p>
+                  <Link
+                    href={w.href}
+                    className="mt-3 inline-block text-[14px] font-semibold text-accent hover:underline underline-offset-4"
+                  >
+                    {w.cta} →
+                  </Link>
                 </div>
               </div>
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="bg-paper text-ink">
-                  <CopyButton value={btcWallet.address} label="Copy address" />
-                </div>
-                <a href="#send-crypto" className="text-[14px] text-ticker underline underline-offset-4 hover:text-paper">
-                  Other assets ↓
-                </a>
-              </div>
-            </>
-          ) : (
-            <a
-              href="#send-crypto"
-              className="kicker inline-flex items-center gap-1 self-start border border-brand px-4 py-2.5 text-paper hover:bg-paper hover:text-ink"
-            >
-              Send crypto ↓
-            </a>
-          )}
-        </div>
-      </div>
-
-      <p className="mt-6 text-[16px] text-meta">
-        DONATIONS FUND: OPEN-SOURCE CHARITIES · BTC EDUCATION · CRYPTO-CENTRIC APPS + HARDWARE ·
-        BOOKS + VIDEO PRODUCTION
-      </p>
-
-      {/* ── Send + pledge + supporters wall ── */}
-      <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_380px]">
-        <div className="min-w-0">
-          <div id="send-crypto" className="scroll-mt-24">
-            <SectionHeader title="Send crypto directly" />
-            <p className="mb-4 max-w-[62ch] text-[16px] leading-[1.6] text-body-2">
-              Pick an asset, scan the code or copy the address, and send any amount from your own
-              wallet. Addresses are shown below — we never DM you one.
-            </p>
-            <CryptoPay />
+            ))}
           </div>
 
-          <div className="mt-10">
-            <SectionHeader title="Record your pledge" />
-            <p className="mb-4 max-w-[62ch] text-[16px] leading-[1.6] text-body-2">
-              Optional, but it helps us match incoming transactions, send a receipt, and put your
-              name on the supporters wall. All fields are optional — give anonymously if you like.
-            </p>
-            <div className="border border-ink bg-card p-6 sm:p-8">
-              <DonationPledgeForm methods={methods.length ? methods : undefined} />
+          <div className="flex gap-5 border border-rule bg-card p-6">
+            <span className="kicker flex-none pt-1 text-accent">04</span>
+            <div className="min-w-0 flex-1">
+              <h3 className="font-display text-[20px] leading-[1.25] text-ink">Your crypto</h3>
+              <p className="mt-1.5 text-[15px] leading-[1.55] text-body-2">
+                On-chain, transparent, auditable. The donation wallet is public and every outflow is
+                published.
+              </p>
+              {btcWallet && btcQr ? (
+                <>
+                  <div className="mt-5 flex flex-wrap items-start gap-4">
+                    <div
+                      role="img"
+                      aria-label="QR code for the BTCSCAM Bitcoin donation address"
+                      className="h-[132px] w-[132px] flex-none border border-rule bg-white p-1.5 [&_svg]:h-full [&_svg]:w-full"
+                      dangerouslySetInnerHTML={{ __html: btcQr }}
+                    />
+                    <div className="min-w-0 flex-1 basis-[180px]">
+                      <div className="kicker text-meta">Bitcoin · {btcWallet.network}</div>
+                      <code className="mono mt-2 block border border-rule bg-surface-dim px-3 py-2.5 text-[14px] leading-[1.5] text-ink [overflow-wrap:anywhere]">
+                        {btcWallet.address}
+                      </code>
+                    </div>
+                  </div>
+                  <div className="mt-4 flex flex-wrap items-center gap-4">
+                    <CopyButton value={btcWallet.address} label="Copy address" />
+                    <a
+                      href="#send-crypto"
+                      className="text-[14px] font-semibold text-accent hover:underline underline-offset-4"
+                    >
+                      Other assets ↓
+                    </a>
+                  </div>
+                </>
+              ) : (
+                <a
+                  href="#send-crypto"
+                  className="mt-3 inline-block text-[14px] font-semibold text-accent hover:underline underline-offset-4"
+                >
+                  Send crypto ↓
+                </a>
+              )}
             </div>
           </div>
         </div>
 
-        <aside className="min-w-0 lg:border-l lg:border-rule lg:pl-8">
+        <p className="mt-5 max-w-[720px] text-[15px] leading-[1.6] text-meta">
+          Donations fund open-source charities, BTC education, crypto-centric apps and hardware,
+          books and video production.
+        </p>
+      </section>
+
+      {/* ── Send + pledge + supporters wall ── */}
+      <div className="mt-16 grid gap-x-12 gap-y-14 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:items-start">
+        <div className="min-w-0">
+          <section id="send-crypto" className="scroll-mt-24">
+            <SectionHeader title="Send crypto directly" />
+            <p className="mb-5 max-w-[720px] text-[16px] leading-[1.6] text-body-2">
+              Pick an asset, scan the code or copy the address, and send any amount from your own
+              wallet. Addresses are shown below. We never DM you one.
+            </p>
+            <CryptoPay />
+          </section>
+
+          <section className="mt-14">
+            <SectionHeader title="Record your pledge" />
+            <p className="mb-5 max-w-[720px] text-[16px] leading-[1.6] text-body-2">
+              Optional, but it helps us match incoming transactions, send a receipt, and put your
+              name on the supporters wall. All fields are optional. Give anonymously if you like.
+            </p>
+            <div className="border border-rule bg-card p-6 sm:p-8">
+              <DonationPledgeForm methods={methods.length ? methods : undefined} />
+            </div>
+          </section>
+        </div>
+
+        <aside className="min-w-0">
           <SectionHeader title="Impact" />
-          <div className="grid grid-cols-2 gap-3">
-            <StatBlock label="Community-funded" value="100%" sub="reader-supported, always" />
-            <StatBlock label="Advertisers" value="0" sub="never any" tone="accent" />
-            <StatBlock
-              label="Confirmed raised"
-              value={compactUsd(confirmedCents / 100)}
-              sub={`${num(confirmedCount)} confirmed gifts`}
-            />
-            <StatBlock label="Supporters" value={num(supporterCount)} sub="pledges on record" />
+          <div className="grid grid-cols-2 gap-px border border-rule bg-rule">
+            {impact.map((s) => (
+              <div key={s.label} className="bg-card p-5">
+                <div className="font-display text-[30px] leading-none text-ink">{s.value}</div>
+                <div className="mt-2 text-[14px] font-medium text-ink">{s.label}</div>
+                <div className="mt-0.5 text-[13px] text-meta">{s.sub}</div>
+              </div>
+            ))}
           </div>
 
-          <div className="mt-8">
-            <SectionHeader title="Supporters wall" />
+          <div className="mt-12">
+            <SectionHeader title="Supporters wall" className="!mb-0" />
             {recent.length === 0 ? (
-              <div className="border border-rule bg-surface-dim p-8 text-center">
-                <p className="font-display text-[24px] text-ink">Be the first.</p>
-                <p className="mt-2 text-[16px] text-meta">
-                  Your name — or &ldquo;Anonymous&rdquo; — will appear here.
+              <div className="mt-5 border border-dashed border-line-strong bg-surface-dim px-6 py-10 text-center">
+                <p className="font-display text-[22px] text-ink">Be the first.</p>
+                <p className="mt-2 text-[15px] text-meta">
+                  Your name, or &ldquo;Anonymous&rdquo;, will appear here.
                 </p>
               </div>
             ) : (
@@ -201,29 +217,22 @@ export default async function DonatePage() {
                 {recent.map((d) => {
                   const name = d.isAnonymous ? "Anonymous" : d.donorName?.trim() || "Anonymous";
                   return (
-                    <div
-                      key={d.id}
-                      className="flex gap-3 border-b border-rule px-1 py-3.5 last:border-0 hover:bg-surface-dim"
-                    >
-                      <Avatar name={name} size={34} />
+                    <div key={d.id} className="flex gap-3 border-b border-rule py-4 last:border-0">
+                      <Avatar name={name} size={36} />
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="truncate font-bold text-ink">{name}</span>
+                          <span className="truncate text-[15px] font-semibold text-ink">{name}</span>
                           {d.amountUsd != null && (
-                            <span className="mono text-[14px] font-semibold text-ink">
-                              {usd(d.amountUsd)}
-                            </span>
+                            <span className="mono text-[14px] text-ink">{usd(d.amountUsd)}</span>
                           )}
-                          <Tag tone={d.status === "confirmed" ? "green" : "outline"}>
-                            {d.status}
-                          </Tag>
+                          <Tag tone={d.status === "confirmed" ? "green" : "outline"}>{d.status}</Tag>
                         </div>
                         {d.message && (
-                          <p className="mt-1 text-[14px] leading-snug text-body-2">
+                          <p className="mt-1 text-[14px] leading-[1.5] text-body-2">
                             &ldquo;{d.message}&rdquo;
                           </p>
                         )}
-                        <p className="mt-1 text-[14px] text-meta">
+                        <p className="mt-1 text-[13px] text-meta">
                           {d.cryptoMethod} · {timeAgo(d.createdAt)}
                         </p>
                       </div>
@@ -235,7 +244,6 @@ export default async function DonatePage() {
           </div>
         </aside>
       </div>
-      <div className="h-4" />
     </div>
   );
 }

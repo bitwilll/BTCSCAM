@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { getSession } from "@/lib/auth";
-import { Container, Tag, SeverityTag, StatBlock, ButtonLink } from "@/components/ui";
+import { Container, PageHeader, SectionHeader, Tag, SeverityTag, ButtonLink } from "@/components/ui";
 import { CopyButton } from "@/components/crypto/CopyButton";
 import { compactUsd, num, byline, timeAgo, toStrArray } from "@/lib/format";
 import { VerificationChip, isStale, StaleNote } from "../_components/verification";
@@ -84,19 +84,23 @@ export default async function ScamDetailPage({ params }: { params: Params }) {
   const staffVerified = entry.status === "confirmed" || entry.status === "frozen";
 
   return (
-    <Container className="pt-8 pb-14 fade-up">
-      {/* Breadcrumb */}
-      <div className="kicker text-meta mb-5">
-        <Link href="/database" className="hover:text-ink hover:underline underline-offset-4">
-          Scam Database
-        </Link>{" "}
-        <span className="text-faint">/</span> {entry.name}
-      </div>
-
-      {/* ── Dossier masthead (v4) ── */}
-      <header className="border-b border-ink pb-6 mb-6">
-        <div className="flex flex-wrap items-center gap-2 mb-3">
-          <Tag tone="black">{entry.type.replace(/-/g, " ")}</Tag>
+    <Container className="py-10 lg:py-14 fade-up">
+      <PageHeader
+        crumbs={[{ label: "Scam Database", href: "/database" }, { label: entry.name }]}
+        kicker={entry.type.replace(/-/g, " ")}
+        title={entry.name}
+        lede={entry.summary}
+        aside={
+          atRisk != null ? (
+            <div className="lg:text-right">
+              <div className="font-display text-[36px] leading-none text-ink">{compactUsd(atRisk)}</div>
+              <div className="mt-2 text-[14px] text-meta">Amount at risk</div>
+              <div className="text-[13px] text-meta">Reported exposure tied to this operation</div>
+            </div>
+          ) : undefined
+        }
+      >
+        <div className="flex flex-wrap items-center gap-2">
           <SeverityTag severity={entry.severity} />
           <VerificationChip status={entry.status} />
           {chains.map((c) => (
@@ -105,55 +109,37 @@ export default async function ScamDetailPage({ params }: { params: Params }) {
             </Tag>
           ))}
         </div>
-        <h1
-          className="font-display text-ink"
-          style={{ fontSize: "clamp(32px,4.5vw,52px)", lineHeight: 1.12, textWrap: "balance" }}
-        >
-          {entry.name}
-        </h1>
-        <p
-          className="mt-4 max-w-2xl text-[18px] leading-[1.6] text-body-2"
-          style={{ textWrap: "pretty" }}
-        >
-          {entry.summary}
-        </p>
-        <div className="mt-4 text-[14px] text-meta uppercase tracking-[.05em] flex flex-wrap gap-x-4 gap-y-1">
+        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[14px] text-meta">
           <span>First seen {byline(entry.firstSeen)}</span>
           <span>Last seen {lastSeen}</span>
           <span>{num(entry.verifiedCount)} verified</span>
         </div>
-      </header>
+        {stale && <StaleNote lastSeen={lastSeen} className="mt-5 max-w-[720px]" />}
+      </PageHeader>
 
-      {/* ── Stale-intel warn strip (v4) ── */}
-      {stale && <StaleNote lastSeen={lastSeen} className="mb-6" />}
-
-      <div className="grid lg:grid-cols-[1fr_320px] gap-10">
+      <div className="grid gap-x-12 gap-y-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         {/* ── Main column ── */}
         <div className="min-w-0">
-          <div className="kicker text-meta">Summary</div>
+          <SectionHeader title="Details" />
           {entry.details ? (
-            <div className="prose-bs mt-2 [overflow-wrap:anywhere]">{renderDetails(entry.details)}</div>
+            <div className="prose-bs [overflow-wrap:anywhere]">{renderDetails(entry.details)}</div>
           ) : (
-            <p className="mt-2 text-[16px] leading-[1.6] text-body-2 max-w-[70ch]">
+            <p className="max-w-[70ch] text-[16px] leading-[1.6] text-body-2">
               No extended write-up yet. Add evidence through{" "}
-              <Link
-                href={`/report?scam=${entry.slug}`}
-                className="text-accent font-bold hover:underline underline-offset-4"
-              >
-                Report a Scam
+              <Link href={`/report?scam=${entry.slug}`} className="link">
+                Report a scam
               </Link>
               .
             </p>
           )}
 
-          {/* Linked wallets (v4: dark mono blocks) */}
-          <section className="mt-10">
-            <div className="kicker text-meta">Linked wallets</div>
+          <section className="mt-14">
+            <SectionHeader title="Linked wallets" />
             {addresses.length > 0 ? (
-              <ul className="flex flex-col gap-1.5 mt-2">
+              <ul className="flex flex-col gap-2">
                 {addresses.map((addr) => (
                   <li key={addr} className="flex items-center gap-2">
-                    <code className="flex-1 min-w-0 mono font-semibold text-[15px] sm:text-[16px] bg-dark text-brand px-3 py-2 break-all">
+                    <code className="min-w-0 flex-1 border border-rule bg-card px-3.5 py-2.5 mono text-[15px] text-ink break-all">
                       {addr}
                     </code>
                     <CopyButton value={addr} label="Copy" />
@@ -161,29 +147,21 @@ export default async function ScamDetailPage({ params }: { params: Params }) {
                 ))}
               </ul>
             ) : (
-              <p className="mt-2 text-[14px] text-meta">No addresses recorded yet.</p>
+              <p className="text-[15px] text-meta">No addresses recorded yet.</p>
             )}
-            <p className="eyebrow mt-3">
-              Verify every address independently before acting · Not financial advice
+            <p className="mt-3 text-[13px] text-meta">
+              Verify every address independently before acting. Not financial advice.
             </p>
           </section>
         </div>
 
         {/* ── Sidebar ── */}
-        <aside className="flex flex-col gap-6">
-          {atRisk != null && (
-            <StatBlock
-              dark
-              label="Amount at risk"
-              value={compactUsd(atRisk)}
-              sub="reported exposure tied to this operation"
-            />
-          )}
-
-          <div>
-            <div className="kicker text-meta">Community verdict</div>
-            <p className="mt-2 mb-2.5 text-[14px] text-meta">
-              {num(entry.verifiedCount)} watchmen have corroborated this entry.
+        <aside className="flex min-w-0 flex-col gap-6">
+          <div className="border border-rule bg-card p-6">
+            <h2 className="kicker text-accent">Community verdict</h2>
+            <p className="mt-2 mb-4 text-[15px] leading-[1.55] text-body-2">
+              {num(entry.verifiedCount)} community{" "}
+              {entry.verifiedCount === 1 ? "member has" : "members have"} corroborated this entry.
             </p>
             <VerdictButtons
               scamId={entry.id}
@@ -193,27 +171,29 @@ export default async function ScamDetailPage({ params }: { params: Params }) {
             />
           </div>
 
-          {/* Related reports */}
-          <div>
-            <div className="kicker text-meta">Related reports</div>
-            <div className="grid grid-cols-2 gap-2 mt-2">
-              <div className="border border-rule bg-surface-dim p-4">
-                <div className="eyebrow mb-1">Reports filed</div>
-                <div className="mono font-black text-[28px] text-ink">
-                  {num(entry.reportCount)}
-                </div>
+          <div
+            role="group"
+            aria-label="Related reports"
+            className="grid grid-cols-2 gap-px border border-rule bg-rule"
+          >
+            <div className="bg-card p-5">
+              <div className="font-display text-[28px] leading-none text-ink">
+                {num(entry.reportCount)}
               </div>
-              <div className="border border-rule bg-surface-dim p-4">
-                <div className="eyebrow mb-1">Linked reports</div>
-                <div className="mono font-black text-[28px] text-ink">{num(linkedReports)}</div>
+              <div className="mt-2 text-[14px] text-meta">Reports filed</div>
+            </div>
+            <div className="bg-card p-5">
+              <div className="font-display text-[28px] leading-none text-ink">
+                {num(linkedReports)}
               </div>
+              <div className="mt-2 text-[14px] text-meta">Linked reports</div>
             </div>
           </div>
 
           {staffVerified && (
-            <div>
-              <div className="kicker text-meta">How verified</div>
-              <p className="mt-2 text-[16px] leading-[1.55] text-ink-700">
+            <div className="border border-rule bg-card p-6">
+              <h2 className="kicker text-accent">How it was verified</h2>
+              <p className="mt-2 text-[15px] leading-[1.55] text-body-2">
                 Two independent verifiers reproduced the indicators; staff review signed off.
                 First seen {byline(entry.firstSeen)}.
               </p>
@@ -221,19 +201,12 @@ export default async function ScamDetailPage({ params }: { params: Params }) {
           )}
 
           <div>
-            <div className="kicker text-meta">Timeline</div>
-            <div className="mt-2 text-[16px] text-body-2">
-              First seen {byline(entry.firstSeen)} · last {lastSeen}
-            </div>
-          </div>
-
-          <div>
             <ButtonLink href={`/report?scam=${entry.slug}`} variant="ghost" size="md" full>
-              Report a sighting →
+              Report a sighting
             </ButtonLink>
             <Link
               href="/database"
-              className="inline-block mt-3 kicker text-accent hover:underline underline-offset-4"
+              className="mt-4 inline-block text-[14px] font-semibold text-accent hover:underline underline-offset-4"
             >
               Open the full database →
             </Link>

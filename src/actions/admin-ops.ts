@@ -19,7 +19,9 @@ import { slugify } from "@/lib/format";
 
 export type Result = { ok: boolean; error?: string };
 
-const ARTICLE_STATUSES = ["draft", "review", "published", "archived"] as const;
+// "hidden" takes a post off the public site without deleting it (published and archived
+// posts are both public). Hiding and unhiding are for people who may publish.
+const ARTICLE_STATUSES = ["draft", "review", "published", "archived", "hidden"] as const;
 const SCAM_SEVERITIES = ["elevated", "high", "critical"] as const;
 const MEDIA_KINDS = ["podcast", "video"] as const;
 const STING_STATUSES = ["active", "closed", "planning"] as const;
@@ -138,9 +140,12 @@ export async function setArticleStatus(articleId: string, status: string): Promi
 
   const existing = await prisma.article.findUnique({
     where: { id: articleId },
-    select: { publishedAt: true },
+    select: { publishedAt: true, status: true },
   });
   if (!existing) return fail("Article not found.");
+  if ((status === "hidden" || existing.status === "hidden") && !can(auth.user, PV.ARTICLE_PUBLISH)) {
+    return fail("Only someone who can publish may hide or unhide a post.");
+  }
 
   await prisma.article.update({
     where: { id: articleId },
@@ -150,7 +155,7 @@ export async function setArticleStatus(articleId: string, status: string): Promi
       publishedAt: status === "published" && !existing.publishedAt ? new Date() : undefined,
     },
   });
-  await audit(auth.user.id, "article.status", "Article", articleId, { status });
+  await audit(auth.user.id, "article.status", "Article", articleId, { status, from: existing.status });
   revalidatePath("/admin/articles");
   revalidatePath("/");
   return { ok: true };

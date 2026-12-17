@@ -7,6 +7,9 @@
 ## Features
 
 - **Newsroom** — investigations, alerts, scam database, magazine, ScamCast, The Rug Report newsletter
+- **Archive** (`/archive`) — every published story and every alert issued, by month, with search.
+  Setting a story's status to *archived* takes it off the front page and news lists but keeps it
+  readable in the archive; nothing has to be deleted to retire it
 - **Community forum** — reddit-style threads, nested comments, voting
 - **Report-a-Scam portal** — public intake → staff triage → linked database entries
 - **Scam Database** — community-verified entries with a live Threat Board
@@ -23,7 +26,20 @@
 ## Stack
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind v4 · Prisma 6 · PostgreSQL ·
-custom JWT auth (`jose` + `bcryptjs`). Design: print-broadsheet — Anton / Archivo / IBM Plex Mono.
+custom JWT auth (`jose` + `bcryptjs`).
+
+## Design system
+
+Fraunces (headlines) · Geist (interface and body) · IBM Plex Mono (addresses, hashes, amounts).
+Tokens and helpers live in `src/app/globals.css`; shared pieces in `src/components/ui.tsx`.
+
+- One page width: wrap a page in `.page` (or `<Container>`) and open it with `<PageHeader>`.
+- Sections use `<SectionHeader>`; lists use `ArticleRow` / `ArticleCard`; filters use `<FilterChip>`.
+- Sentence case everywhere. Capitals only in the small labels (`.kicker`, `.eyebrow`, `<Tag>`).
+- Hairline borders (`border-rule`), square corners. Bitcoin orange is the signature: the wordmark,
+  the rule under section titles, page-label markers, and the `brand` button (header Report button,
+  the one action on a dark band). Everyday buttons are ink. Red is for severity; green is for verified.
+- Navigation for the header, phone menu and footer comes from `src/lib/nav.ts`.
 
 ## Local development
 
@@ -34,7 +50,8 @@ pnpm install
 docker run -d --name btcscam-pg -e POSTGRES_PASSWORD=postgres -e POSTGRES_USER=postgres \
   -e POSTGRES_DB=btcscam -p 5432:5432 postgres:16
 
-cp .env.example .env      # then set AUTH_SECRET (openssl rand -base64 32)
+# create .env with DATABASE_URL=postgresql://postgres:postgres@localhost:5432/btcscam
+# and AUTH_SECRET (openssl rand -base64 32)
 pnpm db:push              # create tables
 pnpm db:seed              # load sample content + dev accounts
 pnpm dev                  # http://localhost:3000

@@ -1,8 +1,9 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/guards";
+import { PageHeader } from "@/components/ui";
 import { trustScore } from "../_components/trust";
+import { HouseRules } from "../_components/ForumSidebar";
 import { NewThreadForm } from "./_components/NewThreadForm";
 
 export const dynamic = "force-dynamic";
@@ -21,35 +22,32 @@ export default async function NewThreadPage() {
   const ts = trustScore(user.reputation);
 
   return (
-    <div className="max-w-[720px] mx-auto px-6 pt-8 pb-16 fade-up">
-      {/* ── breadcrumb (v4) ── */}
-      <div className="text-[14px] text-meta tracking-[.05em]">
-        <Link href="/forum" className="text-ink font-bold hover:underline underline-offset-4">
-          ← ALL THREADS
-        </Link>{" "}
-        / New thread
-      </div>
+    <div className="page py-10 lg:py-14 fade-up">
+      <PageHeader
+        crumbs={[{ label: "Forum", href: "/forum" }, { label: "New thread" }]}
+        kicker="Community"
+        title="Start a thread"
+        lede="Raise the alarm, request help, or crowdsource a trace. Keep it factual: the forum verifies everything."
+      />
 
-      <div className="mt-4 min-w-0">
-        <div className="kicker text-meta">Community watch</div>
-        <h1
-          className="font-display text-ink mt-1.5"
-          style={{ fontSize: "clamp(32px,4.5vw,52px)", lineHeight: 1.1 }}
-        >
-          Start a thread
-        </h1>
-        <p className="mt-2.5 text-[18px] leading-[1.65] text-body-2 max-w-[60ch]">
-          Raise the alarm, request help, or crowdsource a trace. Keep it factual — the forum
-          verifies everything.
-        </p>
-      </div>
-
-      {/* ── composer card (v4) ── */}
-      <div className="mt-5 bg-card shadow-card p-5">
-        <div className="kicker text-meta">
-          New thread — posting as {user.displayName} · TS {ts}
+      <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <div className="min-w-0">
+          <p className="mb-6 text-[14px] text-meta">
+            Posting as <span className="font-semibold text-ink">{user.displayName}</span> · TS {ts}
+          </p>
+          <NewThreadForm categories={categories} />
         </div>
-        <NewThreadForm categories={categories} />
+
+        <aside className="flex flex-col gap-6">
+          <HouseRules />
+          <div className="border border-rule bg-surface-dim p-5">
+            <div className="kicker text-meta">A good thread</div>
+            <p className="mt-2 text-[15px] leading-[1.6] text-body-2">
+              Say what happened and when, and add links and evidence. Specific beats loud: give
+              the forum something to verify.
+            </p>
+          </div>
+        </aside>
       </div>
     </div>
   );

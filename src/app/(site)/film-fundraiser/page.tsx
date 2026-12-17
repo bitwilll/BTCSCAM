@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/db";
-import { SectionHeader } from "@/components/ui";
+import { ButtonLink, PageHeader, SectionHeader } from "@/components/ui";
 import { CryptoPay } from "@/components/crypto/CryptoPay";
 import { num } from "@/lib/format";
 
@@ -21,19 +21,19 @@ const CAMPAIGN_BASELINE_USD = 487_000;
 
 const TIERS = [
   {
-    name: "WATCHMAN",
+    name: "Watchman",
     price: "$25",
     perks: ["Digital premiere stream", "Name in the thank-you crawl"],
   },
   {
-    name: "PRODUCER",
+    name: "Producer",
     price: "$250",
-    perks: ["Premiere ticket + cast Q&A", "Numbered A2 poster", "Everything in WATCHMAN"],
+    perks: ["Premiere ticket + cast Q&A", "Numbered A2 poster", "Everything in Watchman"],
   },
   {
-    name: "EXECUTIVE",
+    name: "Executive",
     price: "$2,500",
-    perks: ["Set visit + table read", "Executive thanks credit", "Everything in PRODUCER"],
+    perks: ["Set visit + table read", "Executive thanks credit", "Everything in Producer"],
   },
 ];
 
@@ -47,102 +47,105 @@ export default async function FilmFundraiserPage() {
   const raisedUsd = CAMPAIGN_BASELINE_USD + liveConfirmedUsd;
   const pct = Math.min(100, Math.round((raisedUsd / GOAL_USD) * 100));
 
+  const figures = [
+    { value: `$${num(Math.round(raisedUsd))}`, label: "raised" },
+    { value: `$${num(GOAL_USD)}`, label: "goal" },
+    { value: num(backerCount), label: "backers" },
+    { value: "23", label: "days left" },
+  ];
+
   return (
-    <div className="fade-up">
-      {/* ── Dark hero (v4) ── */}
-      <div className="border-b-4 border-brand bg-dark">
-        <div className="mx-auto w-full max-w-[1100px] px-6 py-[52px] text-center">
-          <div className="font-sans font-bold text-[16px] uppercase tracking-[.05em] text-brand">
-            BTC Scam · Feature film fundraiser
+    <div className="page py-10 lg:py-14 fade-up">
+      <PageHeader
+        kicker="Feature film fundraiser"
+        title="Rugged"
+        lede="A documentary feature tracing one pig-butchering ring from first DM to courtroom, told by the victims who fought back."
+        aside={
+          <ButtonLink href="#back-the-film" variant="primary" size="lg">
+            Back the film
+          </ButtonLink>
+        }
+      />
+
+      {/* ── Progress ── */}
+      <section
+        aria-label="Campaign progress"
+        className="grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center"
+      >
+        <div>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <span className="text-[16px] text-body-2">
+              Raised ${num(Math.round(raisedUsd))} · Goal ${num(GOAL_USD)}
+            </span>
+            <span className="text-[15px] font-semibold text-safe">{pct}% funded</span>
           </div>
-          <h1
-            className="mt-3 font-display text-paper"
-            style={{ fontSize: "clamp(40px,5.5vw,72px)", lineHeight: 0.95 }}
+          <div
+            className="mt-3 h-2.5 bg-surface-alt"
+            role="progressbar"
+            aria-valuenow={pct}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label="Fundraising progress"
           >
-            Rugged
-          </h1>
-          <p className="mx-auto mt-[18px] max-w-[56ch] text-[18px] leading-[1.6] text-ticker">
-            A documentary feature tracing one pig-butchering ring from first DM to courtroom — told
-            by the victims who fought back.
-          </p>
-
-          {/* ── Progress ── */}
-          <div className="mx-auto mt-[30px] max-w-[640px] text-left">
-            <div className="flex flex-wrap justify-between gap-2.5 font-sans font-bold text-[16px] uppercase tracking-[.02em]">
-              <span className="text-brand">
-                Raised ${num(Math.round(raisedUsd))} · Goal ${num(GOAL_USD)}
-              </span>
-              <span className="text-up">{pct}% funded</span>
-            </div>
-            <div
-              className="mt-2 h-[14px] border border-ink bg-surface-alt"
-              role="progressbar"
-              aria-valuenow={pct}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-label="Fundraising progress"
-            >
-              <div className="h-full bg-ink" style={{ width: `${pct}%` }} />
-            </div>
-            <div className="mt-2 text-[16px] uppercase tracking-[.02em] text-ticker">
-              {num(backerCount)} backers · 23 days left · All-or-nothing
-            </div>
+            <div className="h-full bg-ink" style={{ width: `${pct}%` }} />
           </div>
+          <p className="mt-3 text-[14px] text-meta">
+            {num(backerCount)} backers · 23 days left · All-or-nothing
+          </p>
         </div>
-      </div>
+        <dl className="grid grid-cols-2 gap-px border border-rule bg-rule">
+          {figures.map((f) => (
+            <div key={f.label} className="bg-card p-6">
+              <dd className="font-display text-[28px] leading-none text-ink sm:text-[32px]">{f.value}</dd>
+              <dt className="mt-2 text-[14px] text-meta">{f.label}</dt>
+            </div>
+          ))}
+        </dl>
+      </section>
 
-      {/* ── Tier cards ── */}
-      <div className="mx-auto w-full max-w-[1100px] px-6 pt-8">
-        <div
-          className="grid items-stretch gap-[18px]"
-          style={{ gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))" }}
-        >
+      {/* ── Tiers ── */}
+      <section className="mt-14">
+        <SectionHeader title="Backer tiers" />
+        <div className="grid gap-6 md:grid-cols-3">
           {TIERS.map((t) => (
-            <div key={t.name} className="flex flex-col gap-3 border border-ink bg-card p-[22px]">
-              <div className="flex items-baseline justify-between gap-2.5">
-                <span className="font-sans font-bold text-[21px] tracking-[-0.01em] text-ink">
-                  {t.name}
-                </span>
-                <span className="font-sans font-black text-[24px] text-ink">{t.price}</span>
+            <div key={t.name} className="flex flex-col border border-rule bg-card p-6">
+              <div className="flex items-baseline justify-between gap-3">
+                <h3 className="font-display text-[20px] text-ink">{t.name}</h3>
+                <span className="font-display text-[28px] leading-none text-ink">{t.price}</span>
               </div>
-              <div className="flex flex-1 flex-col gap-2">
+              <ul className="mt-5 flex flex-1 flex-col gap-2.5">
                 {t.perks.map((perk) => (
-                  <div key={perk} className="flex gap-2.5 text-[16px] leading-[1.5] text-ink">
-                    <span className="mt-[7px] h-1.5 w-1.5 flex-none bg-brand" aria-hidden="true" />
+                  <li key={perk} className="flex gap-3 text-[15px] leading-[1.5] text-body-2">
+                    <span className="mt-[8px] h-1.5 w-1.5 flex-none bg-brand" aria-hidden="true" />
                     <span>{perk}</span>
-                  </div>
+                  </li>
                 ))}
-              </div>
-              {/* v4-sanctioned orange tier button */}
-              <Link
-                href="/donate"
-                className="block w-full border border-ink bg-brand px-3 py-3 text-center font-sans font-bold text-[16px] uppercase tracking-[.05em] text-ink hover:bg-ink hover:text-paper hover:no-underline"
-              >
+              </ul>
+              <ButtonLink href="/donate" variant="ghost" size="md" full className="mt-6">
                 Back this tier
-              </Link>
+              </ButtonLink>
             </div>
           ))}
         </div>
-        <div className="mt-6 text-center text-[16px] leading-[1.6] text-meta">
-          FISCALLY HOSTED BY THE BTCSCAM NON-PROFIT. IF THE GOAL ISN&apos;T MET, EVERY PLEDGE IS
-          RETURNED. OVERAGES FUND VICTIM SUPPORT.
-        </div>
-      </div>
+        <p className="mt-5 max-w-[720px] text-[14px] leading-[1.6] text-meta">
+          Fiscally hosted by the BTCSCAM non-profit. If the goal isn&apos;t met, every pledge is
+          returned. Overages fund victim support.
+        </p>
+      </section>
 
       {/* ── Send crypto ── */}
-      <div className="mx-auto w-full max-w-[1100px] px-6 pt-12">
+      <section id="back-the-film" className="mt-16 scroll-mt-24">
         <SectionHeader title="Back the film" />
-        <p className="mb-4 max-w-[62ch] text-[16px] leading-[1.6] text-body-2">
-          Contributions are crypto-only — no studio, no card processor, no strings. Send any amount
+        <p className="mb-5 max-w-[720px] text-[16px] leading-[1.6] text-body-2">
+          Contributions are crypto-only: no studio, no card processor, no strings. Send any amount
           from your own wallet, then record your gift on the{" "}
-          <Link href="/donate" className="text-accent hover:underline underline-offset-4">
+          <Link href="/donate" className="link">
             donation page
           </Link>{" "}
           with your email and tier so we can reach you about credits and rewards.
         </p>
         <CryptoPay />
-      </div>
-      <div className="h-4" />
+      </section>
     </div>
   );
 }

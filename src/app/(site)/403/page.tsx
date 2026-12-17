@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Container, Kicker, ButtonLink } from "@/components/ui";
+import Link from "next/link";
+import { ButtonLink } from "@/components/ui";
 import { SITE } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -9,36 +10,31 @@ export const metadata: Metadata = {
 
 export default function ForbiddenPage() {
   return (
-    <Container className="py-20 lg:py-28 fade-up">
-      <div className="max-w-2xl">
-        <Kicker color="red">Error 403</Kicker>
-        <h1
-          className="font-display text-ink mt-3"
-          style={{ fontSize: "clamp(44px,7vw,84px)", lineHeight: 1.05, textWrap: "balance" }}
-        >
-          Access restricted
-        </h1>
-        <div className="border-t border-ink mt-6 pt-6">
-          <p className="text-[18px] leading-[1.6] text-body-2" style={{ textWrap: "pretty" }}>
+    <div className="page py-14 lg:py-20 fade-up">
+      <div className="mx-auto max-w-[440px]">
+        <div className="border border-rule bg-card p-7 sm:p-9">
+          <div className="kicker text-danger">Error 403</div>
+          <h1 className="mt-2 font-display text-[30px] text-ink">Access restricted</h1>
+          <p className="mt-3 text-[16px] leading-[1.6] text-body-2" style={{ textWrap: "pretty" }}>
             You&rsquo;re signed in, but your account doesn&rsquo;t carry the privileges required to
-            open this area. Staff consoles, moderation tools and admin panels are gated to specific
-            roles on the Watch.
+            open this area. Staff consoles, moderation tools and admin panels are limited to
+            specific roles.
           </p>
-          <p className="mt-4 text-[14px] text-meta uppercase tracking-[.02em] leading-[1.6]">
+          <p className="mt-3 text-[14px] leading-[1.6] text-meta" style={{ textWrap: "pretty" }}>
             If you believe this is a mistake, contact a manager or administrator to review your role
             and privileges.
           </p>
-        </div>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <ButtonLink href="/" variant="primary" size="md">
+          <ButtonLink href="/" variant="primary" size="lg" full className="mt-6">
             Back to the front page
           </ButtonLink>
-          <ButtonLink href="/desk" variant="ghost" size="md">
-            Go to my desk
-          </ButtonLink>
+          <p className="mt-5 text-[14px]">
+            <Link href="/desk" className="font-semibold text-accent hover:underline underline-offset-4">
+              Go to my desk
+            </Link>
+          </p>
         </div>
-        <p className="mt-10 text-[14px] text-faint uppercase tracking-[.05em]">{SITE.mission}</p>
+        <p className="mt-5 text-center text-[13px] text-meta">{SITE.mission}</p>
       </div>
-    </Container>
+    </div>
   );
 }

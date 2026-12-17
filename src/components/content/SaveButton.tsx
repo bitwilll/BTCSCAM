@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { toggleSaveArticle } from "@/actions/engagement";
 
-// v4 quiet-button recipe: borderless, 700 14px, hover fills surface-alt.
+// Small hairline button, the same size as Button size="sm".
 export function SaveButton({ articleId, initialSaved = false }: { articleId: string; initialSaved?: boolean }) {
   const [saved, setSaved] = useState(initialSaved);
   const [pending, start] = useTransition();
@@ -20,10 +20,10 @@ export function SaveButton({ articleId, initialSaved = false }: { articleId: str
         })
       }
       disabled={pending}
-      className={`px-3.5 py-2 font-sans font-bold text-[14px] uppercase tracking-[.05em] border cursor-pointer disabled:opacity-60 ${
+      className={`inline-flex min-h-9 items-center justify-center px-3.5 py-1.5 font-sans text-[14px] font-semibold border cursor-pointer disabled:opacity-60 ${
         saved
-          ? "border-transparent bg-surface-alt text-ink"
-          : "border-transparent bg-transparent text-body-2 hover:bg-surface-alt hover:text-ink"
+          ? "border-rule bg-surface-alt text-ink"
+          : "border-rule bg-transparent text-body-2 hover:border-ink hover:text-ink"
       }`}
       title={err ?? undefined}
     >

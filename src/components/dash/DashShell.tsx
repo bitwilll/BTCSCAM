@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { logoutAction } from "@/actions/auth";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
+import { Wordmark } from "@/components/site/Wordmark";
+import { Button } from "@/components/ui";
 
 export type DashNavItem = { label: string; href: string; group?: string };
 
@@ -26,30 +28,21 @@ export function DashShell({
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-paper">
-      {/* sidebar — v4 staff console rail */}
+      {/* sidebar: the staff console menu */}
       <aside
-        className={`bg-dark text-paper lg:w-64 lg:shrink-0 lg:min-h-screen ${
+        className={`border-b border-rule bg-surface-dim lg:w-64 lg:shrink-0 lg:min-h-screen lg:border-b-0 lg:border-r ${
           open ? "block" : "hidden lg:block"
         }`}
       >
-        <div className="px-[18px] pt-[22px] pb-4 border-b border-dark-line">
-          <Link href="/" className="font-display text-2xl leading-none hover:no-underline">
-            <span className="text-brand">BTC</span>
-            <span className="strike-scam text-paper">SCAM</span>
-          </Link>
-          <div className="kicker text-brand mt-3">Staff console</div>
-          <div className="mt-1 text-[14px] uppercase tracking-[.05em] text-ticker">
-            Signed in as {user.displayName}
-          </div>
+        <div className="border-b border-rule px-5 pt-5 pb-4">
+          <Wordmark size="sm" />
+          <div className="kicker mt-3 text-accent">Staff console</div>
+          <div className="mt-1 text-[13px] text-meta">Signed in as {user.displayName}</div>
         </div>
-        <nav className="py-3 mt-1">
+        <nav className="py-4" aria-label="Staff console">
           {groups.map((g) => (
-            <div key={g} className="mb-4 last:mb-0">
-              {g && (
-                <div className="px-[18px] mb-1 text-[14px] font-bold uppercase tracking-[.05em] text-faint">
-                  {g}
-                </div>
-              )}
+            <div key={g} className="mb-5 last:mb-0">
+              {g && <div className="kicker mb-1.5 px-5 text-meta">{g}</div>}
               {items
                 .filter((i) => (i.group ?? "") === g)
                 .map((i) => (
@@ -57,10 +50,11 @@ export function DashShell({
                     key={i.href}
                     href={i.href}
                     onClick={() => setOpen(false)}
-                    className={`block px-[18px] py-2 text-[14px] font-bold uppercase tracking-[.05em] transition-colors hover:no-underline ${
+                    aria-current={isActive(i.href) ? "page" : undefined}
+                    className={`block border-l-2 py-2 pl-[18px] pr-5 text-[15px] hover:no-underline ${
                       isActive(i.href)
-                        ? "bg-paper text-ink"
-                        : "text-ticker hover:bg-action-hover hover:text-paper"
+                        ? "border-brand bg-card font-semibold text-ink"
+                        : "border-transparent font-medium text-body-2 hover:bg-surface-alt hover:text-ink"
                     }`}
                   >
                     {i.label}
@@ -69,35 +63,36 @@ export function DashShell({
             </div>
           ))}
         </nav>
-        <div className="mx-[18px] mb-6 border border-dark-line bg-[#12120D] p-3.5">
-          <div className="text-[14px] uppercase tracking-[.05em] text-ticker">Shift status</div>
-          <div className="flex items-center gap-2 mt-2 text-[14px] font-bold uppercase tracking-[.05em] text-up">
-            <span className="w-2 h-2 bg-up blink-dot" aria-hidden="true" />
-            On duty
-          </div>
-        </div>
       </aside>
 
       {/* main */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="bg-paper border-b border-ink px-5 py-3 flex items-center justify-between gap-4">
-          <button className="lg:hidden kicker cursor-pointer" onClick={() => setOpen((v) => !v)}>
-            ☰ Menu
+        <header className="flex items-center justify-between gap-4 border-b border-rule bg-paper px-5 py-2.5 sm:px-8">
+          <button
+            type="button"
+            aria-expanded={open}
+            className="lg:hidden inline-flex h-10 cursor-pointer items-center gap-2 border-0 bg-transparent text-[15px] font-medium text-ink"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            Menu
           </button>
           <div className="hidden lg:block kicker text-meta">Staff console</div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
             <div className="text-right">
-              <div className="kicker text-ink">{user.displayName}</div>
-              <div className="text-[14px] uppercase tracking-[.05em] text-meta">{user.role}</div>
+              <div className="text-[15px] font-semibold leading-tight text-ink">{user.displayName}</div>
+              <div className="text-[13px] text-meta">{user.role}</div>
             </div>
             <ThemeToggle className="-mx-2" />
-            <Link href="/" className="kicker text-meta hover:text-ink">
-              View site ↗
+            <Link href="/" className="text-[14px] font-semibold text-accent hover:underline underline-offset-4">
+              View site
             </Link>
             <form action={logoutAction}>
-              <button className="inline-flex items-center justify-center px-3.5 py-2 font-sans font-bold text-[14px] uppercase tracking-[.05em] bg-transparent text-ink border border-ink hover:bg-ink hover:text-paper cursor-pointer">
+              <Button type="submit" variant="ghost" size="sm">
                 Log out
-              </button>
+              </Button>
             </form>
           </div>
         </header>
